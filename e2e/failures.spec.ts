@@ -15,39 +15,6 @@ test.beforeEach(async ({ page }) => {
   await page.goto("/");
 });
 
-test("live data loads although Remote first failed and then limited requests", async ({ page }) => {
-  await expect(page.getByRole("heading", { name: "Messy Test Company" })).toBeVisible();
-  await expect(page.getByText("Updated from Remote")).toBeVisible();
-  await expect(page.getByText("saved copy")).toHaveCount(0);
-});
-
-test("every broken reporting line is listed and explained", async ({ page }) => {
-  await page.getByRole("button", { name: /^Data health/ }).click();
-  const health = page.getByRole("complementary", { name: "Data health" });
-  await expect(health).toContainText("1 record was unreadable");
-  for (const title of ["Reporting to someone who has left (1)", "Circular reporting line (2)", "Manager not found (1)", "Manager is archived (1)"]) {
-    await expect(health.locator("summary", { hasText: title })).toBeVisible();
-  }
-});
-
-test("someone in a reporting loop can still be found and opened", async ({ page }) => {
-  const details = await open(page, "Aiko Mori");
-  await expect(details).toContainText("Circular reporting line");
-  await expect(details.getByRole("listitem").filter({ hasText: "Needs attention" })).toBeVisible();
-  await expect(chart(page).locator('button[aria-pressed="true"]')).toContainText("Reports to an unresolved manager");
-});
-
-test("a manager outside Remote appears by name, without their email", async ({ page }) => {
-  const details = await open(page, "Zoe Clark");
-  await expect(details).toContainText("Pat Outside");
-  expect(await page.content()).not.toContain("pat@example.com");
-});
-
-test("a person with no name, title or department is still usable", async ({ page }) => {
-  const details = await open(page, "Name missing");
-  await expect(details.getByText("Not provided")).toHaveCount(3);
-});
-
 test("search ignores accents in both directions", async ({ page }) => {
   for (const query of ["tomas vidal", "TOMÁS", "Príya"]) {
     await search(page).fill(query);

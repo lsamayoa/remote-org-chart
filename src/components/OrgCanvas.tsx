@@ -5,11 +5,11 @@ import {
   type Edge, type EdgeProps, type Node, type NodeProps,
 } from "@xyflow/react";
 import { createContext, memo, useContext, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { t } from "@/i18n";
 import { ROOT_ID } from "@/lib/org/build-org";
 import { CARD, type Placed } from "@/lib/org/layout";
 import { frameAt, planTransition, type Shown } from "@/lib/org/transition";
 import type { OrgModel, OrgNode } from "@/lib/org/types";
-import { LIFECYCLE_LABEL } from "./copy";
 
 /** What the view should do after the next layout change. */
 export type ViewIntent =
@@ -30,20 +30,30 @@ type Props = {
   onToggle: (id: string) => void;
 };
 
-type CardNode = Node<{ node: OrgNode; manager: string | null }, "card">;
+type CardNode = Node<{ node: OrgNode; reportsTo: string }, "card">;
 
 const TRANSITION_MS = 320;
+
+/** React Flow has its own English text. Its hints about selecting and deleting cards do not apply here. */
+const CONTROL_LABELS = {
+  "node.a11yDescription.default": "",
+  "node.a11yDescription.keyboardDisabled": "",
+  "edge.a11yDescription.default": "",
+  "controls.ariaLabel": t.chart.controls,
+  "controls.zoomIn.ariaLabel": t.chart.zoomIn,
+  "controls.zoomOut.ariaLabel": t.chart.zoomOut,
+  "controls.fitView.ariaLabel": t.chart.fit,
+};
 
 const CardContext = createContext<Pick<Props, "expanded" | "selectedId" | "filter" | "onSelect" | "onToggle">>(null!);
 
 /** Moving a card does not change its content, so it only redraws when its data does. */
 const Card = memo(function Card({ data }: NodeProps<CardNode>) {
   const { expanded, selectedId, filter, onSelect, onToggle } = useContext(CardContext);
-  const { node, manager } = data;
+  const { node, reportsTo } = data;
   const person = node.person;
-  const badge = person && LIFECYCLE_LABEL[person.lifecycle];
+  const badge = person && person.lifecycle !== "active" && t.status[person.lifecycle];
   const open = expanded.has(node.id);
-  const people = `${node.total} ${node.total === 1 ? "person" : "people"}`;
 
   const body = (
     <>
@@ -53,13 +63,13 @@ const Card = memo(function Card({ data }: NodeProps<CardNode>) {
       </span>
       {person ? (
         <>
-          <span className="line-clamp-1 text-xs">{person.title ?? "No job title"}</span>
-          <span className="mt-1 line-clamp-1 text-[11px] text-muted">{person.department ?? "No department"}</span>
-          <span className="line-clamp-1 text-[11px] text-muted">{manager ? `Reports to ${manager}` : "No manager assigned"}</span>
+          <span className="line-clamp-1 text-xs">{person.title ?? t.missing.title}</span>
+          <span className="mt-1 line-clamp-1 text-[11px] text-muted">{person.department ?? t.missing.department}</span>
+          <span className="line-clamp-1 text-[11px] text-muted">{reportsTo}</span>
         </>
       ) : (
         <span className="text-xs opacity-80">
-          {node.kind === "company" ? people : node.kind === "external" ? "Manager outside Remote" : "Reporting line needs fixing"}
+          {node.kind === "company" ? t.people(node.total) : node.kind === "external" ? t.chart.externalManager : t.chart.attentionHelp}
         </span>
       )}
     </>
@@ -70,7 +80,7 @@ const Card = memo(function Card({ data }: NodeProps<CardNode>) {
     : node.kind === "attention" ? "border-warn bg-warn-soft"
     : node.kind === "external" ? "border-dashed border-muted bg-canvas"
     : "border-line bg-white";
-  const box = `flex h-full w-full flex-col ${person ? "" : "justify-center"} rounded-lg border px-3 py-2.5 text-left ${look}`;
+  const box = `flex h-full w-full flex-col ${person ? "" : "justify-center"} rounded-lg border px-3 py-2.5 text-start ${look}`;
 
   return (
     <div className="pointer-events-auto relative" style={CARD}>
@@ -92,10 +102,10 @@ const Card = memo(function Card({ data }: NodeProps<CardNode>) {
         <button
           onClick={() => onToggle(node.id)}
           aria-expanded={open}
-          aria-label={`${open ? "Collapse" : "Expand"} ${node.label}, ${people}`}
+          aria-label={(open ? t.chart.collapse : t.chart.expand)(node.label, node.total)}
           className="absolute -bottom-3 left-1/2 flex h-6 min-w-11 -translate-x-1/2 items-center justify-center gap-1 rounded-full border border-accent bg-white px-2 text-xs font-semibold text-accent hover:bg-accent-soft"
         >
-          {node.total}
+          {t.format.number(node.total)}
           <svg viewBox="0 0 10 6" className={`w-2 transition-transform duration-300 ${open ? "rotate-180" : ""}`} aria-hidden>
             <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" />
           </svg>
@@ -187,15 +197,15 @@ function Canvas({ model, placed, intent, expanded, selectedId, filter, onSelect,
 
   /** Kept separate from positions, so card content stays the same object while it moves. */
   const content = useMemo(() => {
-    const managerOf = (node: OrgNode) => {
+    const reportsTo = (node: OrgNode) => {
       const parent = node.parentId ? model.nodes[node.parentId] : null;
-      if (parent?.kind === "attention") return "an unresolved manager";
-      return parent?.kind === "person" || parent?.kind === "external" ? parent.label : null;
+      if (parent?.kind === "attention") return t.chart.unresolvedManager;
+      return parent?.kind === "person" || parent?.kind === "external" ? t.chart.reportsTo(parent.label) : t.chart.noManager;
     };
-    const content = new Map(Object.values(model.nodes).map((node) => [node.id, { node, manager: managerOf(node) }]));
+    const content = new Map(Object.values(model.nodes).map((node) => [node.id, { node, reportsTo: reportsTo(node) }]));
     // With a filter, the top card stands for the department instead of the company.
     const root = model.nodes[ROOT_ID];
-    if (filter) content.set(ROOT_ID, { node: { ...root, label: filter, total: placed.length - 1 }, manager: null });
+    if (filter) content.set(ROOT_ID, { node: { ...root, label: filter, total: placed.length - 1 }, reportsTo: "" });
     return content;
   }, [model, placed, filter]);
 
@@ -234,7 +244,8 @@ function Canvas({ model, placed, intent, expanded, selectedId, filter, onSelect,
         edgesFocusable={false}
         elementsSelectable={false}
         onlyRenderVisibleElements
-        aria-label="Organization chart"
+        aria-label={t.chart.label}
+        ariaLabelConfig={CONTROL_LABELS}
       >
         <Background color="#c3cdd3" gap={24} />
         <Controls showInteractive={false} className="m-4! overflow-hidden rounded-md border border-line bg-white" />

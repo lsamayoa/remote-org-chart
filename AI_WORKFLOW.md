@@ -26,6 +26,8 @@ I built this with Claude Code. It did the research, wrote the code, tests and do
 
 - **Department filter.** Claude's version also kept every manager above the matching people, so Legal showed 7 outsiders for 6 people. I found that confusing, and it now shows only the department.
 - **Animated transitions.** In the first version, every card jumped to a new place when a team opened or closed. I found it really difficult to follow and asked for animation. Teams now grow out of their manager, and the card you click stays where it is.
+- **Tests for every promise.** I asked for unit tests of all domain logic in their own folder, and a browser test for every edge case in the README. Claude then broke the rules on purpose to check that the tests noticed.
+- **Ready for other languages.** I asked for localization best practices, so all text moved into one message file and formatting follows each language's rules.
 - **Comparison with Remote.** I had the result checked against the org chart in Remote's dashboard. Reporting lines matched, and preferred names were added.
 - **Independent review.** I had a separate AI agent review the work as a staff engineer. It found that search missed accented names and that outage handling had no tests. Both are fixed. A second review found that the cache could mix up two companies after a token change, and that the README quoted Remote's sync guide selectively. Both are corrected. While testing those fixes with expired data, Claude found that two stacked caches kept old data up for an extra 5 minutes, although every automated test passed. Removing one fixed that and the company mix-up.
 

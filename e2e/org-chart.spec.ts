@@ -9,6 +9,9 @@ test("explore the chart, a person and the data health list", async ({ page }) =>
   const chart = page.getByRole("application", { name: "Organization chart" });
   await expect(chart.getByRole("button", { name: /^Collapse .+ people$/ }).first()).toBeVisible();
 
+  // React Flow brings its own English labels, so this shows that ours replace them.
+  for (const name of ["Zoom in", "Zoom out", "Fit to screen"]) await expect(page.getByRole("button", { name, exact: true })).toBeVisible();
+
   await page.getByRole("button", { name: /^Data health/ }).click();
   const health = page.getByRole("complementary", { name: "Data health" });
   const person = health.locator("details[open] li button").first();
@@ -45,6 +48,8 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     await page.emulateMedia({ reducedMotion });
     await page.goto("/");
     const chart = page.getByRole("application", { name: "Organization chart" });
+    // Brings every card on screen, because on a phone the first closed team can be outside it.
+    await page.getByRole("button", { name: "Fit to screen" }).click();
     const name = await chart.getByRole("button", { name: /^Expand / }).first().getAttribute("aria-label");
     const toggle = chart.getByRole("button", { name: name!.replace("Expand ", "") });
     const before = (await toggle.boundingBox())!;

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { t } from "../../i18n";
 import type { Lifecycle, ManagerRef, Person } from "../org/types";
 
 /** Blank strings are treated as missing. A field of the wrong type is also treated as missing. */
@@ -57,7 +58,7 @@ export function projectEmployments(raw: unknown[], today = new Date().toISOStrin
     const identity = (e.manager_email ?? e.manager)?.toLowerCase();
     if (!identity) return { kind: "none" };
     if (!externalKeys.has(identity)) externalKeys.set(identity, String(externalKeys.size + 1));
-    return { kind: "external", key: externalKeys.get(identity)!, name: e.manager ?? "Unnamed manager" };
+    return { kind: "external", key: externalKeys.get(identity)!, name: e.manager ?? t.missing.managerName };
   };
 
   for (const record of raw) {
@@ -69,7 +70,7 @@ export function projectEmployments(raw: unknown[], today = new Date().toISOStrin
     const e = parsed.data;
     const lifecycle = lifecycleOf(e, today);
     // Remote's own org chart shows the preferred name when there is one.
-    const name = e.personal_details?.full_preferred_name ?? e.full_name ?? "Name missing";
+    const name = e.personal_details?.full_preferred_name ?? e.full_name ?? t.missing.name;
     people.set(e.id, {
       id: e.id,
       name,

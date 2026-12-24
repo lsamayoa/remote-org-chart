@@ -1,3 +1,4 @@
+import { t } from "../../i18n";
 import type { Issue, IssueKind, OrgData, OrgModel, OrgNode, Person } from "./types";
 
 export const ROOT_ID = "company";
@@ -48,7 +49,7 @@ export function buildOrg(data: Pick<OrgData, "company" | "people">): OrgModel {
   };
   const needsAttention = (kind: IssueKind, id: string) => {
     flag(kind, id);
-    return group(ATTENTION_ID, "attention", "Needs attention");
+    return group(ATTENTION_ID, "attention", t.chart.attention);
   };
 
   const findParent = ({ id, manager, lifecycle }: Person): string => {
@@ -98,7 +99,7 @@ export function buildOrg(data: Pick<OrgData, "company" | "people">): OrgModel {
   // Largest teams first, then by name, so the order is stable between refreshes.
   for (const node of Object.values(nodes)) {
     node.childIds.sort(
-      (a, b) => nodes[b].total - nodes[a].total || nodes[a].label.localeCompare(nodes[b].label) || a.localeCompare(b),
+      (a, b) => nodes[b].total - nodes[a].total || t.format.compareNames(nodes[a].label, nodes[b].label) || (a < b ? -1 : 1),
     );
   }
 
@@ -107,7 +108,7 @@ export function buildOrg(data: Pick<OrgData, "company" | "people">): OrgModel {
     "still-active", "start-overdue", "no-manager", "no-department", "no-title",
   ];
   const issues: Issue[] = order.flatMap((kind) => (found.has(kind) ? [{ kind, personIds: found.get(kind)! }] : []));
-  const departments = [...new Set([...current.values()].flatMap((p) => p.department ?? []))].sort();
+  const departments = [...new Set([...current.values()].flatMap((p) => p.department ?? []))].sort(t.format.compareNames);
 
   const count = (...states: Person["lifecycle"][]) => [...current.values()].filter((p) => states.includes(p.lifecycle)).length;
 
