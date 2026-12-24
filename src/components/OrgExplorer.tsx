@@ -1,9 +1,9 @@
 "use client";
 
-import { useFormatter, useTranslations } from "next-intl";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import { useMemo, useRef, useState } from "react";
-import { ancestorsOf, ROOT_ID } from "@/lib/org/build-org";
-import { layoutTree, NO_DEPARTMENT, visibleTree } from "@/lib/org/layout";
+import { ancestorsOf, hasLeft, ROOT_ID, withoutPeopleWhoLeft } from "@/lib/org/build-org";
+import { inDepartment, layoutTree, NO_DEPARTMENT, visibleTree } from "@/lib/org/layout";
 import type { OrgModel } from "@/lib/org/types";
 import { Header } from "./Header";
 import { focusCard } from "./hooks/focus-card";
@@ -20,23 +20,29 @@ type OpenPanel = { type: "person"; id: string } | { type: "health" } | null;
 export function OrgExplorer({ model, skipped, fetchedAt, source }: Props) {
   const t = useTranslations();
   const format = useFormatter();
+  const locale = useLocale();
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(
     () => new Set([ROOT_ID, model.nodes[ROOT_ID].childIds[0]].filter(Boolean)),
   );
   const [department, setDepartment] = useState("");
+  const [showLeft, setShowLeft] = useState(true);
   const [panel, setPanel] = useState<OpenPanel>(null);
   const [intent, setIntent] = useState<ViewIntent | null>(null);
   const healthButton = useRef<HTMLButtonElement>(null);
   const isOld = useIsOld(fetchedAt);
 
-  const placed = useMemo(() => layoutTree(visibleTree(model, expanded, department || null)), [model, expanded, department]);
+  /** What the chart draws. Search, details and Data health always use everyone. */
+  const chart = useMemo(() => (showLeft ? model : withoutPeopleWhoLeft(model, locale)), [model, showLeft, locale]);
+  const placed = useMemo(() => layoutTree(visibleTree(chart, expanded, department || null)), [chart, expanded, department]);
   // A background refresh can remove the selected person.
   const selectedId = panel?.type === "person" && model.nodes[panel.id] ? panel.id : null;
   const showHealth = panel?.type === "health";
   const issueCount = model.issues.reduce((sum, issue) => sum + issue.personIds.length, skipped);
 
   const select = (id: string) => {
-    if (department && !placed.some((card) => card.id === id)) setDepartment("");
+    // Whoever is chosen must be on the chart, so anything hiding them is turned off.
+    if (department && !inDepartment(model.nodes[id], department)) setDepartment("");
+    if (hasLeft(model.nodes[id])) setShowLeft(true);
     setExpanded((open) => new Set([...open, ...ancestorsOf(model, id).map((node) => node.id)]));
     setPanel({ type: "person", id });
     setIntent({ type: "center", id });
@@ -56,6 +62,14 @@ export function OrgExplorer({ model, skipped, fetchedAt, source }: Props) {
     setIntent({ type: "fit" });
   };
 
+  const showPeopleWhoLeft = (show: boolean) => {
+    setShowLeft(show);
+    const chosenIsHidden = !show && !!selectedId && hasLeft(model.nodes[selectedId]);
+    if (chosenIsHidden) setPanel(null);
+    if (selectedId && !chosenIsHidden) setIntent({ type: "center", id: selectedId });
+    else setIntent(department ? { type: "fit" } : { type: "hold", id: ROOT_ID });
+  };
+
   /** Closing a panel returns keyboard focus to what it was about. */
   const closePanel = () => {
     setPanel(null);
@@ -71,6 +85,8 @@ export function OrgExplorer({ model, skipped, fetchedAt, source }: Props) {
         source={source}
         department={department}
         onDepartment={filterBy}
+        showLeft={showLeft}
+        onShowLeft={showPeopleWhoLeft}
         search={<Search model={model} onSelect={select} />}
         health={
           <button
@@ -95,6 +111,7 @@ export function OrgExplorer({ model, skipped, fetchedAt, source }: Props) {
           ) : (
             <OrgCanvas
               model={model}
+              chart={chart}
               placed={placed}
               expanded={expanded}
               selectedId={selectedId}

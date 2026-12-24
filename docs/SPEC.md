@@ -73,57 +73,63 @@ The page stays available when Remote does not, and says when its data is old or 
 26. As a visitor, I want to filter by "No department", so that I can find people who have none.
 27. As a visitor, I want the filter to clear when I choose someone outside it, so that I always see the person I chose.
 
+### Hide people who left
+
+28. As a visitor, I want to hide and show people who left, so that I can focus on who is here now.
+29. As a visitor, I want the people who reported to them to stay on the chart and still name that manager, so that hiding someone does not hide or misreport their team.
+30. As a visitor, I want choosing someone who left to show them again, so that I always see the person I chose.
+
 ### Look at a person
 
-28. As a visitor, I want to see someone's full name, title, department, country and employment state, so that I know who they are.
-29. As a visitor, I want missing details labelled, so that I can tell a gap from a mistake in the app.
-30. As a visitor, I want to see someone's full reporting line, so that I know who they answer to.
-31. As a visitor, I want to see their direct reports, so that I know who they manage.
-32. As a visitor, I want to choose anyone in those lists, so that I can move through the company.
-33. As a visitor, I want to see any problems with this person's record, so that I do not misread the chart.
+31. As a visitor, I want to see someone's full name, title, department, country and employment state, so that I know who they are.
+32. As a visitor, I want missing details labelled, so that I can tell a gap from a mistake in the app.
+33. As a visitor, I want to see someone's full reporting line, so that I know who they answer to.
+34. As a visitor, I want to see their direct reports, so that I know who they manage.
+35. As a visitor, I want to choose anyone in those lists, so that I can move through the company.
+36. As a visitor, I want to see any problems with this person's record, so that I do not misread the chart.
 
 ### Fix the data
 
-34. As an HR administrator, I want one list of data problems with a total, so that I know how much needs fixing.
-35. As an HR administrator, I want problems grouped by kind with the most urgent first, so that I know where to start.
-36. As an HR administrator, I want each kind of problem explained with a suggested action, so that I know what to do.
-37. As an HR administrator, I want to choose a person in the list and see them in the chart, so that I have the context to fix the record.
-38. As an HR administrator, I want to see who reports to someone who has left, so that I can assign a new manager.
-39. As an HR administrator, I want to be warned when a manager has an end date, so that I can plan who takes over.
-40. As an HR administrator, I want people in a reporting loop or with an unknown or archived manager kept visible, so that nobody disappears.
-41. As an HR administrator, I want to see who has left but is still marked active, so that I can correct their status.
-42. As an HR administrator, I want to see who is still onboarding after their start date, so that I can finish it or correct the date.
-43. As an HR administrator, I want to see who has no manager, title or department, so that I can complete their record.
-44. As an HR administrator, I want to know how many records could not be read, so that I know the chart is missing someone.
-45. As an HR administrator, I want to be told when there are no problems, so that I know the check ran.
+37. As an HR administrator, I want one list of data problems with a total, so that I know how much needs fixing.
+38. As an HR administrator, I want problems grouped by kind with the most urgent first, so that I know where to start.
+39. As an HR administrator, I want each kind of problem explained with a suggested action, so that I know what to do.
+40. As an HR administrator, I want to choose a person in the list and see them in the chart, so that I have the context to fix the record.
+41. As an HR administrator, I want to see who reports to someone who has left, so that I can assign a new manager.
+42. As an HR administrator, I want to be warned when a manager has an end date, so that I can plan who takes over.
+43. As an HR administrator, I want people in a reporting loop or with an unknown or archived manager kept visible, so that nobody disappears.
+44. As an HR administrator, I want to see who has left but is still marked active, so that I can correct their status.
+45. As an HR administrator, I want to see who is still onboarding after their start date, so that I can finish it or correct the date.
+46. As an HR administrator, I want to see who has no manager, title or department, so that I can complete their record.
+47. As an HR administrator, I want to know how many records could not be read, so that I know the chart is missing someone.
+48. As an HR administrator, I want to be told when there are no problems, so that I know the check ran.
 
 ### Trust the page
 
-46. As a visitor, I want the page to keep working while Remote is unavailable, so that I can still look someone up.
-47. As a visitor, I want a warning when the data is old, so that I do not rely on it by mistake.
-48. As a visitor, I want a saved copy to be clearly labelled, so that I do not take it for live data.
-49. As a visitor, I want an open page to pick up new data once a warning would be due, so that I do not have to reload it.
-50. As a visitor, I want a clear message when a company has no current employees, so that I do not think the page is broken.
-51. As a visitor, I want a simple error page with a way to try again, so that I am not stuck.
+49. As a visitor, I want the page to keep working while Remote is unavailable, so that I can still look someone up.
+50. As a visitor, I want a warning when the data is old, so that I do not rely on it by mistake.
+51. As a visitor, I want a saved copy to be clearly labelled, so that I do not take it for live data.
+52. As a visitor, I want an open page to pick up new data once a warning would be due, so that I do not have to reload it.
+53. As a visitor, I want a clear message when a company has no current employees, so that I do not think the page is broken.
+54. As a visitor, I want a simple error page with a way to try again, so that I am not stuck.
 
 ### Use it my way
 
-52. As a keyboard user, I want to use the cards on screen, search, the filter and the panels without a mouse, so that I can reach anyone.
-53. As a keyboard user, I want focus to move into a panel when it opens and back when it closes, so that I keep my place.
-54. As a screen reader user, I want controls, panels and notices to have proper names, so that I can follow the page.
-55. As someone sensitive to motion, I want animation turned off when my device asks for that, so that the page is comfortable to use.
-56. As a phone user, I want the details panel to leave part of the chart visible, so that I can still see the person I chose.
+55. As a keyboard user, I want to use the cards on screen, search, the filter and the panels without a mouse, so that I can reach anyone.
+56. As a keyboard user, I want focus to move into a panel when it opens and back when it closes, so that I keep my place.
+57. As a screen reader user, I want controls, panels and notices to have proper names, so that I can follow the page.
+58. As someone sensitive to motion, I want animation turned off when my device asks for that, so that the page is comfortable to use.
+59. As a phone user, I want the details panel to leave part of the chart visible, so that I can still see the person I chose.
 
 ### Privacy and operation
 
-57. As an employee, I want my bank, address and contract data to stay on the server, so that the chart does not expose it.
-58. As an employee, I want an external manager's email kept out of the page, so that contact details are not leaked.
-59. As an employee, I want the page kept out of search engines, so that my details are not found through them.
-60. As a developer, I want the API token to stay on the server, so that visitors cannot use it.
-61. As a developer, I want page views not to cause API calls, so that traffic cannot use up the rate limit.
-62. As a developer, I want failures logged without tokens or response data, so that the logs are safe to read.
-63. As a developer, I want to run the app with one token and no database, so that setup takes minutes.
-64. As a translator, I want all the app's text in one message file, so that I can translate it without touching the code.
+60. As an employee, I want my bank, address and contract data to stay on the server, so that the chart does not expose it.
+61. As an employee, I want an external manager's email kept out of the page, so that contact details are not leaked.
+62. As an employee, I want the page kept out of search engines, so that my details are not found through them.
+63. As a developer, I want the API token to stay on the server, so that visitors cannot use it.
+64. As a developer, I want page views not to cause API calls, so that traffic cannot use up the rate limit.
+65. As a developer, I want failures logged without tokens or response data, so that the logs are safe to read.
+66. As a developer, I want to run the app with one token and no database, so that setup takes minutes.
+67. As a translator, I want all the app's text in one message file, so that I can translate it without touching the code.
 
 ## Implementation Decisions
 
@@ -205,6 +211,7 @@ Problems appear in this order:
 
 - Panning, zooming and drawing come from a library. The layout is custom: open branches sit side by side, and people with nobody shown below them stack in a grid.
 - A department filter shows only that department. The top card then stands for the department, and teams cannot be opened or closed.
+- People who left are shown by default, because some of them still have a team in Remote. Hiding them moves their reports directly under the company and leaves them out of the team counts. Search, details and Data health still include them.
 - Only one panel is open at a time.
 - Transitions take about a third of a second. A click during one continues from what is on screen.
 - Search shows up to 8 results.

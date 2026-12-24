@@ -27,7 +27,7 @@ export function visibleTree({ nodes, rootId }: OrgModel, expanded: ReadonlySet<s
   return { id: rootId, children: topMembers(rootId).map(member) };
 }
 
-const inDepartment = ({ person }: OrgNode, department: string) => !!person && (person.department ?? NO_DEPARTMENT) === department;
+export const inDepartment = ({ person }: OrgNode, department: string) => !!person && (person.department ?? NO_DEPARTMENT) === department;
 
 type Block = { width: number; place: (x: number, y: number) => void };
 

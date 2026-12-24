@@ -4,7 +4,7 @@ An interactive org chart built on Remote's public API. It shows who reports to w
 
 **Live app: https://remote-org-chart-ruddy.vercel.app** (no sign-in needed)
 
-- **Explore:** expand teams, search by name or title, or filter by department.
+- **Explore:** expand teams, search by name or title, filter by department, or hide people who left.
 - **Inspect:** choose someone to see their details, full reporting line and direct reports.
 - **Fix:** open **Data health** to find problems such as people who report to someone who has left.
 
@@ -84,6 +84,7 @@ Remote API ──> client ──> project ──> build-org ──> layout ─�
 | Manager who isn't in Remote | Shown under a card for that manager |
 | Circular reporting, unknown manager or archived manager | Shown under "Needs attention" |
 | Marked active, but employment has ended | Stays in place with a badge, so their team is not lost. They and their reports are flagged. |
+| People who left are hidden | Their reports move directly under the company, and their cards still name the manager who left |
 | Rehired, with an old end date still on record | The old end date is ignored |
 | Marked active, but not started yet | Badged "Not started" and counted as joining |
 | Manager has an end date | Their reports are flagged before the manager leaves |

@@ -29,6 +29,7 @@ I built this with Claude Code. It did the research, wrote the code, tests and do
 ## What I changed after using it
 
 - **Department filter.** Claude's version also kept every manager above the matching people, so Legal showed 7 outsiders for 6 people. I found that confusing, and it now shows only the department.
+- **Hiding people who left.** I asked for a way to hide and show them. A browser test found that the person you had chosen could slide out of view, so the chart now follows them.
 - **Animated transitions.** In the first version, every card jumped to a new place when a team opened or closed. I found it really difficult to follow and asked for animation. Teams now grow out of their manager, and the card you click stays where it is.
 - **Tests for every promise.** I asked for unit tests of all domain logic in their own folder, and a browser test for every edge case in the README. Claude then broke the rules on purpose to check that the tests noticed.
 - **Simpler code.** I asked for the components and then the org rules to be simplified. Each file now has one main job, and each data problem is one rule on one line. Claude compared the old and new org rules on the sandbox company and 4,000 random ones with messy data. The tree, employment states and problems were identical. With a department filter, the same people have the same managers, but some cards appear in a different order.

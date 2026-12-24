@@ -12,7 +12,10 @@ import { useMovingCards, type ViewIntent } from "./hooks/use-moving-cards";
 import { CardContext, OrgCard, type CardActions, type CardNode } from "./OrgCard";
 
 type Props = Omit<CardActions, "canToggle"> & {
+  /** Everyone, so a card can name a manager who is hidden, and cards can fold back into them. */
   model: OrgModel;
+  /** The part being drawn, with its own team counts. */
+  chart: OrgModel;
   placed: Placed[];
   /** Name of the department being shown on its own, if any. */
   filter: string | null;
@@ -32,7 +35,7 @@ function Connector({ sourceX, sourceY, targetX, targetY, targetPosition, style }
 const nodeTypes = { card: OrgCard };
 const edgeTypes = { connector: Connector };
 
-function Canvas({ model, placed, intent, expanded, selectedId, filter, onSelect, onToggle }: Props) {
+function Canvas({ model, chart, placed, intent, expanded, selectedId, filter, onSelect, onToggle }: Props) {
   const t = useTranslations("chart");
   const flow = useReactFlow();
   const container = useRef<HTMLDivElement>(null);
@@ -50,11 +53,11 @@ function Canvas({ model, placed, intent, expanded, selectedId, filter, onSelect,
       if (!parent || parent.kind === "company") return t("noManager");
       return parent.kind === "attention" ? t("unresolvedManager") : t("reportsTo", { manager: parent.label });
     };
-    const content = new Map(Object.values(model.nodes).map((node) => [node.id, { node, reportsTo: reportsTo(node) }]));
+    const content = new Map(Object.values(model.nodes).map((node) => [node.id, { node: chart.nodes[node.id] ?? node, reportsTo: reportsTo(node) }]));
     // With a filter, the top card stands for the department instead of the company.
     if (filter) content.set(ROOT_ID, { node: { ...model.nodes[ROOT_ID], label: filter, total: placed.length - 1 }, reportsTo: "" });
     return content;
-  }, [model, placed, filter, t]);
+  }, [model, chart, placed, filter, t]);
 
   const nodes = cards.flatMap<CardNode>(({ id, x, y, opacity }) => {
     const data = content.get(id);

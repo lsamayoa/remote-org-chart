@@ -10,7 +10,8 @@
     "live": "{summary}. Updated from Remote {time} UTC",
     "snapshot": "{summary}. Saved copy from {time} UTC",
     "departmentFilter": "Filter by department",
-    "allDepartments": "All departments"
+    "allDepartments": "All departments",
+    "showLeft": "Show people who left"
   },
   "notice": {
     "savedCopy": "Live data from Remote isn't available right now, so this is a saved copy. It may be out of date.",

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ATTENTION_ID, ROOT_ID, ancestorsOf, buildOrg, isInLoop } from "@/lib/org/build-org";
+import { ATTENTION_ID, ROOT_ID, ancestorsOf, buildOrg, isInLoop, withoutPeopleWhoLeft } from "@/lib/org/build-org";
 import { layoutTree, visibleTree } from "@/lib/org/layout";
 import type { Lifecycle, ManagerRef } from "@/lib/org/types";
 import { build, flagged, outside, person, text, under } from "./people";
@@ -217,5 +217,34 @@ describe("ancestorsOf", () => {
 
   it("includes the card for a manager outside Remote", () => {
     expect(ancestorsOf(build(person("a", outside("Pat"))), "a").map((node) => node.label)).toEqual(["Acme", "Pat"]);
+  });
+});
+
+describe("withoutPeopleWhoLeft", () => {
+  const gone = { lifecycle: "offboarded" } as const;
+  const hide = (...people: ReturnType<typeof person>[]) => withoutPeopleWhoLeft(build(...people), "en-GB");
+
+  it("moves the reports of someone who left under the company, with their own team", () => {
+    const { nodes } = hide(person("ceo"), person("ex", under("ceo"), gone), person("lead", under("ex")), person("dev", under("lead")));
+    expect(Object.keys(nodes).sort()).toEqual(["ceo", ROOT_ID, "dev", "lead"]);
+    expect([nodes.lead.parentId, nodes.dev.parentId]).toEqual([ROOT_ID, "lead"]);
+    expect(nodes[ROOT_ID].childIds).toEqual(["lead", "ceo"]);
+  });
+
+  it("counts teams without the people who left", () => {
+    const { nodes } = hide(person("ceo"), person("ex", under("ceo"), gone), person("dev", under("ceo")));
+    expect([nodes[ROOT_ID].total, nodes.ceo.total]).toEqual([2, 1]);
+  });
+
+  it("drops a group card once everyone in it has left, and keeps one that still has people", () => {
+    expect(hide(person("a", under("ghost"), gone)).nodes[ATTENTION_ID]).toBeUndefined();
+    expect(hide(person("a", under("ghost"), gone), person("b", under("ghost"))).nodes[ATTENTION_ID].childIds).toEqual(["b"]);
+  });
+
+  it("keeps people who are leaving or joining, and does not change the full chart", () => {
+    const full = build(person("a", undefined, { lifecycle: "leaving" }), person("b", undefined, { lifecycle: "upcoming" }), person("ex", undefined, gone));
+    const before = structuredClone(full);
+    expect(withoutPeopleWhoLeft(full, "en-GB").nodes[ROOT_ID].childIds).toEqual(["a", "b"]);
+    expect(full).toEqual(before);
   });
 });

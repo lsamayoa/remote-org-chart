@@ -10,12 +10,14 @@ type Props = {
   source: "live" | "snapshot";
   department: string;
   onDepartment: (department: string) => void;
+  showLeft: boolean;
+  onShowLeft: (show: boolean) => void;
   /** The search box and the Data health button. */
   search: ReactNode;
   health: ReactNode;
 };
 
-export function Header({ model, fetchedAt, source, department, onDepartment, search, health }: Props) {
+export function Header({ model, fetchedAt, source, department, onDepartment, showLeft, onShowLeft, search, health }: Props) {
   const t = useTranslations();
   const format = useFormatter();
   const { headcount, joining, left } = model;
@@ -41,6 +43,12 @@ export function Header({ model, fetchedAt, source, department, onDepartment, sea
         ))}
         <option value={NO_DEPARTMENT}>{t("missing.department")}</option>
       </select>
+      {left > 0 && (
+        <label className="flex h-10 items-center gap-2 text-sm">
+          <input type="checkbox" checked={showLeft} onChange={(event) => onShowLeft(event.target.checked)} className="size-4 accent-accent" />
+          {t("header.showLeft")}
+        </label>
+      )}
       {health}
     </header>
   );

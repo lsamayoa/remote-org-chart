@@ -63,6 +63,35 @@ for (const [name, problem, everyone] of [
   });
 }
 
+test("people who left can be hidden, without losing the people who report to them", async ({ page }) => {
+  const total = chart(page).getByText(/^\d+ people$/);
+  const everyone = parseInt(await total.innerText());
+
+  const box = page.getByRole("checkbox", { name: "Show people who left" });
+  await expect(box).toBeChecked();
+  await box.uncheck();
+  await expect(total).toHaveText(`${everyone - 1} people`);
+  await box.check();
+  await expect(total).toHaveText(`${everyone} people`);
+
+  // The chosen person stays in view, and their card and details still name the manager who left.
+  const report = await open(page, "Omar Haddad");
+  await box.uncheck();
+  await expect(chart(page).locator("button[aria-pressed]", { hasText: /^Mia Rossi/ })).toHaveCount(0);
+  await expect(report.card).toBeInViewport();
+  await expect(report.card).toContainText("Reports to Mia Rossi");
+  expect(await report.above()).toEqual(["Messy Test Company", "Mia Rossi"]);
+
+  // Choosing someone who left brings them back.
+  const manager = await open(page, "Mia Rossi");
+  await expect(manager.card).toContainText("Employment ended");
+  await expect(box).toBeChecked();
+
+  // Hiding them again closes their details, because their card is gone.
+  await box.uncheck();
+  await expect(manager.details).toHaveCount(0);
+});
+
 test("employment ended but marked active: keeps their place and team, and both are flagged", async ({ page }) => {
   const manager = await open(page, "Mia Rossi");
   await expect(manager.card).toContainText("Employment ended");
