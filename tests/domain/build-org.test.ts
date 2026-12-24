@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ATTENTION_ID, ROOT_ID, ancestorsOf, findLoopMembers } from "@/lib/org/build-org";
+import { ATTENTION_ID, ROOT_ID, ancestorsOf, isInLoop } from "@/lib/org/build-org";
 import { layoutTree, visibleTree } from "@/lib/org/layout";
 import type { Lifecycle, ManagerRef } from "@/lib/org/types";
 import { build, flagged, outside, person, under } from "./people";
@@ -176,14 +176,19 @@ describe("order and totals", () => {
     expect(org.issues).toEqual([]);
   });
 
+  it("reports a loop once, without also warning that a manager in it is leaving", () => {
+    const org = build(person("a", under("b")), person("b", under("a"), { lifecycle: "leaving" }));
+    expect(org.issues).toEqual([{ kind: "loop", personIds: ["a", "b"] }]);
+  });
+
   it("does not ask someone who has left to replace a manager who is leaving", () => {
     const org = build(person("boss", undefined, { lifecycle: "leaving" }), person("a", under("boss"), { lifecycle: "offboarded" }));
     expect(flagged(org, "leaving-manager")).toBeUndefined();
   });
 });
 
-describe("findLoopMembers", () => {
-  const loops = (...people: ReturnType<typeof person>[]) => [...findLoopMembers(new Map(people.map((p) => [p.id, p])))].sort();
+describe("isInLoop", () => {
+  const loops = (...people: ReturnType<typeof person>[]) => people.map((p) => p.id).filter((id) => isInLoop(id, new Map(people.map((p) => [p.id, p])))).sort();
 
   it("finds nobody in a healthy team", () => expect(loops(person("a"), person("b", under("a")), person("c", under("b")))).toEqual([]));
   it("finds nobody when the line ends at an unknown person", () => expect(loops(person("a", under("ghost")))).toEqual([]));

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { t } from "../../i18n";
-import type { Lifecycle, ManagerRef, Person } from "../org/types";
+import { lifecycleOf } from "../org/lifecycle";
+import type { ManagerRef, Person } from "../org/types";
 
 /** Blank strings are treated as missing. A field of the wrong type is also treated as missing. */
 const text = z
@@ -27,24 +28,6 @@ const employment = z.object({
   manager_employment_id: text,
 });
 type Employment = z.infer<typeof employment>;
-
-type LifecycleFields = Pick<Employment, "status" | "employment_lifecycle_stage" | "termination_date" | "provisional_start_date">;
-
-export function lifecycleOf(e: LifecycleFields, today: string): Lifecycle {
-  if (e.status === "archived" || e.status === "deleted") return "archived";
-  if (e.status === "active" || e.status === "offboarding") {
-    // An end date from before the start date is left over from earlier employment, as with a rehire.
-    const stale = e.termination_date && e.provisional_start_date && e.termination_date < e.provisional_start_date;
-    const endDate = stale ? null : e.termination_date;
-    // Remote can report `active` for someone whose employment has already ended.
-    if (e.employment_lifecycle_stage === "offboarded" || (endDate && endDate < today)) return "offboarded";
-    // Remote also reports `active` once paperwork is done, which can be weeks before the first day.
-    if (e.provisional_start_date && e.provisional_start_date > today) return "upcoming";
-    return e.status === "offboarding" || endDate ? "leaving" : "active";
-  }
-  // Everything else (created, invited, review, pre_hire, ...) happens before someone is active.
-  return "onboarding";
-}
 
 /** Reduces raw Remote records to chart fields. One bad record never breaks the whole chart. */
 export function projectEmployments(raw: unknown[], today = new Date().toISOString().slice(0, 10)) {

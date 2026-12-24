@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Lifecycle } from "@/lib/org/types";
-import { lifecycleOf } from "@/lib/remote/project";
+import { lifecycleOf } from "@/lib/org/lifecycle";
 import { TODAY } from "./people";
 
 describe("lifecycleOf", () => {

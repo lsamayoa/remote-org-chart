@@ -1,30 +1,21 @@
 import { t } from "../../i18n";
-import type { Issue, IssueKind, OrgData, OrgModel, OrgNode, Person } from "./types";
+import { findIssues, type Link } from "./issues";
+import type { OrgData, OrgModel, OrgNode, Person } from "./types";
 
 export const ROOT_ID = "company";
 export const ATTENTION_ID = "attention";
 
-/** Finds everyone who is part of a reporting loop, but not people who merely report into one. */
-export function findLoopMembers(people: Map<string, Person>): Set<string> {
-  const done = new Set<string>();
-  const members = new Set<string>();
+const managerId = (person: Person | undefined) => (person?.manager.kind === "internal" ? person.manager.id : undefined);
 
-  for (const start of people.keys()) {
-    const path: string[] = [];
-    const position = new Map<string, number>();
-    let id: string | undefined = start;
-
-    while (id && people.has(id) && !done.has(id) && !position.has(id)) {
-      position.set(id, path.length);
-      path.push(id);
-      const manager: Person["manager"] = people.get(id)!.manager;
-      id = manager.kind === "internal" ? manager.id : undefined;
-    }
-    // Coming back to someone on this path closes a loop, starting at their position.
-    if (id && position.has(id)) path.slice(position.get(id)).forEach((m) => members.add(m));
-    path.forEach((visited) => done.add(visited));
+/** True for someone who ends up at themselves by going up the managers, but not for people who report into a loop. */
+export function isInLoop(id: string, people: Map<string, Person>): boolean {
+  const seen = new Set<string>();
+  let up = managerId(people.get(id));
+  while (up && up !== id && !seen.has(up)) {
+    seen.add(up);
+    up = managerId(people.get(up));
   }
-  return members;
+  return up === id;
 }
 
 /**
@@ -32,92 +23,49 @@ export function findLoopMembers(people: Map<string, Person>): Set<string> {
  * Every current person appears exactly once, however broken their manager link is.
  */
 export function buildOrg(data: Pick<OrgData, "company" | "people">): OrgModel {
-  const everyone = new Map(data.people.map((p) => [p.id, p]));
-  const current = new Map([...everyone].filter(([, p]) => p.lifecycle !== "archived"));
-  const loops = findLoopMembers(current);
+  const everyone = new Map(data.people.map((person) => [person.id, person]));
+  const current = new Map([...everyone].filter(([, person]) => person.lifecycle !== "archived"));
+  const links = [...current.values()].map((person): Link => ({
+    person,
+    boss: everyone.get(managerId(person) ?? ""),
+    inLoop: isInLoop(person.id, current),
+  }));
 
-  const nodes: Record<string, OrgNode> = {
-    [ROOT_ID]: { id: ROOT_ID, kind: "company", label: data.company, parentId: null, childIds: [], total: 0 },
-  };
-  const found = new Map<IssueKind, string[]>();
-  const flag = (kind: IssueKind, id: string) => found.set(kind, [...(found.get(kind) ?? []), id]);
-
-  /** Groups are created on demand, so a clean org has no empty "Needs attention" card. */
-  const group = (id: string, kind: "attention" | "external", label: string) => {
-    nodes[id] ??= { id, kind, label, parentId: ROOT_ID, childIds: [], total: 0 };
+  const nodes: Record<string, OrgNode> = {};
+  /** Adds a card once. Groups are added when first needed, so a clean org has no "Needs attention" card. */
+  const add = (id: string, kind: OrgNode["kind"], label: string, parentId: string | null, person?: Person) => {
+    nodes[id] ??= { id, kind, label, person, parentId, childIds: [], total: 0 };
     return id;
   };
-  const needsAttention = (kind: IssueKind, id: string) => {
-    flag(kind, id);
-    return group(ATTENTION_ID, "attention", t.chart.attention);
-  };
-
-  const findParent = ({ id, manager, lifecycle }: Person): string => {
-    if (manager.kind === "none") {
-      flag("no-manager", id);
-      return ROOT_ID;
-    }
-    if (manager.kind === "external") return group(`external:${manager.key}`, "external", manager.name);
-    if (loops.has(id)) return needsAttention("loop", id);
-
-    const boss = everyone.get(manager.id);
-    if (!boss) return needsAttention("unknown-manager", id);
-    if (boss.lifecycle === "archived") return needsAttention("archived-manager", id);
-    // Someone who has left does not need a new manager.
-    if (lifecycle !== "offboarded") {
-      if (boss.lifecycle === "offboarded") flag("departed-manager", id);
-      if (boss.lifecycle === "leaving") flag("leaving-manager", id);
-    }
+  const parentOf = ({ person: { manager }, boss, inLoop }: Link) => {
+    if (manager.kind === "none") return ROOT_ID;
+    if (manager.kind === "external") return add(`external:${manager.key}`, "external", manager.name, ROOT_ID);
+    if (inLoop || !boss || boss.lifecycle === "archived") return add(ATTENTION_ID, "attention", t.chart.attention, ROOT_ID);
     return boss.id;
   };
 
-  for (const person of current.values()) {
-    nodes[person.id] = {
-      id: person.id,
-      kind: "person",
-      label: person.name,
-      person,
-      parentId: findParent(person),
-      childIds: [],
-      total: 0,
-    };
-    if (person.lifecycle === "offboarded") flag("still-active", person.id);
-    if (person.startOverdue) flag("start-overdue", person.id);
-    if (!person.department) flag("no-department", person.id);
-    if (!person.title) flag("no-title", person.id);
-  }
-
+  add(ROOT_ID, "company", data.company, null);
+  for (const link of links) add(link.person.id, "person", link.person.name, parentOf(link), link.person);
   for (const node of Object.values(nodes)) if (node.parentId) nodes[node.parentId].childIds.push(node.id);
 
-  const countBelow = (node: OrgNode): number =>
-    (node.total = node.childIds.reduce((sum, id) => {
-      const child = nodes[id];
-      return sum + countBelow(child) + (child.kind === "person" ? 1 : 0);
-    }, 0));
-  countBelow(nodes[ROOT_ID]);
-
   // Largest teams first, then by name, so the order is stable between refreshes.
-  for (const node of Object.values(nodes)) {
-    node.childIds.sort(
-      (a, b) => nodes[b].total - nodes[a].total || t.format.compareNames(nodes[a].label, nodes[b].label) || (a < b ? -1 : 1),
-    );
-  }
+  const byTeamSize = (a: string, b: string) =>
+    nodes[b].total - nodes[a].total || t.format.compareNames(nodes[a].label, nodes[b].label) || (a < b ? -1 : 1);
+  /** Counts and sorts from the bottom up, and returns how many people this card and its team add. */
+  const finish = (node: OrgNode): number => {
+    for (const id of node.childIds) node.total += finish(nodes[id]);
+    node.childIds.sort(byTeamSize);
+    return node.total + (node.person ? 1 : 0);
+  };
+  finish(nodes[ROOT_ID]);
 
-  const order: IssueKind[] = [
-    "departed-manager", "leaving-manager", "loop", "unknown-manager", "archived-manager",
-    "still-active", "start-overdue", "no-manager", "no-department", "no-title",
-  ];
-  const issues: Issue[] = order.flatMap((kind) => (found.has(kind) ? [{ kind, personIds: found.get(kind)! }] : []));
-  const departments = [...new Set([...current.values()].flatMap((p) => p.department ?? []))].sort(t.format.compareNames);
-
-  const count = (...states: Person["lifecycle"][]) => [...current.values()].filter((p) => states.includes(p.lifecycle)).length;
-
+  const count = (...states: Person["lifecycle"][]) => links.filter(({ person }) => states.includes(person.lifecycle)).length;
   return {
     rootId: ROOT_ID,
     nodes,
-    issues,
-    departments,
-    headcount: current.size,
+    issues: findIssues(links),
+    departments: [...new Set(links.flatMap(({ person }) => person.department ?? []))].sort(t.format.compareNames),
+    headcount: links.length,
     joining: count("upcoming", "onboarding"),
     left: count("offboarded"),
   };

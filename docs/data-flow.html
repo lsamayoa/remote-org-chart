@@ -114,7 +114,7 @@ ul.plain{margin:0;padding-left:1.1em}ul.plain li{margin-bottom:8px}
 
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),TODAY='2026-12-24';
-// Same rules as src/lib/remote/project.ts and src/lib/org/build-org.ts, applied to made-up records.
+// Same rules as src/lib/org/lifecycle.ts, build-org.ts and issues.ts, applied to made-up records.
 const life=e=>{if(['archived','deleted'].includes(e.status))return'archived';
  if(['active','offboarding'].includes(e.status)){const end=e.termination_date&&e.provisional_start_date&&e.termination_date<e.provisional_start_date?null:e.termination_date;if(e.employment_lifecycle_stage==='offboarded'||(end&&end<TODAY))return'offboarded';
  if(e.provisional_start_date&&e.provisional_start_date>TODAY)return'upcoming';return e.status==='offboarding'||end?'leaving':'active'}return'onboarding'};
@@ -143,7 +143,7 @@ bars('size',[['Full records',1073,'1,073 KB'],['Kept by the app',64,'64 KB',1]],
 bars('status',[['Working',137],['Leaving',6],['Not started',53,,1],['Onboarding',7],['Has left',14,,1],['Archived',25]],137);
 const dl=(id,rows)=>$(id).innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd>${r[2]===undefined?'':`<dd class="c">${r[2]}</dd>`}</div>`).join('');
 dl('place',[['Manager found','Under that manager, even if the manager has left',196],['No manager','Directly under the company',21],['Manager outside Remote','Under a card with that manager’s name',0],['People who manage each other','Under “Needs attention”, which stops an endless loop',0],['Manager unknown or archived','Under “Needs attention”',0]]);
-dl('files',[['Fetch','<code>src/lib/remote/client.ts</code>'],['Reduce and set status','<code>src/lib/remote/project.ts</code>'],['Fall back to the saved copy','<code>src/lib/load-org.ts</code>'],['Cache the page','<code>src/app/page.tsx</code>'],['Build tree, find problems','<code>src/lib/org/build-org.ts</code>'],['Position the cards','<code>src/lib/org/layout.ts</code>']]);
+dl('files',[['Fetch','<code>src/lib/remote/client.ts</code>'],['Reduce','<code>src/lib/remote/project.ts</code>'],['Set each status','<code>src/lib/org/lifecycle.ts</code>'],['Fall back to the saved copy','<code>src/lib/load-org.ts</code>'],['Cache the page','<code>src/app/page.tsx</code>'],['Build the tree','<code>src/lib/org/build-org.ts</code>'],['Find problems','<code>src/lib/org/issues.ts</code>'],['Position the cards','<code>src/lib/org/layout.ts</code>']]);
 // The map: three land masses and one route. Runs left to right when wide, top to bottom when narrow.
 const stops=[['Remote’s API','242 records'],['Fetch','6 read-only calls'],['Reduce','48 fields become 9'],['Build the tree','217 people, 1 place each'],['Cache','for 5 minutes'],['Browser','draws the chart']];
 const draw=()=>{const s=$('map'),W=s.clientWidth;if(!W)return;const wide=W>=940,H=wide?400:660;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';

@@ -14,25 +14,17 @@ export type Placed = { id: string; x: number; y: number; stacked: boolean; paren
  * With a department filter it shows only that department. People whose manager works elsewhere
  * go directly under the top card, because a line to a more distant manager would be wrong.
  */
-export function visibleTree(model: OrgModel, expanded: ReadonlySet<string>, department: string | null): VisibleNode {
+export function visibleTree({ nodes, rootId }: OrgModel, expanded: ReadonlySet<string>, department: string | null): VisibleNode {
   if (!department) {
-    const visit = (id: string): VisibleNode => ({ id, children: expanded.has(id) ? model.nodes[id].childIds.map(visit) : [] });
-    return visit(model.rootId);
+    const visit = (id: string): VisibleNode => ({ id, children: expanded.has(id) ? nodes[id].childIds.map(visit) : [] });
+    return visit(rootId);
   }
-  /** The nearest people below this node who are in the department, each with their own team. */
-  const membersBelow = (id: string): VisibleNode[] =>
-    model.nodes[id].childIds.flatMap((child) => (inDepartment(model.nodes[child], department) ? [member(child)] : membersBelow(child)));
-  const elsewhere: VisibleNode[] = [];
-  const member = (id: string): VisibleNode => {
-    const children: VisibleNode[] = [];
-    for (const child of model.nodes[id].childIds) {
-      if (inDepartment(model.nodes[child], department)) children.push(member(child));
-      else elsewhere.push(...membersBelow(child));
-    }
-    return { id, children };
-  };
-  const top = membersBelow(model.rootId);
-  return { id: model.rootId, children: [...top, ...elsewhere] };
+  const isMember = (id: string) => inDepartment(nodes[id], department);
+  const member = (id: string): VisibleNode => ({ id, children: nodes[id].childIds.filter(isMember).map(member) });
+  /** Everyone in the department whose own manager is not. */
+  const topMembers = (id: string): string[] =>
+    nodes[id].childIds.flatMap((child) => [...(isMember(child) && !isMember(id) ? [child] : []), ...topMembers(child)]);
+  return { id: rootId, children: topMembers(rootId).map(member) };
 }
 
 const inDepartment = ({ person }: OrgNode, department: string) => !!person && (person.department ?? NO_DEPARTMENT) === department;

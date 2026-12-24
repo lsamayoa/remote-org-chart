@@ -43,7 +43,9 @@ Remote API ──> client ──> project ──> build-org ──> layout ─�
 |---|---|
 | `src/lib/remote/client.ts` | Calls Remote, follows pages, retries temporary failures |
 | `src/lib/remote/project.ts` | Reduces each record to the fields the chart needs |
-| `src/lib/org/build-org.ts` | Builds the tree and finds data problems |
+| `src/lib/org/lifecycle.ts` | Works out where someone is in their employment |
+| `src/lib/org/build-org.ts` | Builds the tree |
+| `src/lib/org/issues.ts` | Lists the data problems, one rule per line |
 | `src/lib/org/layout.ts` | Positions the cards |
 | `src/lib/org/search.ts` | Finds people by name or title |
 | `src/lib/org/transition.ts` | Animates cards between two layouts |
