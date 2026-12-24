@@ -52,7 +52,14 @@ for (const reducedMotion of ["no-preference", "reduce"] as const) {
     await page.getByRole("button", { name: "Fit to screen" }).click();
     const name = await chart.getByRole("button", { name: /^Expand / }).first().getAttribute("aria-label");
     const toggle = chart.getByRole("button", { name: name!.replace("Expand ", "") });
-    const before = (await toggle.boundingBox())!;
+    // The view may still be zooming out, so wait until the card has stopped moving.
+    let before = (await toggle.boundingBox())!;
+    await expect(async () => {
+      const previous = before;
+      await page.waitForTimeout(150);
+      before = (await toggle.boundingBox())!;
+      expect(before).toEqual(previous);
+    }).toPass({ timeout: 5_000 });
     const cards = await chart.locator("button[aria-pressed]").count();
 
     // Measure on every frame, so a jump during the transition is caught too.

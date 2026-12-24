@@ -2,6 +2,8 @@
 
 An interactive org chart built on Remote's public API. It shows who reports to whom, and points out the records that make the chart wrong.
 
+**Live app: https://remote-org-chart-ruddy.vercel.app** (no sign-in needed)
+
 - **Explore:** expand teams, search by name or title, or filter by department.
 - **Inspect:** choose someone to see their details, full reporting line and direct reports.
 - **Fix:** open **Data health** to find problems such as people who report to someone who has left.
@@ -131,7 +133,7 @@ I compared the MCP server with the REST API on the same day, with read-only acce
 1. Import the GitHub repository in Vercel. No build settings need changing.
 2. Add `REMOTE_API_TOKEN` as an environment variable for Production, and mark it as sensitive.
 3. Deploy, then check that the header says "Updated from Remote" with a recent time.
-4. Optionally, test the live site: `BASE_URL=https://your-app.vercel.app npm run test:e2e`. Tests that need the mock API are skipped.
+4. Optionally, test the live site: `BASE_URL=https://remote-org-chart-ruddy.vercel.app npm run test:e2e`. Tests that need the mock API are skipped.
 
 To replace the token, update the variable and redeploy. The API address defaults to the sandbox. Set `REMOTE_API_URL` to change it.
 
@@ -158,4 +160,4 @@ Observed in the sandbox on 24 December 2026:
 - The bulk endpoint has no way to choose fields. That, or managers on the ordinary list endpoint, would avoid receiving bank and address data.
 - 53 more people had the status `active` although their start date was still in the future.
 
-See [the build spec](docs/SPEC.md) for scope and [how AI was used](AI_WORKFLOW.md).
+It took me less than 4 hours of active time over two days. See [the build spec](docs/SPEC.md) for scope and [how AI was used](AI_WORKFLOW.md).
