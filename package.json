@@ -12,6 +12,7 @@
     "start": "next start",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run",
+    "test:domain": "vitest run tests/domain",
     "test:e2e": "playwright test",
     "snapshot": "node --env-file=.env.local --conditions=react-server --import tsx scripts/snapshot.ts"
   },

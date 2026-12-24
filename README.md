@@ -22,7 +22,8 @@ Open http://localhost:3000. Without a valid token, the app shows a saved copy of
 
 | Command | What it does |
 |---|---|
-| `npm test` | Tests the org rules, API client, layout and failure cases |
+| `npm test` | Runs all unit tests: domain rules, API client and failure cases |
+| `npm run test:domain` | Runs only the domain rules in `tests/domain/`: employment status, data cleaning, reporting lines, search, layout and transitions |
 | `npm run test:e2e` | Builds the app and tests it in a desktop and a mobile browser, using a mock API with deliberately bad data. Run `npx playwright install chromium` first, and `npm run build` afterwards to go back to real data. |
 | `npm run typecheck` | Checks types |
 | `npm run snapshot` | Refreshes the saved copy from the sandbox |
@@ -42,6 +43,7 @@ Remote API ──> client ──> project ──> build-org ──> layout ─�
 | `src/lib/remote/project.ts` | Reduces each record to the fields the chart needs |
 | `src/lib/org/build-org.ts` | Builds the tree and finds data problems |
 | `src/lib/org/layout.ts` | Positions the cards |
+| `src/lib/org/search.ts` | Finds people by name or title |
 | `src/lib/org/transition.ts` | Animates cards between two layouts |
 | `src/lib/load-org.ts` | Loads the data, or the saved copy if a build cannot |
 | `src/components/` | The interface |
