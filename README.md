@@ -163,4 +163,4 @@ Observed in the sandbox on 24 December 2026:
 - The bulk endpoint has no way to choose fields. That, or managers on the ordinary list endpoint, would avoid receiving bank and address data.
 - 53 more people had the status `active` although their start date was still in the future.
 
-It took me less than 4 hours of active time over two days. See [the build spec](docs/SPEC.md) for scope and [how AI was used](AI_WORKFLOW.md).
+It took me less than 4 hours of active time over two days. See [the spec](docs/SPEC.md) for every feature and rule and [how AI was used](AI_WORKFLOW.md).

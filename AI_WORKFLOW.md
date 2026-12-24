@@ -6,7 +6,7 @@ I built this with Claude Code. It did the research, wrote the code, tests and do
 
 1. **Challenge the brief.** Claude read the challenge and Remote's current docs, then listed the open decisions with a recommendation for each. I settled them before any code was written.
 2. **Test the riskiest assumption.** The design depended on the bulk endpoint, so read-only sandbox calls came first.
-3. **Write a short spec.** Scope and edge-case rules are in [docs/SPEC.md](docs/SPEC.md).
+3. **Write a short spec.** It set the scope and edge-case rules before the build. [docs/SPEC.md](docs/SPEC.md) now describes the finished app.
 4. **Build from the data outwards.** API client and org rules with tests, then the interface.
 5. **Check the real thing.** Live data, desktop and mobile browsers, and a build with a rejected token.
 
