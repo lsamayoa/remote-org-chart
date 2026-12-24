@@ -1,6 +1,6 @@
 import { Handle, Position, type Node, type NodeProps } from "@xyflow/react";
+import { useFormatter, useTranslations } from "next-intl";
 import { createContext, memo, useContext } from "react";
-import { t } from "@/i18n";
 import { CARD } from "@/lib/org/layout";
 import type { OrgNode, Person } from "@/lib/org/types";
 
@@ -28,6 +28,7 @@ const LOOK: Record<OrgNode["kind"], string> = {
 /** Moving a card does not change its content, so it only redraws when its data does. */
 export const OrgCard = memo(
   function OrgCard({ data: { node, reportsTo } }: NodeProps<CardNode>) {
+    const t = useTranslations("chart");
     const { selectedId, canToggle, onSelect } = useContext(CardContext);
     const selected = selectedId === node.id;
 
@@ -47,7 +48,7 @@ export const OrgCard = memo(
         ) : (
           <div className={`${BOX} ${LOOK[node.kind]}`}>
             <span className="line-clamp-1 text-sm font-semibold">{node.label}</span>
-            <span className="text-xs opacity-80">{groupText(node)}</span>
+            <span className="text-xs opacity-80">{t(node.kind as Exclude<OrgNode["kind"], "person">, { count: node.total })}</span>
           </div>
         )}
         {canToggle && node.childIds.length > 0 && <ToggleTeam node={node} />}
@@ -58,40 +59,37 @@ export const OrgCard = memo(
   (before, after) => before.data === after.data,
 );
 
-function groupText({ kind, total }: OrgNode) {
-  if (kind === "company") return t.people(total);
-  return kind === "external" ? t.chart.externalManager : t.chart.attentionHelp;
-}
-
 function PersonDetails({ name, person, reportsTo }: { name: string; person: Person; reportsTo: string }) {
+  const t = useTranslations();
   return (
     <>
       <span className="flex items-start gap-2">
         <span className="line-clamp-1 flex-1 text-sm font-semibold">{name}</span>
         {person.lifecycle !== "active" && (
-          <span className="shrink-0 rounded bg-warn-soft px-1.5 py-0.5 text-[10px] font-semibold text-warn">{t.status[person.lifecycle]}</span>
+          <span className="shrink-0 rounded bg-warn-soft px-1.5 py-0.5 text-[10px] font-semibold text-warn">{t(`status.${person.lifecycle}`)}</span>
         )}
       </span>
-      <span className="line-clamp-1 text-xs">{person.title ?? t.missing.title}</span>
-      <span className="mt-1 line-clamp-1 text-[11px] text-muted">{person.department ?? t.missing.department}</span>
+      <span className="line-clamp-1 text-xs">{person.title ?? t("missing.title")}</span>
+      <span className="mt-1 line-clamp-1 text-[11px] text-muted">{person.department ?? t("missing.department")}</span>
       <span className="line-clamp-1 text-[11px] text-muted">{reportsTo}</span>
     </>
   );
 }
 
 function ToggleTeam({ node }: { node: OrgNode }) {
+  const t = useTranslations("chart");
+  const format = useFormatter();
   const { expanded, onToggle } = useContext(CardContext);
   const open = expanded.has(node.id);
-  const label = open ? t.chart.collapse : t.chart.expand;
 
   return (
     <button
       onClick={() => onToggle(node.id)}
       aria-expanded={open}
-      aria-label={label(node.label, node.total)}
+      aria-label={t(open ? "collapse" : "expand", { name: node.label, count: node.total })}
       className="absolute -bottom-3 left-1/2 flex h-6 min-w-11 -translate-x-1/2 items-center justify-center gap-1 rounded-full border border-accent bg-white px-2 text-xs font-semibold text-accent hover:bg-accent-soft"
     >
-      {t.format.number(node.total)}
+      {format.number(node.total)}
       <svg viewBox="0 0 10 6" className={`w-2 transition-transform duration-300 ${open ? "rotate-180" : ""}`} aria-hidden>
         <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.8" />
       </svg>

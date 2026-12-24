@@ -2,10 +2,10 @@ import { describe, expect, it } from "vitest";
 import snapshot from "@/data/snapshot.json";
 import { buildOrg, ROOT_ID } from "@/lib/org/build-org";
 import { CARD, layoutTree, NO_DEPARTMENT, visibleTree, type VisibleNode } from "@/lib/org/layout";
-import { build, person, under } from "./people";
+import { build, person, text, under } from "./people";
 
 describe("the whole sandbox company", () => {
-  const org = buildOrg(snapshot as Parameters<typeof buildOrg>[0]);
+  const org = buildOrg(snapshot as Parameters<typeof buildOrg>[0], text);
   const everything = layoutTree(visibleTree(org, new Set(Object.keys(org.nodes)), null));
 
   it("shows every current person exactly once when fully expanded", () => {

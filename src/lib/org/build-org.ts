@@ -1,9 +1,11 @@
-import { t } from "../../i18n";
 import { findIssues, type Link } from "./issues";
 import type { OrgData, OrgModel, OrgNode, Person } from "./types";
 
 export const ROOT_ID = "company";
 export const ATTENTION_ID = "attention";
+
+/** The words the chart needs, in the visitor's language. The locale decides how names are sorted. */
+export type ChartText = { locale: string; needsAttention: string; missingName: string; missingManagerName: string };
 
 const managerId = (person: Person | undefined) => (person?.manager.kind === "internal" ? person.manager.id : undefined);
 
@@ -22,7 +24,8 @@ export function isInLoop(id: string, people: Map<string, Person>): boolean {
  * Turns a flat list of people into one tree under the company.
  * Every current person appears exactly once, however broken their manager link is.
  */
-export function buildOrg(data: Pick<OrgData, "company" | "people">): OrgModel {
+export function buildOrg(data: Pick<OrgData, "company" | "people">, text: ChartText): OrgModel {
+  const { compare } = new Intl.Collator(text.locale);
   const everyone = new Map(data.people.map((person) => [person.id, person]));
   const current = new Map([...everyone].filter(([, person]) => person.lifecycle !== "archived"));
   const links = [...current.values()].map((person): Link => ({
@@ -39,18 +42,18 @@ export function buildOrg(data: Pick<OrgData, "company" | "people">): OrgModel {
   };
   const parentOf = ({ person: { manager }, boss, inLoop }: Link) => {
     if (manager.kind === "none") return ROOT_ID;
-    if (manager.kind === "external") return add(`external:${manager.key}`, "external", manager.name, ROOT_ID);
-    if (inLoop || !boss || boss.lifecycle === "archived") return add(ATTENTION_ID, "attention", t.chart.attention, ROOT_ID);
+    if (manager.kind === "external") return add(`external:${manager.key}`, "external", manager.name ?? text.missingManagerName, ROOT_ID);
+    if (inLoop || !boss || boss.lifecycle === "archived") return add(ATTENTION_ID, "attention", text.needsAttention, ROOT_ID);
     return boss.id;
   };
 
   add(ROOT_ID, "company", data.company, null);
-  for (const link of links) add(link.person.id, "person", link.person.name, parentOf(link), link.person);
+  for (const link of links) add(link.person.id, "person", link.person.name ?? text.missingName, parentOf(link), link.person);
   for (const node of Object.values(nodes)) if (node.parentId) nodes[node.parentId].childIds.push(node.id);
 
   // Largest teams first, then by name, so the order is stable between refreshes.
   const byTeamSize = (a: string, b: string) =>
-    nodes[b].total - nodes[a].total || t.format.compareNames(nodes[a].label, nodes[b].label) || (a < b ? -1 : 1);
+    nodes[b].total - nodes[a].total || compare(nodes[a].label, nodes[b].label) || (a < b ? -1 : 1);
   /** Counts and sorts from the bottom up, and returns how many people this card and its team add. */
   const finish = (node: OrgNode): number => {
     for (const id of node.childIds) node.total += finish(nodes[id]);
@@ -64,7 +67,7 @@ export function buildOrg(data: Pick<OrgData, "company" | "people">): OrgModel {
     rootId: ROOT_ID,
     nodes,
     issues: findIssues(links),
-    departments: [...new Set(links.flatMap(({ person }) => person.department ?? []))].sort(t.format.compareNames),
+    departments: [...new Set(links.flatMap(({ person }) => person.department ?? []))].sort(compare),
     headcount: links.length,
     joining: count("upcoming", "onboarding"),
     left: count("offboarded"),

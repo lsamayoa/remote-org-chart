@@ -7,8 +7,8 @@ const fold = (text: string) => text.normalize("NFD").replace(/\p{Diacritic}/gu, 
 export function searchPeople(model: OrgModel, query: string): OrgNode[] {
   const words = fold(query).split(/\s+/).filter(Boolean);
   if (!words.length) return [];
-  return Object.values(model.nodes).filter(({ person }) => {
-    const haystack = person && fold(`${person.name} ${person.fullName ?? ""} ${person.title ?? ""}`);
+  return Object.values(model.nodes).filter(({ label, person }) => {
+    const haystack = person && fold(`${label} ${person.fullName ?? ""} ${person.title ?? ""}`);
     return haystack && words.every((word) => haystack.includes(word));
   });
 }

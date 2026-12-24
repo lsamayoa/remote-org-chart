@@ -3,8 +3,8 @@
 import {
   Background, BaseEdge, Controls, Position, ReactFlow, ReactFlowProvider, useReactFlow, type Edge, type EdgeProps,
 } from "@xyflow/react";
+import { useTranslations } from "next-intl";
 import { useMemo, useRef } from "react";
-import { t } from "@/i18n";
 import { ROOT_ID } from "@/lib/org/build-org";
 import { CARD, type Placed } from "@/lib/org/layout";
 import type { OrgModel, OrgNode } from "@/lib/org/types";
@@ -17,17 +17,6 @@ type Props = Omit<CardActions, "canToggle"> & {
   /** Name of the department being shown on its own, if any. */
   filter: string | null;
   intent: ViewIntent | null;
-};
-
-/** React Flow has its own English text. Its hints about selecting and deleting cards do not apply here. */
-const CONTROL_LABELS = {
-  "node.a11yDescription.default": "",
-  "node.a11yDescription.keyboardDisabled": "",
-  "edge.a11yDescription.default": "",
-  "controls.ariaLabel": t.chart.controls,
-  "controls.zoomIn.ariaLabel": t.chart.zoomIn,
-  "controls.zoomOut.ariaLabel": t.chart.zoomOut,
-  "controls.fitView.ariaLabel": t.chart.fit,
 };
 
 /** Right-angled connector. Stacked cards are reached through the gap on their left. */
@@ -43,13 +32,8 @@ function Connector({ sourceX, sourceY, targetX, targetY, targetPosition, style }
 const nodeTypes = { card: OrgCard };
 const edgeTypes = { connector: Connector };
 
-function reportsTo(model: OrgModel, { parentId }: OrgNode) {
-  const parent = parentId ? model.nodes[parentId] : null;
-  if (!parent || parent.kind === "company") return t.chart.noManager;
-  return parent.kind === "attention" ? t.chart.unresolvedManager : t.chart.reportsTo(parent.label);
-}
-
 function Canvas({ model, placed, intent, expanded, selectedId, filter, onSelect, onToggle }: Props) {
+  const t = useTranslations("chart");
   const flow = useReactFlow();
   const container = useRef<HTMLDivElement>(null);
   const cards = useMovingCards(model, placed, intent, container);
@@ -61,11 +45,16 @@ function Canvas({ model, placed, intent, expanded, selectedId, filter, onSelect,
 
   /** Kept separate from positions, so card content stays the same object while it moves. */
   const content = useMemo(() => {
-    const content = new Map(Object.values(model.nodes).map((node) => [node.id, { node, reportsTo: reportsTo(model, node) }]));
+    const reportsTo = ({ parentId }: OrgNode) => {
+      const parent = parentId ? model.nodes[parentId] : null;
+      if (!parent || parent.kind === "company") return t("noManager");
+      return parent.kind === "attention" ? t("unresolvedManager") : t("reportsTo", { manager: parent.label });
+    };
+    const content = new Map(Object.values(model.nodes).map((node) => [node.id, { node, reportsTo: reportsTo(node) }]));
     // With a filter, the top card stands for the department instead of the company.
     if (filter) content.set(ROOT_ID, { node: { ...model.nodes[ROOT_ID], label: filter, total: placed.length - 1 }, reportsTo: "" });
     return content;
-  }, [model, placed, filter]);
+  }, [model, placed, filter, t]);
 
   const nodes = cards.flatMap<CardNode>(({ id, x, y, opacity }) => {
     const data = content.get(id);
@@ -74,6 +63,20 @@ function Canvas({ model, placed, intent, expanded, selectedId, filter, onSelect,
   });
   const edges = cards.flatMap<Edge>(({ id, parentId, stacked, opacity }) =>
     parentId ? [{ id, type: "connector", source: parentId, target: id, targetHandle: stacked ? "left" : "top", style: { opacity } }] : [],
+  );
+
+  /** React Flow has its own English text. Its hints about selecting and deleting cards do not apply here. */
+  const controlLabels = useMemo(
+    () => ({
+      "node.a11yDescription.default": "",
+      "node.a11yDescription.keyboardDisabled": "",
+      "edge.a11yDescription.default": "",
+      "controls.ariaLabel": t("controls"),
+      "controls.zoomIn.ariaLabel": t("zoomIn"),
+      "controls.zoomOut.ariaLabel": t("zoomOut"),
+      "controls.fitView.ariaLabel": t("fit"),
+    }),
+    [t],
   );
 
   /** Opens with the company at the top and readable cards, instead of shrinking the whole tree to fit. */
@@ -102,8 +105,8 @@ function Canvas({ model, placed, intent, expanded, selectedId, filter, onSelect,
         edgesFocusable={false}
         elementsSelectable={false}
         onlyRenderVisibleElements
-        aria-label={t.chart.label}
-        ariaLabelConfig={CONTROL_LABELS}
+        aria-label={t("label")}
+        ariaLabelConfig={controlLabels}
       >
         <Background color="#c3cdd3" gap={24} />
         <Controls showInteractive={false} className="m-4! overflow-hidden rounded-md border border-line bg-white" />

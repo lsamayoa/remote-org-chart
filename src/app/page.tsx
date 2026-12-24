@@ -1,3 +1,4 @@
+import { getLocale, getTranslations } from "next-intl/server";
 import { OrgExplorer } from "@/components/OrgExplorer";
 import { loadOrg } from "@/lib/load-org";
 import { buildOrg } from "@/lib/org/build-org";
@@ -9,5 +10,12 @@ export const dynamic = "force-static";
 
 export default async function Page() {
   const { data, source } = await loadOrg();
-  return <OrgExplorer model={buildOrg(data)} skipped={data.skipped} fetchedAt={data.fetchedAt} source={source} />;
+  const t = await getTranslations();
+  const model = buildOrg(data, {
+    locale: await getLocale(),
+    needsAttention: t("chart.needsAttention"),
+    missingName: t("missing.name"),
+    missingManagerName: t("missing.managerName"),
+  });
+  return <OrgExplorer model={model} skipped={data.skipped} fetchedAt={data.fetchedAt} source={source} />;
 }

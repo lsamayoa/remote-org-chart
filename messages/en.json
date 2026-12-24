@@ -1,0 +1,98 @@
+{
+  "page": { "title": "Org chart", "description": "Who reports to whom, using live data from Remote." },
+  "error": {
+    "title": "The org chart could not be shown",
+    "help": "Something went wrong while preparing it. Trying again usually fixes this.",
+    "retry": "Try again"
+  },
+  "header": {
+    "summary": "{current, plural, one {# current person} other {# current people}}{joining, plural, =0 {} other {, # joining}}{left, plural, =0 {} other {, # left}}",
+    "live": "{summary}. Updated from Remote {time} UTC",
+    "snapshot": "{summary}. Saved copy from {time} UTC",
+    "departmentFilter": "Filter by department",
+    "allDepartments": "All departments"
+  },
+  "notice": {
+    "savedCopy": "Live data from Remote isn't available right now, so this is a saved copy. It may be out of date.",
+    "oldData": "This data is more than 15 minutes old. Updates from Remote may be failing. This page keeps checking.",
+    "empty": "Remote returned no current employees for this company."
+  },
+  "search": {
+    "label": "Search by name or title",
+    "none": "No one matches that name or title.",
+    "found": "{count, number} found",
+    "tooMany": "Showing {shown, number} of {count, number}. Keep typing to narrow it down."
+  },
+  "chart": {
+    "label": "Organization chart",
+    "controls": "Chart controls",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "fit": "Fit to screen",
+    "company": "{count, plural, one {# person} other {# people}}",
+    "attention": "Reporting line needs fixing",
+    "external": "Manager outside Remote",
+    "needsAttention": "Needs attention",
+    "reportsTo": "Reports to {manager}",
+    "unresolvedManager": "Reports to an unresolved manager",
+    "noManager": "No manager assigned",
+    "expand": "Expand {name}, {count, plural, one {# person} other {# people}}",
+    "collapse": "Collapse {name}, {count, plural, one {# person} other {# people}}"
+  },
+  "missing": {
+    "name": "Name missing",
+    "managerName": "Unnamed manager",
+    "title": "No job title",
+    "department": "No department",
+    "value": "Not provided"
+  },
+  "status": {
+    "active": "Active",
+    "upcoming": "Not started",
+    "onboarding": "Onboarding",
+    "leaving": "Leaving",
+    "offboarded": "Employment ended",
+    "archived": "Archived"
+  },
+  "panel": {
+    "close": "Close",
+    "fullName": "Full name",
+    "title": "Title",
+    "department": "Department",
+    "country": "Country",
+    "status": "Status",
+    "reportingLine": "Reporting line",
+    "directReports": "Direct reports ({count, number})",
+    "noReports": "No one reports to {name}."
+  },
+  "health": {
+    "title": "Data health",
+    "intro": "Records in Remote that make the chart incomplete or misleading.",
+    "none": "No problems found.",
+    "unreadable": "{count, plural, one {# record was unreadable and left out of the chart.} other {# records were unreadable and left out of the chart.}}"
+  },
+  "issues": {
+    "departed-manager": {
+      "title": "Reporting to someone who has left",
+      "help": "Their manager's employment has ended. Assign a new manager in Remote."
+    },
+    "leaving-manager": { "title": "Manager is leaving", "help": "Their manager has an end date. Plan who takes over." },
+    "loop": { "title": "Circular reporting line", "help": "These people manage each other, so no one is at the top." },
+    "unknown-manager": { "title": "Manager not found", "help": "The listed manager is not in the data Remote returned." },
+    "archived-manager": { "title": "Manager is archived", "help": "Assign a new manager in Remote." },
+    "still-active": {
+      "title": "Left, but still marked active",
+      "help": "Their status is active although their employment has ended."
+    },
+    "start-overdue": {
+      "title": "Start date passed, still onboarding",
+      "help": "Finish onboarding or correct the start date in Remote."
+    },
+    "no-manager": {
+      "title": "No manager assigned",
+      "help": "This is expected for whoever leads the company. Check everyone else."
+    },
+    "no-department": { "title": "No department", "help": "They won't appear when you filter by a department." },
+    "no-title": { "title": "No job title", "help": "Add a title in Remote." }
+  }
+}

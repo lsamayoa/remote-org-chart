@@ -38,7 +38,7 @@ describe("projectEmployments", () => {
 
   it("survives blank, wrongly typed and malformed records", () => {
     const { people, skipped } = projectEmployments([{ id: "1", full_name: " ", job_title: 7 }, { full_name: "No id" }, null], TODAY);
-    expect(people).toMatchObject([{ name: "Name missing", title: null }]);
+    expect(people).toMatchObject([{ name: null, title: null }]);
     expect(skipped).toBe(2);
   });
 });
@@ -57,7 +57,7 @@ describe("broken records", () => {
     const fields = ["full_name", "job_title", "department", "country", "status", "employment_lifecycle_stage", "termination_date", "provisional_start_date", "manager", "manager_email", "manager_employment_id"];
     const { people, skipped } = project({ id: "1", ...Object.fromEntries(fields.map((f) => [f, 42])) });
     expect(skipped).toBe(0);
-    expect(people[0]).toMatchObject({ name: "Name missing", title: null, department: null, country: null, manager: { kind: "none" } });
+    expect(people[0]).toMatchObject({ name: null, title: null, department: null, country: null, manager: { kind: "none" } });
   });
 
   it("shows someone once when Remote returns them twice", () => {
@@ -67,7 +67,7 @@ describe("broken records", () => {
 
   it("handles a manager outside Remote with only an email or only a name", () => {
     const { people } = project({ id: "1", manager_email: "pat@example.com" }, { id: "2", manager: "Sam" });
-    expect(people[0].manager).toMatchObject({ kind: "external", name: "Unnamed manager" });
+    expect(people[0].manager).toMatchObject({ kind: "external", name: null });
     expect(people[1].manager).toMatchObject({ kind: "external", name: "Sam" });
     expect(JSON.stringify(people)).not.toContain("example.com");
   });

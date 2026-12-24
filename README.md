@@ -49,7 +49,8 @@ Remote API ──> client ──> project ──> build-org ──> layout ─�
 | `src/lib/org/layout.ts` | Positions the cards |
 | `src/lib/org/search.ts` | Finds people by name or title |
 | `src/lib/org/transition.ts` | Animates cards between two layouts |
-| `src/i18n/` | All app text, and language rules for numbers, plurals, dates and sorting |
+| `messages/en.json` | All the text in the app |
+| `src/i18n/request.ts` | Chooses the language and time zone for next-intl |
 | `src/lib/load-org.ts` | Loads the data, or the saved copy if a build cannot |
 | `src/components/` | The interface |
 
@@ -71,7 +72,7 @@ Remote API ──> client ──> project ──> build-org ──> layout ─�
 
 **Department filter.** Only people in the department are shown. Someone whose manager works elsewhere sits directly under the department card, and their own card still names that manager.
 
-**Ready for other languages.** The app is in English, and all its text is in `src/i18n/en.ts` as whole sentences. Plurals, numbers, lists, dates and name sorting use the browser's and Node's own `Intl` tools, so there is no extra library. A test swaps in a pretend language to find text left in the panels, header and notices. To add a language, add a file next to `en.ts` (a missing message is a type error) and choose it in `src/i18n/index.ts`. Letting visitors choose, and mirroring the chart for right-to-left languages, are not built.
+**Ready for other languages.** The app is in English. All its text is in `messages/en.json`, and components read it with `t("search.label")` from [next-intl](https://next-intl.dev), which also handles plurals, numbers and dates. An unknown key is a type error, and a test swaps in a pretend language to find text left in the panels, header and notices. To add a language, add a file next to `en.json` and choose it in `src/i18n/request.ts`. Letting visitors choose, and mirroring the chart for right-to-left languages, are not built.
 
 **Transitions.** Without animation, everything jumped when a team opened or closed, and it was hard to keep your place. Now teams grow out of their manager and fold back in, and the card you click stays where it is. Animation is turned off for people who prefer reduced motion.
 

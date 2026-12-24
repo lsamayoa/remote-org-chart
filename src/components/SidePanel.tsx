@@ -1,13 +1,14 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { useEffect, useRef, type ReactNode } from "react";
-import { t } from "@/i18n";
 import { ancestorsOf } from "@/lib/org/build-org";
 import type { OrgModel, OrgNode } from "@/lib/org/types";
 
 type Select = (id: string) => void;
 
 function Panel({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  const t = useTranslations();
   const heading = useRef<HTMLHeadingElement>(null);
   // Moves keyboard and screen reader users into the panel when it opens or shows someone else.
   useEffect(() => heading.current?.focus({ preventScroll: true }), [title]);
@@ -29,7 +30,7 @@ function Panel({ title, onClose, children }: { title: string; onClose: () => voi
       <div className="mb-4 flex items-start justify-between gap-3">
         <h2 ref={heading} tabIndex={-1} className="text-lg leading-snug font-semibold outline-none">{title}</h2>
         <button onClick={onClose} className="-me-2 rounded px-2 py-1 text-sm text-muted hover:text-ink">
-          {t.panel.close}
+          {t("panel.close")}
         </button>
       </div>
       {children}
@@ -38,24 +39,26 @@ function Panel({ title, onClose, children }: { title: string; onClose: () => voi
 }
 
 function PersonLink({ node, onSelect }: { node: OrgNode; onSelect: Select }) {
+  const t = useTranslations();
   return (
     <button onClick={() => onSelect(node.id)} className="block w-full rounded px-2 py-1.5 text-start hover:bg-accent-soft">
       <span className="block text-sm font-medium">{node.label}</span>
-      <span className="block text-xs text-muted">{node.person?.title ?? t.missing.title}</span>
+      <span className="block text-xs text-muted">{node.person?.title ?? t("missing.title")}</span>
     </button>
   );
 }
 
 export function PersonPanel({ model, id, onSelect, onClose }: { model: OrgModel; id: string; onSelect: Select; onClose: () => void }) {
+  const t = useTranslations();
   const node = model.nodes[id];
   const person = node.person!;
   const issues = model.issues.filter((issue) => issue.personIds.includes(id));
   const details = [
-    ...(person.fullName ? [[t.panel.fullName, person.fullName]] : []),
-    [t.panel.title, person.title],
-    [t.panel.department, person.department],
-    [t.panel.country, person.country],
-    [t.panel.status, t.status[person.lifecycle]],
+    ...(person.fullName ? [[t("panel.fullName"), person.fullName]] : []),
+    [t("panel.title"), person.title],
+    [t("panel.department"), person.department],
+    [t("panel.country"), person.country],
+    [t("panel.status"), t(`status.${person.lifecycle}`)],
   ];
 
   return (
@@ -64,7 +67,7 @@ export function PersonPanel({ model, id, onSelect, onClose }: { model: OrgModel;
         {details.map(([label, value]) => (
           <div key={label} className="contents">
             <dt className="text-muted">{label}</dt>
-            <dd>{value ?? t.missing.value}</dd>
+            <dd>{value ?? t("missing.value")}</dd>
           </div>
         ))}
       </dl>
@@ -73,14 +76,14 @@ export function PersonPanel({ model, id, onSelect, onClose }: { model: OrgModel;
         <ul className="mt-5 space-y-2">
           {issues.map(({ kind }) => (
             <li key={kind} className="rounded-md bg-warn-soft p-3 text-sm">
-              <strong className="block font-semibold text-warn">{t.issues[kind].title}</strong>
-              {t.issues[kind].help}
+              <strong className="block font-semibold text-warn">{t(`issues.${kind}.title`)}</strong>
+              {t(`issues.${kind}.help`)}
             </li>
           ))}
         </ul>
       )}
 
-      <h3 className="mt-6 mb-2 text-sm font-semibold">{t.panel.reportingLine}</h3>
+      <h3 className="mt-6 mb-2 text-sm font-semibold">{t("panel.reportingLine")}</h3>
       <ol className="border-s-2 border-line ps-2">
         {ancestorsOf(model, id).map((above) => (
           <li key={above.id}>
@@ -90,8 +93,8 @@ export function PersonPanel({ model, id, onSelect, onClose }: { model: OrgModel;
         <li className="px-2 py-1.5 text-sm font-semibold text-accent">{node.label}</li>
       </ol>
 
-      <h3 className="mt-6 mb-2 text-sm font-semibold">{t.panel.directReports(node.childIds.length)}</h3>
-      {node.childIds.length === 0 && <p className="text-sm text-muted">{t.panel.noReports(node.label)}</p>}
+      <h3 className="mt-6 mb-2 text-sm font-semibold">{t("panel.directReports", { count: node.childIds.length })}</h3>
+      {node.childIds.length === 0 && <p className="text-sm text-muted">{t("panel.noReports", { name: node.label })}</p>}
       <ul>
         {node.childIds.map((child) => (
           <li key={child}>
@@ -104,21 +107,23 @@ export function PersonPanel({ model, id, onSelect, onClose }: { model: OrgModel;
 }
 
 export function HealthPanel({ model, skipped, onSelect, onClose }: { model: OrgModel; skipped: number; onSelect: Select; onClose: () => void }) {
+  const t = useTranslations();
+  const format = useFormatter();
   return (
-    <Panel title={t.health.title} onClose={onClose}>
-      <p className="mb-4 text-sm text-muted">{t.health.intro}</p>
-      {model.issues.length === 0 && skipped === 0 && <p className="text-sm">{t.health.none}</p>}
+    <Panel title={t("health.title")} onClose={onClose}>
+      <p className="mb-4 text-sm text-muted">{t("health.intro")}</p>
+      {model.issues.length === 0 && skipped === 0 && <p className="text-sm">{t("health.none")}</p>}
       {skipped > 0 && (
         <p className="mb-3 rounded-md bg-warn-soft p-3 text-sm">
-          {t.health.unreadable(skipped)}
+          {t("health.unreadable", { count: skipped })}
         </p>
       )}
       {model.issues.map(({ kind, personIds }, index) => (
         <details key={kind} open={index === 0} className="border-t border-line py-3">
           <summary className="cursor-pointer text-sm font-semibold">
-            {t.issues[kind].title} <span className="font-normal text-muted">({t.format.number(personIds.length)})</span>
+            {t(`issues.${kind}.title`)} <span className="font-normal text-muted">({format.number(personIds.length)})</span>
           </summary>
-          <p className="mt-1 mb-2 text-sm text-muted">{t.issues[kind].help}</p>
+          <p className="mt-1 mb-2 text-sm text-muted">{t(`issues.${kind}.help`)}</p>
           <ul>
             {personIds.map((id) => (
               <li key={id}>

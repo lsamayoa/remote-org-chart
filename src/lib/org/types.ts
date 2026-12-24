@@ -5,13 +5,13 @@ export type ManagerRef =
   | { kind: "none" }
   | { kind: "internal"; id: string }
   /** Remote knows a manager's name or email, but that person is not managed through Remote. */
-  | { kind: "external"; key: string; name: string };
+  | { kind: "external"; key: string; name: string | null };
 
 /** The only employee data allowed to leave the server. */
 export type Person = {
   id: string;
   /** The name they go by. */
-  name: string;
+  name: string | null;
   /** Their full name, only when it differs from `name`. */
   fullName: string | null;
   title: string | null;

@@ -1,7 +1,7 @@
 "use client";
 
+import { useFormatter, useTranslations } from "next-intl";
 import { useMemo, useRef, useState } from "react";
-import { t } from "@/i18n";
 import { ancestorsOf, ROOT_ID } from "@/lib/org/build-org";
 import { layoutTree, NO_DEPARTMENT, visibleTree } from "@/lib/org/layout";
 import type { OrgModel } from "@/lib/org/types";
@@ -18,6 +18,8 @@ type Props = { model: OrgModel; skipped: number; fetchedAt: string; source: "liv
 type OpenPanel = { type: "person"; id: string } | { type: "health" } | null;
 
 export function OrgExplorer({ model, skipped, fetchedAt, source }: Props) {
+  const t = useTranslations();
+  const format = useFormatter();
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(
     () => new Set([ROOT_ID, model.nodes[ROOT_ID].childIds[0]].filter(Boolean)),
   );
@@ -77,26 +79,26 @@ export function OrgExplorer({ model, skipped, fetchedAt, source }: Props) {
             aria-expanded={showHealth}
             className="h-10 rounded-md border border-line bg-white px-3 text-sm font-medium hover:border-accent"
           >
-            {t.health.title}
-            {issueCount > 0 && <span className="ms-2 rounded-full bg-warn-soft px-2 py-0.5 text-xs font-semibold text-warn">{t.format.number(issueCount)}</span>}
+            {t("health.title")}
+            {issueCount > 0 && <span className="ms-2 rounded-full bg-warn-soft px-2 py-0.5 text-xs font-semibold text-warn">{format.number(issueCount)}</span>}
           </button>
         }
       />
 
-      {source === "snapshot" && <Notice text={t.notice.savedCopy} />}
-      {source === "live" && isOld && <Notice text={t.notice.oldData} />}
+      {source === "snapshot" && <Notice text={t("notice.savedCopy")} />}
+      {source === "live" && isOld && <Notice text={t("notice.oldData")} />}
 
       <div className="relative flex min-h-0 flex-1">
         <main className="min-w-0 flex-1">
           {model.headcount === 0 ? (
-            <p className="p-8 text-muted">{t.notice.empty}</p>
+            <p className="p-8 text-muted">{t("notice.empty")}</p>
           ) : (
             <OrgCanvas
               model={model}
               placed={placed}
               expanded={expanded}
               selectedId={selectedId}
-              filter={department === NO_DEPARTMENT ? t.missing.department : department || null}
+              filter={department === NO_DEPARTMENT ? t("missing.department") : department || null}
               intent={intent}
               onSelect={select}
               onToggle={toggle}

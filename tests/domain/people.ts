@@ -11,5 +11,7 @@ export const person = (id: string, manager: ManagerRef = { kind: "none" }, extra
   id, name: id, fullName: null, title: "Engineer", department: "Engineering", country: null, lifecycle: "active", startOverdue: false, manager, ...extra,
 });
 
-export const build = (...people: Person[]) => buildOrg({ company: "Acme", people });
+export const text = { locale: "en-GB", needsAttention: "Needs attention", missingName: "Name missing", missingManagerName: "Unnamed manager" };
+
+export const build = (...people: Person[]) => buildOrg({ company: "Acme", people }, text);
 export const flagged = (model: OrgModel, kind: IssueKind) => model.issues.find((issue) => issue.kind === kind)?.personIds;

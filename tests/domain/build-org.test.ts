@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { ATTENTION_ID, ROOT_ID, ancestorsOf, isInLoop } from "@/lib/org/build-org";
+import { ATTENTION_ID, ROOT_ID, ancestorsOf, buildOrg, isInLoop } from "@/lib/org/build-org";
 import { layoutTree, visibleTree } from "@/lib/org/layout";
 import type { Lifecycle, ManagerRef } from "@/lib/org/types";
-import { build, flagged, outside, person, under } from "./people";
+import { build, flagged, outside, person, text, under } from "./people";
 
 describe("buildOrg", () => {
   it("nests reports and counts everyone below a manager", () => {
@@ -153,6 +153,18 @@ describe("order and totals", () => {
     expect(org.nodes["external:1"].total).toBe(1);
     expect(org.nodes[ATTENTION_ID].total).toBe(1);
     expect(org.nodes[ROOT_ID].total).toBe(2);
+  });
+
+  it("sorts names the way each language does", () => {
+    const people = [person("a", undefined, { name: "Zorn" }), person("b", undefined, { name: "Ärlig" })];
+    const order = (locale: string) => buildOrg({ company: "Acme", people }, { ...text, locale }).nodes[ROOT_ID].childIds;
+    expect(order("en")).toEqual(["b", "a"]);
+    expect(order("sv")).toEqual(["a", "b"]);
+  });
+
+  it("labels people and outside managers without a name", () => {
+    const org = build(person("a", { kind: "external", key: "1", name: null }, { name: null }));
+    expect([org.nodes.a.label, org.nodes["external:1"].label]).toEqual(["Name missing", "Unnamed manager"]);
   });
 
   it("lists each department once, in order, without those of archived people", () => {

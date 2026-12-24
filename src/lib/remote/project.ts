@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { t } from "../../i18n";
 import { lifecycleOf } from "../org/lifecycle";
 import type { ManagerRef, Person } from "../org/types";
 
@@ -41,7 +40,7 @@ export function projectEmployments(raw: unknown[], today = new Date().toISOStrin
     const identity = (e.manager_email ?? e.manager)?.toLowerCase();
     if (!identity) return { kind: "none" };
     if (!externalKeys.has(identity)) externalKeys.set(identity, String(externalKeys.size + 1));
-    return { kind: "external", key: externalKeys.get(identity)!, name: e.manager ?? t.missing.managerName };
+    return { kind: "external", key: externalKeys.get(identity)!, name: e.manager };
   };
 
   for (const record of raw) {
@@ -53,7 +52,7 @@ export function projectEmployments(raw: unknown[], today = new Date().toISOStrin
     const e = parsed.data;
     const lifecycle = lifecycleOf(e, today);
     // Remote's own org chart shows the preferred name when there is one.
-    const name = e.personal_details?.full_preferred_name ?? e.full_name ?? t.missing.name;
+    const name = e.personal_details?.full_preferred_name ?? e.full_name;
     people.set(e.id, {
       id: e.id,
       name,
