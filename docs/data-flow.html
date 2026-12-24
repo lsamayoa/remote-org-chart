@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Org chart data flow</title>
+<meta name="claude:search" content="An illustrated explainer of how an org chart app fetches employee records from Remote's API, reduces them to a few safe fields, works out each person's status and builds the reporting tree. Drawn as a map with a route from API to browser, with an architecture diagram, a data model diagram and a record inspector where the reader picks an example and sees what is kept, dropped and flagged. Also: data pipeline diagram, architecture walkthrough.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Overpass+Mono:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#12303b);--land:light-dark(#fbfbf2,#0d1c24);--contour:light-dark(#d9c0a5,#4a3a2b);--brown:light-dark(#8a4212,#e0a373);--ink:light-dark(#13242e,#eaf1ee);--soft:light-dark(#465a66,#a9bcc4);--route:light-dark(#c40f70,#ff6db5);--rule:light-dark(#cfd3c4,#2b414c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--land);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(32px,4vw,60px) max(5vw,16px)}
+.band>*{max-width:1240px;margin-inline:auto}
+.sea{background:var(--sea)}
+h1,h2,h3{line-height:1.08;font-weight:800;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px);max-width:18em}h2{font-size:clamp(25px,3vw,34px);margin-bottom:12px}h3{font-size:17px;margin-bottom:8px}
+p{margin:0 0 14px;max-width:68ch}.hero p{font-size:17px;margin:14px 0 0}
+code,pre{font-family:"Overpass Mono",ui-monospace,monospace}code{font-size:.9em;overflow-wrap:anywhere}
+.hero{padding-bottom:28px;background:var(--sea)}.map{background:var(--sea)}
+#map{display:block;width:100%}#map text{fill:var(--ink);font:400 14px Overpass,sans-serif}#map .n{font-weight:800;font-size:16px}#map .big{font-weight:800;font-size:19px;fill:var(--brown)}#map .x{fill:var(--route);font-weight:600}
+.pick{display:flex;flex-wrap:wrap;gap:8px;margin:18px auto 22px}
+.pick button{min-height:44px;padding:8px 16px;border:2px solid var(--ink);border-radius:22px;background:none;color:var(--ink);font:600 15px Overpass,sans-serif;cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--ink);color:var(--land)}
+:focus-visible{outline:3px solid var(--route);outline-offset:2px}
+.three{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:28px}
+.three>div{border-top:3px solid var(--ink);padding-top:14px}
+pre{margin:0;font-size:13.5px;line-height:1.75;white-space:pre-wrap;overflow-wrap:anywhere}
+.drop{text-decoration:line-through;color:var(--soft)}
+.tree{list-style:none;margin:0;padding:0}.tree li{padding:7px 0 7px calc(var(--d)*20px)}.tree b{color:var(--route)}
+.note{margin-top:14px;font-weight:600}.note.flag{color:var(--route)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+.bars{display:grid;gap:9px;margin:4px 0 14px}
+.bar{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.4em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:20px;background:var(--brown);min-width:2px}.bar.hot i{background:var(--route)}.bar span:last-child{text-align:right;font-weight:600}
+.dia{margin:20px auto 0}.dia svg{display:block;width:100%;margin-inline:auto}.dia text{fill:var(--ink);font:400 14px Overpass,sans-serif}.dia .t{font-weight:800;font-size:15.5px}.dia .m{font:400 13px "Overpass Mono",monospace}.dia .ty{fill:var(--soft)}.dia .z{fill:var(--brown);font-weight:800;font-size:17px}.dia .hot{fill:var(--route);font-weight:600}
+figure{margin:0}figcaption{font-size:14px;color:var(--soft);margin-top:14px;max-width:75ch}
+nav{display:flex;gap:22px;white-space:nowrap;margin-top:16px!important}nav a{color:var(--ink);font-weight:600;padding:10px 0;text-underline-offset:4px}
+#size .bar{grid-template-columns:8.5em minmax(0,1fr) 5em}
+.cap{font-size:14px;color:var(--soft)}
+dl{margin:0}dl>div{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) auto;gap:4px 20px;padding:11px 0;border-top:1px solid var(--rule)}dt{font-weight:600}dd{margin:0}dd.c{font-weight:800;color:var(--brown)}
+.fall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:8px 0 0;padding:0;list-style:none}.fall li{border-top:3px solid var(--route);padding-top:12px}
+ul.plain{margin:0;padding-left:1.1em}ul.plain li{margin-bottom:8px}
+@media(max-width:800px){.three,.two,.fall{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){dl>div{grid-template-columns:minmax(0,1fr) auto}dl>div dd:not(.c){grid-row:2;grid-column:1/-1}.bar{grid-template-columns:7.6em minmax(0,1fr) 3em}}
+</style></head><body>
+
+<header class="band hero"><h1>How Remote's records become the org chart</h1>
+<p>The server fetches every employee record, keeps the few fields a chart needs, and builds one reporting tree. The access token and the full records never reach the browser.</p>
+<nav class="scroll" aria-label="Sections"><a href="#example">Example</a><a href="#architecture">Architecture</a><a href="#data-model">Data model</a><a href="#statuses">Statuses</a><a href="#outages">Outages</a><a href="#code">Code</a></nav></header>
+<div class="map"><svg id="map" role="img" aria-label="Route from Remote's API to the app server and then the browser. Full records cross from Remote to the server. Only chart fields cross from the server to the browser."></svg></div>
+
+<main>
+<section class="band" id="example"><h2>Follow one record</h2>
+<p>Pick a case to see the app's rules applied to it. The people here are made up, and the example treats today as 24 December 2026.</p>
+<div class="pick" id="pick" role="group" aria-label="Example records"></div>
+<div class="three" aria-live="polite">
+<div><h3>What Remote returns</h3><pre id="raw"></pre><p class="cap" style="margin-top:12px">Crossed-out fields are dropped on the server. Real records have 48 fields.</p></div>
+<div><h3>What the app keeps</h3><pre id="kept"></pre></div>
+<div><h3>Where it appears</h3><ul class="tree" id="tree"></ul><p class="note" id="note"></p></div>
+</div></section>
+
+<section class="band sea" id="architecture"><h2>Architecture: the server does the sensitive work</h2>
+<p>One Next.js app contains everything. There is no database, and the browser never talks to Remote.</p>
+<figure class="dia"><svg id="arch" role="img" aria-label="Architecture. Remote's identity and bulk endpoints feed the API client on the Next.js server, which holds the access token. Records pass through the reducer to a five-minute cache, then the loader, then the page, which builds the tree. A saved copy feeds the loader only when nothing is cached. The browser receives the tree, positions the cards and draws them."></svg>
+<figcaption>Arrows follow the data. Pink marks data crossing between systems, and the dashed arrow is used only when nothing is cached. The app runs locally today and is set up to deploy to Vercel.</figcaption></figure></section>
+
+<section class="band"><h2>Fetching takes six read-only calls</h2>
+<div class="two"><div>
+<p>One call gets the company name. Five more read the employee list through <code>GET /v1/employments/bulk</code>. Each page returns a cursor for the next, so those calls run one after another.</p>
+<div class="bars" id="calls"></div>
+<p class="cap">Milliseconds per call in one sandbox test. The company call runs alongside page 1.</p></div>
+<div><h3>Why the bulk endpoint</h3>
+<p>The ordinary list, <code>GET /v1/employments</code>, doesn't include managers. Asking for each person separately would take 242 more calls, and Remote's guide advises against it.</p>
+<h3>When a call fails</h3>
+<ul class="plain"><li><b>Rate limited (429):</b> waits as long as Remote asks, up to 10 seconds.</li>
+<li><b>Server error, dropped connection, or no answer in 15 seconds:</b> waits briefly, then tries again.</li>
+<li><b>Token rejected (401 or 403):</b> stops at once, because retrying can't help.</li>
+<li><b>Three failed attempts, or pages that never end:</b> the whole fetch fails. A partial chart would look complete.</li></ul></div></div></section>
+
+<section class="band sea"><h2>Reducing removes about 94% of the data</h2>
+<div class="two"><div>
+<p>Full records include bank, address and contract details. The app reads 13 of the 48 fields and turns them into 9. From the personal details it takes only the preferred name. The full records are never saved or cached.</p>
+<div class="bars" id="size"></div></div>
+<div><h3>Untidy data is handled record by record</h3>
+<ul class="plain"><li>Blank or wrongly typed fields count as missing.</li>
+<li>A record without an ID is skipped and counted, so it can't break the rest.</li>
+<li>Manager emails are used only to group people who share a manager outside Remote. They aren't kept.</li></ul></div></div></section>
+
+<section class="band" id="data-model"><h2>Data model: from a record to a place in the tree</h2>
+<p>Nothing is stored in a database. These are the shapes the data takes in memory, and only the reduced data is cached.</p>
+<figure class="dia"><svg id="model" role="img" aria-label="Data model. An Employment from Remote is reduced to a Person. OrgData holds many people. Each Person has a ManagerRef, which can point to another Person. OrgData is built into an OrgModel, which holds many OrgNodes and Issues. An OrgNode has one parent at most and may hold a Person. An Issue lists the people it affects."></svg>
+<figcaption>Dashed arrows turn one shape into another. Solid arrows mean “contains” or “points to”. Employment shows only the 13 fields the app reads, and a question mark means the value can be missing.</figcaption></figure></section>
+
+<section class="band sea" id="statuses"><h2>“Active” in Remote has several meanings</h2>
+<div class="two"><div><p>Remote marked 210 people as active, but only 143 were working on the day of the test. The app checks dates and the lifecycle stage as well, and the first matching rule wins.</p>
+<div class="bars" id="status"></div><p class="cap">All 242 sandbox records on 24 December 2026. Current staff are “working” plus “leaving”.</p></div>
+<div><h3>The rules, in order</h3><ol class="plain" style="margin:0;padding-left:1.3em">
+<li><b>Archived:</b> the status is archived or deleted.</li><li><b>Has left:</b> marked active or offboarding, but the stage is offboarded or the end date has passed. An end date from before the start date is ignored, as with a rehire.</li><li><b>Not started:</b> marked active or offboarding, but the start date is in the future.</li><li><b>Leaving:</b> marked offboarding, or active with an end date.</li><li><b>Working:</b> active, with none of the above.</li><li><b>Onboarding:</b> any other status.</li></ol></div></div></section>
+
+<section class="band"><h2>Everyone gets exactly one place in the tree</h2>
+<p>Archived people are removed first, leaving 217. People are linked by manager ID, never by name, so a nickname can't put someone in the wrong team.</p>
+<dl id="place"></dl>
+<p style="margin-top:18px">While placing people, the app also lists problems for the Data health panel. In the sandbox, 11 current people report to someone who has left, and 2 have a manager who is leaving.</p></section>
+
+<section class="band sea" id="outages"><h2>If Remote is unavailable, the chart stays up</h2>
+<ol class="fall"><li><h3>Normally: recent data</h3>The reduced data is reused for 5 minutes. The first visit after that triggers a refresh, so visitors never call Remote directly.</li>
+<li><h3>A refresh fails: last good data</h3>The previous result stays up, with the time it was fetched.</li>
+<li><h3>Nothing cached: saved copy</h3>The app shows a copy stored with the code, and a notice that it may be out of date.</li></ol></section>
+
+<section class="band" id="code"><div class="two"><div><h2>Where to find it in the code</h2><dl id="files"></dl></div>
+<div><h2>Known limits</h2><ul class="plain"><li>Changes in Remote can take 5 minutes or more to appear. Webhooks would be the next step.</li>
+<li>Dates are compared in UTC, so a status can change a few hours early or late in other time zones.</li>
+<li>One access token covers one company.</li></ul></div></div></section>
+</main>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),TODAY='2026-12-24';
+// Same rules as src/lib/remote/project.ts and src/lib/org/build-org.ts, applied to made-up records.
+const life=e=>{if(['archived','deleted'].includes(e.status))return'archived';
+ if(['active','offboarding'].includes(e.status)){const end=e.termination_date&&e.provisional_start_date&&e.termination_date<e.provisional_start_date?null:e.termination_date;if(e.employment_lifecycle_stage==='offboarded'||(end&&end<TODAY))return'offboarded';
+ if(e.provisional_start_date&&e.provisional_start_date>TODAY)return'upcoming';return e.status==='offboarding'||end?'leaving':'active'}return'onboarding'};
+const base={id:'emp_42',full_name:'Maria Lind Soares','personal_details.full_preferred_name':'Mara Lind',job_title:'Product Designer',department:'Design',country:{name:'Portugal'},status:'active',employment_lifecycle_stage:'onboarded',provisional_start_date:'2024-03-04',termination_date:null,manager:'Ines Duarte',manager_email:'ines@example.com',manager_employment_id:'emp_07',bank_account_details:'…',address_details:'…',contract_details:'…',personal_email:'…'};
+const others={emp_07:{name:'Ines Duarte',life:'active'},emp_09:{name:'Tom Reyes',life:'offboarded'}};
+const cases=[['Current employee',{}],['Not started yet',{provisional_start_date:'2027-01-16'}],['Has left',{employment_lifecycle_stage:'offboarded',termination_date:'2025-01-06'}],
+['Manager has left',{manager:'Tom Reyes',manager_email:'tom@example.com',manager_employment_id:'emp_09'}],['Manager outside Remote',{manager:'Pat Osei',manager_email:'pat@example.com',manager_employment_id:null}],
+['No manager',{manager:null,manager_email:null,manager_employment_id:null}],['Unknown manager',{manager:'Lee Park',manager_email:'lee@example.com',manager_employment_id:'emp_99'}],['No ID',{id:null}]];
+const reads=['id','full_name','personal_details.full_preferred_name','job_title','department','country','status','employment_lifecycle_stage','provisional_start_date','termination_date','manager','manager_email','manager_employment_id'];
+const badge={upcoming:'Not started',offboarded:'Employment ended',leaving:'Leaving',onboarding:'Onboarding'};
+const show=n=>{const e={...base,...cases[n][1]};
+ document.querySelectorAll('#pick button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+ $('raw').innerHTML=Object.entries(e).map(([k,v])=>`<span class="${reads.includes(k)?'':'drop'}">${esc(k)}: ${esc(v===null?'null':v.name??v)}</span>`).join('\n');
+ if(!e.id){$('kept').textContent='Nothing. Without an ID, the record can’t be linked to anyone.';$('tree').innerHTML='<li style="--d:0">Not on the chart</li>';$('note').className='note flag';$('note').textContent='Data health counts it as an unreadable record.';return}
+ const l=life(e),m=e.manager_employment_id?{kind:'internal',id:e.manager_employment_id}:e.manager_email||e.manager?{kind:'external',key:'1',name:e.manager}:{kind:'none'};
+ $('kept').textContent=[['id',e.id],['name',e['personal_details.full_preferred_name']],['fullName',e.full_name],['title',e.job_title],['department',e.department],['country',e.country.name],['lifecycle',l],['startOverdue',l==='onboarding'&&e.provisional_start_date<TODAY],['manager',Object.values(m).join(', ')]].map(x=>x.join(': ')).join('\n');
+ const boss=others[m.id],up=m.kind==='none'?[]:m.kind==='external'?[m.name+' (outside Remote)']:boss?[boss.name+(boss.life==='offboarded'?' (Employment ended)':'')]:['Needs attention'];
+ $('tree').innerHTML=['The company',...up].map((t,i)=>`<li style="--d:${i}">${esc(t)}</li>`).join('')+`<li style="--d:${up.length+1}"><b>${esc(e['personal_details.full_preferred_name'])}</b>${badge[l]?` (${badge[l]})`:''}</li>`;
+ const flag=l==='offboarded'?'Flagged: left, but still marked active.':boss?.life==='offboarded'?'Flagged: reporting to someone who has left.':m.kind==='none'?'Flagged: no manager assigned.':m.kind==='internal'&&!boss?'Flagged: manager not found.':'';
+ $('note').className='note'+(flag?' flag':'');$('note').textContent=flag||'Nothing to flag.'};
+$('pick').innerHTML=cases.map(([t],i)=>`<button type="button" id="case-${i}">${t}</button>`).join('');
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.id.slice(5))});show(1);
+const bars=(id,rows,max)=>$(id).innerHTML=rows.map(([t,v,label,hot])=>`<div class="bar ${hot?'hot':''}"><span>${t}</span><i style="width:${v/max*100}%"></i><span>${label??v}</span></div>`).join('');
+bars('calls',[['Company name',569],['People, page 1',1050],['People, page 2',1324],['People, page 3',928],['People, page 4',1045],['People, page 5',823]],1324);
+bars('size',[['Full records',1073,'1,073 KB'],['Kept by the app',64,'64 KB',1]],1073);
+bars('status',[['Working',137],['Leaving',6],['Not started',53,,1],['Onboarding',7],['Has left',14,,1],['Archived',25]],137);
+const dl=(id,rows)=>$(id).innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd>${r[2]===undefined?'':`<dd class="c">${r[2]}</dd>`}</div>`).join('');
+dl('place',[['Manager found','Under that manager, even if the manager has left',196],['No manager','Directly under the company',21],['Manager outside Remote','Under a card with that manager’s name',0],['People who manage each other','Under “Needs attention”, which stops an endless loop',0],['Manager unknown or archived','Under “Needs attention”',0]]);
+dl('files',[['Fetch','<code>src/lib/remote/client.ts</code>'],['Reduce and set status','<code>src/lib/remote/project.ts</code>'],['Cache and fall back','<code>src/lib/load-org.ts</code>'],['Build tree, find problems','<code>src/lib/org/build-org.ts</code>'],['Position the cards','<code>src/lib/org/layout.ts</code>']]);
+// The map: three land masses and one route. Runs left to right when wide, top to bottom when narrow.
+const stops=[['Remote’s API','242 records'],['Fetch','6 read-only calls'],['Reduce','48 fields become 9'],['Cache','for 5 minutes'],['Build the tree','217 people, 1 place each'],['Browser','draws the chart']];
+const draw=()=>{const s=$('map'),W=s.clientWidth;if(!W)return;const wide=W>=940,H=wide?400:660;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';
+ const L=wide?W:H,T=wide?H:W,P=(a,b)=>wide?`${a} ${b}`:`${b} ${a}`;
+ // A coast that wobbles across the short side, at position a along the route.
+ const coast=(a,amp)=>Array.from({length:9},(_,i)=>P((a*L+Math.sin(i*1.9+a*9)*amp).toFixed(1),(T*i/8).toFixed(1)));
+ const mass=(a,b,amp)=>`<path d="M${coast(a,amp).join('L')}L${coast(b,amp).reverse().join('L')}Z" fill="var(--land)" stroke="var(--brown)" stroke-width="2" stroke-linejoin="round"/>`;
+ const at=[.075,.29,.42,.555,.69,.925],amp=wide?9:6,mid=wide?H*.52:W*.16,off=[0,-34,26,-26,34,0].map(o=>wide?o:o*.45);
+ const pt=at.map((a,i)=>[a*L,mid+off[i]]);
+ const line=pt.map(([a,b],i)=>{if(!i)return'M'+P(a,b);const[c,d]=pt[i-1],h=(a+c)/2;return`C${P(h,d)} ${P(h,b)} ${P(a,b)}`}).join('');
+ const rings=[[.49,.5,1],[.49,.5,.72],[.49,.5,.44]].map(([a,b,k])=>`<ellipse cx="${wide?a*W:W*.5}" cy="${wide?H*b:H*a}" rx="${(wide?.2*W:.43*W)*k}" ry="${(wide?.4*H:.19*H)*k}" fill="none" stroke="var(--contour)" stroke-width="1.5"/>`).join('');
+ const halo='paint-order="stroke" stroke="var(--land)" stroke-width="6" stroke-linejoin="round"';
+ const labels=pt.map(([a,b],i)=>{const[x,y]=wide?[a,b+(off[i]<0?-44:38)]:[b+24,a-4];return`<g ${halo} text-anchor="${wide?'middle':'start'}"><text class="n" x="${x}" y="${y}">${stops[i][0]}</text><text x="${x}" y="${y+19}">${stops[i][1]}</text></g>`}).join('');
+ const cross=[['full records',.187],['chart fields only',.805]].map(([t,a])=>wide?t.split(' ').length>2?`<text class="x" text-anchor="middle" x="${a*W}" y="${mid-56}">chart fields</text><text class="x" text-anchor="middle" x="${a*W}" y="${mid-38}">only</text>`:`<text class="x" text-anchor="middle" x="${a*W}" y="${mid-56}">full</text><text class="x" text-anchor="middle" x="${a*W}" y="${mid-38}">records</text>`:`<text class="x" x="${mid+24}" y="${a*H+5}">${t} cross here</text>`).join('');
+ const names=wide?`<text class="big" ${halo} text-anchor="middle" x="${.49*W}" y="48">The app’s server</text>`:`<text class="big" ${halo} text-anchor="end" x="${W-18}" y="${.25*H+16}">The app’s server</text>`;
+ s.innerHTML=mass(-.05,.15,amp)+mass(wide?.225:.225,wide?.76:.76,amp)+mass(.85,1.05,amp)+rings+`<path d="${line}" fill="none" stroke="var(--route)" stroke-width="5" stroke-linecap="round"/>`+pt.map(([a,b])=>{const[x,y]=P(a,b).split(' ');return`<circle cx="${x}" cy="${y}" r="9" fill="var(--land)" stroke="var(--route)" stroke-width="5"/>`}).join('')+cross+names+labels};
+// Both diagrams have a wide layout and a stacked one for narrow screens. A box is [x, y, width, title, rows].
+const head=(id,c)=>`<marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="var(${c})"/></marker>`;
+const defs=k=>`<defs>${head(k+'a','--ink')}${head(k+'h','--route')}</defs>`;
+const arrow=(k,d,o={})=>`<path d="${d}" fill="none" stroke="var(${o.hot?'--route':'--ink'})" stroke-width="${o.hot?3:1.8}" ${o.dash?'stroke-dasharray="6 5"':''} marker-end="url(#${k}${o.hot?'h':'a'})"/>`;
+const say=(x,y,t,c='',a='middle')=>`<text class="${c}" x="${x}" y="${y}" text-anchor="${a}">${t}</text>`;
+const fit=(s,w,h)=>{s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.style.maxWidth=w<600?'460px':'none'};
+const zone=(x,y,w,h,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="var(--land)" stroke="var(--brown)" stroke-width="2"/>`+say(x+14,y+26,t,'z','start');
+const part=([x,y,w,t,rows])=>`<rect x="${x}" y="${y}" width="${w}" height="80" rx="6" fill="var(--sea)" stroke="var(--ink)" stroke-width="1.5"/>`+say(x+12,y+25,t,'t','start')+rows.map((l,i)=>say(x+12,y+46+i*19,l,'','start')).join('');
+const P={id:['Identity endpoint',['Company name']],bulk:['Bulk endpoint',['Employees, 50 a page']],client:['API client',['Follows pages,','retries failures']],token:['Access token',['Sent to Remote,','not the browser']],red:['Reducer',['Keeps chart fields,','sets each status']],cache:['Cache',['Reduced data only,','for 5 minutes']],copy:['Saved copy',['Stored with','the code']],load:['Loader',['Picks the best','data available']],page:['Page',['Builds the tree,','finds problems']],ui:['Explorer',['Search, filter','and panels']],lay:['Layout',['Positions cards']],flow:['Canvas',['React Flow draws','and animates']]};
+const arch=()=>{const s=$('arch'),wide=s.parentNode.clientWidth>=940,b=(k,x,y,w)=>part([x,y,w,...P[k]]),A=(d,o)=>arrow('r',d,o);
+ if(wide){fit(s,1240,440);const r=[60,195,330];
+ s.innerHTML=defs('r')+zone(1,10,196,428,'Remote')+zone(290,10,690,428,'Next.js server')+zone(1070,10,169,428,'Browser')
+ +b('id',12,r[0],174)+b('bulk',12,r[1],174)+b('client',306,r[0],160)+b('token',306,r[1],160)+b('red',556,r[0],160)+b('cache',806,r[0],160)+b('copy',556,r[1],160)+b('load',806,r[1],160)+b('page',806,r[2],160)+b('ui',1080,r[2],150)+b('lay',1080,r[1],150)+b('flow',1080,r[0],150)
+ +A('M186 88H304',{hot:1})+A('M186 235H244V118H304',{hot:1})+say(244,266,'full records','hot')
+ +A('M386 195V142')+A('M466 100H554')+say(510,90,'raw records')+A('M716 100H804')+say(760,90,'people')+A('M886 140V193')+A('M716 235H804',{dash:1})+say(760,225,'fallback')+A('M886 275V328')+A('M966 370H1078',{hot:1})+say(1025,394,'tree and','hot')+say(1025,412,'issues','hot')+A('M1155 330V277')+A('M1155 195V142');}
+ else{const w=208,x=136,y=i=>50+i*116;fit(s,360,1056);
+ s.innerHTML=defs('r')+zone(1,2,358,140,'Remote')+zone(1,196,358,566,'')+zone(1,810,358,244,'')+say(14,222,'Server','z','start')+say(14,836,'Browser','z','start')
+ +b('id',10,50,152)+b('bulk',172,50,176)
+ +A('M86 130V168H190V206',{hot:1})+A('M260 130V206',{hot:1})+say(270,174,'full records','hot','start')
+ +b('client',x,208,w)+b('red',x,320,w)+b('cache',x,432,w)+b('load',x,544,w)+b('page',x,656,w)
+ +b('token',8,320,116)+b('copy',8,544,108)+A('M66 320V248H134')+A('M116 584H134',{dash:1})
+ +[288,400,512,624].map(v=>A(`M240 ${v}V${v+30}`)).join('')+A('M240 736V830',{hot:1})+say(250,791,'tree, issues','hot','start')
+ +b('ui',x,832,w)+A('M136 872H66V950')+`<g>${b('lay',8,952,144)}${b('flow',196,952,152)}</g>`+A('M152 992H194');}};
+// Data model
+const M={emp:['Employment (Remote)',['id','full_name, preferred ?','job_title ?','department ?','country ?','status ?','employment_lifecycle_stage ?','provisional_start_date ?','termination_date ?','manager ?','manager_email ?','manager_employment_id ?']],
+data:['OrgData',['company|text','people|Person[]','skipped|number','fetchedAt|time']],
+person:['Person',['id|text','name, fullName ?|text','title ?|text','department ?|text','country ?|text','lifecycle|6 states','startOverdue|yes/no','manager|ManagerRef']],
+ref:['ManagerRef (one of)',['none','internal|id','external|key, name']],
+org:['OrgModel',['rootId|id','nodes|OrgNode[]','issues|Issue[]','departments|text[]','headcount|number','joining|number','left|number']],
+node:['OrgNode',['id|text','kind|4 kinds','label|text','person ?|Person','parentId ?|id','childIds|id[]','total|number']],
+issue:['Issue',['kind|IssueKind','personIds|id[]']],
+kind:['IssueKind',['departed-manager','leaving-manager','loop','unknown-manager','archived-manager','still-active','start-overdue','no-manager','no-department','no-title']]};
+const tall=k=>44+M[k][1].length*20;
+const ent=(k,x,y,w)=>{const h=tall(k);return`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--land)"/><rect x="${x}" y="${y}" width="${w}" height="32" fill="var(--sea)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`+say(x+12,y+21,M[k][0],'t','start')+M[k][1].map((f,i)=>{const[n,t]=f.split('|'),v=y+52+i*20;return say(x+12,v,n,'m','start')+(t?say(x+w-12,v,t,'m ty','end'):'')}).join('')};
+const model=()=>{const s=$('model'),wide=s.parentNode.clientWidth>=940,A=(d,o)=>arrow('m',d,o);
+ if(wide){fit(s,1240,580);
+ s.innerHTML=defs('m')+ent('emp',2,10,256)+ent('ref',2,420,256)+ent('data',372,10,220)+ent('person',372,230,220)+ent('org',704,10,220)+ent('node',704,300,220)+ent('issue',1024,10,214)+ent('kind',1024,200,214)
+ +A('M258 260H370',{dash:1})+say(314,250,'reduced to')+A('M482 134V228')+say(492,186,'one to many','','start')
+ +A('M372 418H314V440H260')+say(318,408,'manager')+A('M258 505H430V436')+say(268,526,'internal: another person','','start')
+ +A('M592 70H702',{dash:1})+say(647,60,'built into')+A('M814 194V298')+say(824,252,'one to many','','start')+A('M704 408H594')+say(649,398,'none or one')
+ +A('M760 484V516H860V486')+say(810,536,'parent')+A('M924 50H1022')+say(973,40,'many')+A('M1024 80H974V400H926')+say(966,424,'affects')+A('M1131 94V198')+say(1141,152,'one kind','','start');}
+ else{const x=46,w=268,gap=44,y={};let t=4;for(const k of['emp','person','ref','data','org','node','issue','kind']){y[k]=t;t+=tall(k)+gap}fit(s,360,t-gap+6);
+ const end=k=>y[k]+tall(k),down=(a,b,l,o)=>A(`M180 ${end(a)}V${y[b]-2}`,o)+say(190,end(a)+27,l,'','start');
+ s.innerHTML=defs('m')+Object.keys(y).map(k=>ent(k,x,y[k],w)).join('')
+ +down('emp','person','reduced to',{dash:1})+down('person','ref','manager')+down('data','org','built into',{dash:1})+down('org','node','one to many')+down('issue','kind','one kind')
+ +A(`M314 ${y.ref+68}H334V${y.person+48}H316`)+A(`M46 ${y.data+68}H28V${y.person+90}H44`)+A(`M46 ${y.node+108}H12V${y.person+48}H44`)
+ +A(`M314 ${y.org+88}H346V${y.issue+48}H316`)+A(`M180 ${y.issue}V${end('node')+2}`)+say(190,y.issue-17,'affects','','start');}};
+const all=()=>{draw();arch();model()};const ro=new ResizeObserver(all);ro.observe(document.body);all();
+}</script></body></html>

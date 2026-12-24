@@ -1,0 +1,3024 @@
+{
+ "company": "Leonel S API challenge",
+ "people": [
+  {
+   "id": "299a7104-346f-414b-9494-834a4ace022c",
+   "name": "John Freeman",
+   "fullName": null,
+   "title": "Senior IT Systems Administrator",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "onboarding",
+   "startOverdue": true,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6",
+   "name": "Kate Roy",
+   "fullName": null,
+   "title": "Legal Advisor",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "c32316b3-324d-4568-bdb5-9dec1c2cbe61",
+   "name": "Alex Morgan",
+   "fullName": null,
+   "title": "Marketing Specialist Manager",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "dc16617d-0114-4bb1-a44a-c8c414e93a06",
+   "name": "Chris Lee",
+   "fullName": null,
+   "title": "Digital Marketing Manager",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c32316b3-324d-4568-bdb5-9dec1c2cbe61"
+   }
+  },
+  {
+   "id": "0617dc87-2958-45fa-bfd4-a9ad3c3dffe7",
+   "name": "Mathilda Smith",
+   "fullName": null,
+   "title": "Business Analyst",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "0b01c10d-f604-4151-9442-ff6c64b2ed7c",
+   "name": "Rachel Torres",
+   "fullName": null,
+   "title": "Senior Designer",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "41b62b7c-48c0-4a9d-b80d-dd55274b6b38",
+   "name": "David Chen",
+   "fullName": null,
+   "title": "VP of Sales",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "7259b20c-69a5-46b0-a3c1-1af89f45df0f",
+   "name": "Sarah Johnson",
+   "fullName": null,
+   "title": "Senior Software Developer",
+   "department": "Engineering",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "bda78345-4424-4898-b4dd-db791f6f8565",
+   "name": "João Silva",
+   "fullName": null,
+   "title": "Business Advisor",
+   "department": "Business",
+   "country": "Portugal",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "5fc27117-f4eb-4b87-a7d1-457d83081a0a",
+   "name": "Nick Altman",
+   "fullName": null,
+   "title": "Senior Designer",
+   "department": "Design",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c78f17ca-bd15-4729-b55c-d71bbfa0ade0"
+   }
+  },
+  {
+   "id": "6f117c75-e1e6-4a6e-abd2-105d0f355da7",
+   "name": "James Wilson",
+   "fullName": null,
+   "title": "Customer Success Director",
+   "department": "Sales",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "0a614280-8a46-4213-9c6f-48ed0f633520",
+   "name": "Ann Austen",
+   "fullName": null,
+   "title": "Lead Photographer",
+   "department": "Creative",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "6f117c75-e1e6-4a6e-abd2-105d0f355da7"
+   }
+  },
+  {
+   "id": "5634068b-a99b-4c7f-bc9d-c361faed99ef",
+   "name": "Anna Müller",
+   "fullName": null,
+   "title": "Legal Guru",
+   "department": "Legal",
+   "country": "Germany",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "8cabfcd5-b504-4bd8-8652-c379a8518162",
+   "name": "Andrew Carter",
+   "fullName": null,
+   "title": "VP of Sales",
+   "department": "Sales",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "b7a3a52e-3786-4a42-922b-a9d10444df93"
+   }
+  },
+  {
+   "id": "6b5528f9-584e-4765-ae77-043141c0cb9a",
+   "name": "Jack Ross",
+   "fullName": null,
+   "title": "Senior Recruiter",
+   "department": "Human Resources",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c880165a-b9fb-477b-8b01-56f0400b4959"
+   }
+  },
+  {
+   "id": "ed16809d-e680-4dd6-a4c0-b164835f8992",
+   "name": "Kate Sibley",
+   "fullName": null,
+   "title": "Director of Marketing",
+   "department": "Marketing",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "cbe8f0f7-c747-445a-8bf7-4e269ff7415a"
+   }
+  },
+  {
+   "id": "70db7cf5-8c67-4b8f-8603-1eda14cb289e",
+   "name": "Emma Thompson",
+   "fullName": null,
+   "title": "Sales Director",
+   "department": "Sales",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "leaving",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "ef18e6fc-c8f1-40b7-ad27-ff43d34d6789",
+   "name": "Mark Fisher",
+   "fullName": null,
+   "title": "Senior Accountant",
+   "department": "Finance",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "a6b63406-23f5-4d44-814c-58dc814cd53b"
+   }
+  },
+  {
+   "id": "a7992788-baf6-4208-bab7-7d6f98755752",
+   "name": "Elizabeth Miller",
+   "fullName": null,
+   "title": "Senior Recruiter",
+   "department": "Human Resources",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c880165a-b9fb-477b-8b01-56f0400b4959"
+   }
+  },
+  {
+   "id": "e4b1176f-3dfc-4407-822e-083a14b4b497",
+   "name": "Sophie Martin",
+   "fullName": null,
+   "title": "Accountant",
+   "department": "Finance",
+   "country": "France",
+   "lifecycle": "leaving",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c32316b3-324d-4568-bdb5-9dec1c2cbe61"
+   }
+  },
+  {
+   "id": "507262f8-427c-42d3-b980-219fc9f7c126",
+   "name": "Lars van der Berg",
+   "fullName": null,
+   "title": "Senior Software Engineer",
+   "department": "Engineering",
+   "country": "Netherlands",
+   "lifecycle": "leaving",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c32316b3-324d-4568-bdb5-9dec1c2cbe61"
+   }
+  },
+  {
+   "id": "c78f17ca-bd15-4729-b55c-d71bbfa0ade0",
+   "name": "Alexander Johnson",
+   "fullName": null,
+   "title": "Senior Designer",
+   "department": "Design",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "6f117c75-e1e6-4a6e-abd2-105d0f355da7"
+   }
+  },
+  {
+   "id": "d843098e-3d3c-4ec7-b97b-7465e88c1e3e",
+   "name": "Sophia Williams",
+   "fullName": null,
+   "title": "Senior Photographer",
+   "department": "Creative",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "0a614280-8a46-4213-9c6f-48ed0f633520"
+   }
+  },
+  {
+   "id": "d40b725a-5fda-44b0-b445-097b581af64e",
+   "name": "Lukas Becker",
+   "fullName": null,
+   "title": "UI/UX Designer",
+   "department": "Design",
+   "country": "Germany",
+   "lifecycle": "onboarding",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "ccf4b02c-488b-4bdc-a3be-d774bb813c67",
+   "name": "Lucía Romero",
+   "fullName": null,
+   "title": "Business Analyst",
+   "department": "Business",
+   "country": "Spain",
+   "lifecycle": "onboarding",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "74c6a7d3-7aa0-4af3-b330-2ef976272bcd",
+   "name": "Lukas Huber",
+   "fullName": null,
+   "title": "Principal Data Investigator",
+   "department": "Data",
+   "country": "Austria",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "f26968fd-28e4-43bb-b30e-80256d97619d",
+   "name": "Anna Gruber",
+   "fullName": null,
+   "title": "Financial Advisor",
+   "department": "Finance",
+   "country": "Austria",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "7221ca72-109a-4728-9961-38836be1f60e",
+   "name": "Liam Brown",
+   "fullName": null,
+   "title": "Director of Engineering",
+   "department": "Engineering",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c537394b-fab9-4aa2-ad80-a8bc1ceb03f3"
+   }
+  },
+  {
+   "id": "0c29575b-f49c-4e62-ab39-ea73db6ef570",
+   "name": "Jonas Hoffmann",
+   "fullName": null,
+   "title": "Financial Manager",
+   "department": "Finance",
+   "country": "Germany",
+   "lifecycle": "onboarding",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "16b3284d-a358-448f-a7cd-b7804d576235",
+   "name": "Oliver Smith",
+   "fullName": null,
+   "title": "International Operations Assistant",
+   "department": null,
+   "country": "United Kingdom (UK)",
+   "lifecycle": "onboarding",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "1e4735d2-e1ea-4b02-a9a4-8d24920f359a",
+   "name": "Ana Ferreira",
+   "fullName": null,
+   "title": "Internal Functionality Strategist",
+   "department": null,
+   "country": "Portugal",
+   "lifecycle": "onboarding",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "6c5dc168-5469-4e8b-9478-fa4b795caf87",
+   "name": "Jennifer Martinez",
+   "fullName": null,
+   "title": "Central Quality Officer",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "onboarding",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "69731e2f-45d8-4efa-9618-8f454db87371",
+   "name": "Olivia Jones",
+   "fullName": null,
+   "title": "VP of Sales",
+   "department": "Sales",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "b7a3a52e-3786-4a42-922b-a9d10444df93"
+   }
+  },
+  {
+   "id": "3539125c-ef3f-4bee-b312-7b07d442c866",
+   "name": "Chloe Rodriguez",
+   "fullName": null,
+   "title": "Business Advisor",
+   "department": "Business",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "dded1558-d41b-4b9f-b636-59ebe2b5ff15",
+   "name": "Nora Taylor",
+   "fullName": null,
+   "title": "Software Developer",
+   "department": "Engineering",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "03f33c79-f46e-4885-bda3-48e298776d9a",
+   "name": "Grace Jackson",
+   "fullName": null,
+   "title": "Digital Marketing Director",
+   "department": "Marketing",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "1f2fdcee-c0e9-4d8a-b49f-1a883325a51e",
+   "name": "Aiden Smith",
+   "fullName": null,
+   "title": "Senior IT Systems Administrator",
+   "department": "IT",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "465b847a-0854-4104-b623-772b388a88ed",
+   "name": "Mason Thomas",
+   "fullName": null,
+   "title": "Senior Accountant",
+   "department": "Finance",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c32316b3-324d-4568-bdb5-9dec1c2cbe61"
+   }
+  },
+  {
+   "id": "260d00cd-985a-44e9-8fd8-ef37a7bbfce5",
+   "name": "Sebastian Sanchez",
+   "fullName": null,
+   "title": "Photographer",
+   "department": "Creative",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c32316b3-324d-4568-bdb5-9dec1c2cbe61"
+   }
+  },
+  {
+   "id": "65b94c12-33d9-4074-9534-967ebbb1b82c",
+   "name": "Aria Robinson",
+   "fullName": null,
+   "title": "Project Manager",
+   "department": "Project Management",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c32316b3-324d-4568-bdb5-9dec1c2cbe61"
+   }
+  },
+  {
+   "id": "3f18ff90-a404-478d-a1b5-b63316349abd",
+   "name": "Jacob Taylor",
+   "fullName": null,
+   "title": "10x Software Developer",
+   "department": "Engineering",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c32316b3-324d-4568-bdb5-9dec1c2cbe61"
+   }
+  },
+  {
+   "id": "34ec180f-61fe-40ba-b5fc-f2e463fc8491",
+   "name": "Aria Hernandez",
+   "fullName": null,
+   "title": "Senior Graphic Designer",
+   "department": "Design",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "dc16617d-0114-4bb1-a44a-c8c414e93a06"
+   }
+  },
+  {
+   "id": "5f7de0fe-4727-4a4a-9afd-2dbde733e87d",
+   "name": "Emma Ramirez",
+   "fullName": null,
+   "title": "VP of Sales",
+   "department": "Sales",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "dc16617d-0114-4bb1-a44a-c8c414e93a06"
+   }
+  },
+  {
+   "id": "e0ad73dc-286d-4faf-8ceb-2825a30b143a",
+   "name": "Pierre Martin",
+   "fullName": null,
+   "title": "Financial Manager",
+   "department": "Finance",
+   "country": "France",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "3f6b9833-4147-48dc-812f-c7369c42ceaa"
+   }
+  },
+  {
+   "id": "3f6b9833-4147-48dc-812f-c7369c42ceaa",
+   "name": "Thomas Petit",
+   "fullName": null,
+   "title": "IT Manager",
+   "department": "IT",
+   "country": "France",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "cbe8f0f7-c747-445a-8bf7-4e269ff7415a",
+   "name": "Clara Robert",
+   "fullName": null,
+   "title": "Marketing Director",
+   "department": "Marketing",
+   "country": "France",
+   "lifecycle": "offboarded",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "d2ca49a4-30fc-47b5-b47f-c3fa151c3408",
+   "name": "Julien Richard",
+   "fullName": null,
+   "title": "Project Analyst",
+   "department": "Project Management",
+   "country": "France",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "3f6b9833-4147-48dc-812f-c7369c42ceaa"
+   }
+  },
+  {
+   "id": "558315a0-1913-4acb-82c0-7b93ec2e9e37",
+   "name": "Marine Durand",
+   "fullName": null,
+   "title": "Big Data Analyst",
+   "department": "Data",
+   "country": "France",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "3f6b9833-4147-48dc-812f-c7369c42ceaa"
+   }
+  },
+  {
+   "id": "0c715ba9-d62e-4771-a148-91bac859b43b",
+   "name": "Hugo Simon",
+   "fullName": null,
+   "title": "Legal Guru",
+   "department": "Legal",
+   "country": "France",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "3f6b9833-4147-48dc-812f-c7369c42ceaa"
+   }
+  },
+  {
+   "id": "8d3f8c30-a666-40cc-ac01-4ff056e9258e",
+   "name": "Lucie Lefevre",
+   "fullName": null,
+   "title": "Senior Graphic Designer",
+   "department": "Design",
+   "country": "France",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "3f6b9833-4147-48dc-812f-c7369c42ceaa"
+   }
+  },
+  {
+   "id": "40b1b504-5ae8-4847-958b-2731dbc5dc80",
+   "name": "Maxime Moreau",
+   "fullName": null,
+   "title": "Sales Consultant",
+   "department": "Sales",
+   "country": "France",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "3f6b9833-4147-48dc-812f-c7369c42ceaa"
+   }
+  },
+  {
+   "id": "f9470c9c-3e3e-4cb3-a90d-03489892e4c6",
+   "name": "Priya Sharma",
+   "fullName": null,
+   "title": "HR Senior Manager",
+   "department": "Human Resources",
+   "country": "India",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "ef63616b-a8de-4606-b71f-da81ebcb1ccd",
+   "name": "Rahul Gupta",
+   "fullName": null,
+   "title": "Staff Financial Analyst",
+   "department": "Finance",
+   "country": "India",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "a6b63406-23f5-4d44-814c-58dc814cd53b"
+   }
+  },
+  {
+   "id": "88117a6e-03ef-47e4-8c39-33490aabdf39",
+   "name": "Anjali Reddy",
+   "fullName": null,
+   "title": "Marketing Manager",
+   "department": "Marketing",
+   "country": "India",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "cbe8f0f7-c747-445a-8bf7-4e269ff7415a"
+   }
+  },
+  {
+   "id": "a96dd0b9-4947-4e62-8edf-6bf817dab1f3",
+   "name": "Vivek Singh",
+   "fullName": null,
+   "title": "Engineering Manager",
+   "department": "Project Management",
+   "country": "India",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "b8e3a039-446f-4c17-9204-35ed51dcf2b4",
+   "name": "Neha Patil",
+   "fullName": null,
+   "title": "Business Advisor",
+   "department": "Business",
+   "country": "India",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "d417ff9a-28f3-4e97-92bf-8f30169e8844"
+   }
+  },
+  {
+   "id": "f965f08a-ec6e-43a9-857d-276ba71c3691",
+   "name": "Arjun Menon",
+   "fullName": null,
+   "title": "Principal Data Investigator",
+   "department": "Data",
+   "country": "India",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c537394b-fab9-4aa2-ad80-a8bc1ceb03f3"
+   }
+  },
+  {
+   "id": "208d5a4a-a02e-4201-9717-6b5ef1b0bc38",
+   "name": "Ritu Jain",
+   "fullName": null,
+   "title": "Legal Representative",
+   "department": "Legal",
+   "country": "India",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "7259b20c-69a5-46b0-a3c1-1af89f45df0f"
+   }
+  },
+  {
+   "id": "d417ff9a-28f3-4e97-92bf-8f30169e8844",
+   "name": "Aman Mehta",
+   "fullName": null,
+   "title": "Operations Director",
+   "department": "Operations",
+   "country": "India",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "8715c261-ab09-4a1c-b7ec-cd50fce26646",
+   "name": "Sanya Khan",
+   "fullName": null,
+   "title": "VP of Sales",
+   "department": "Sales",
+   "country": "India",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "b7a3a52e-3786-4a42-922b-a9d10444df93"
+   }
+  },
+  {
+   "id": "6147ca21-f855-4ca2-ac84-f9aa6c46dcf6",
+   "name": "Prakash Nair",
+   "fullName": null,
+   "title": "Senior Graphic Designer",
+   "department": "Design",
+   "country": "India",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c78f17ca-bd15-4729-b55c-d71bbfa0ade0"
+   }
+  },
+  {
+   "id": "66a655e1-c188-4efc-b5da-dc4e32e49e0b",
+   "name": "Kavita Bose",
+   "fullName": null,
+   "title": "Digital Marketing Director",
+   "department": "Marketing",
+   "country": "India",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "cbe8f0f7-c747-445a-8bf7-4e269ff7415a"
+   }
+  },
+  {
+   "id": "69283bb5-55f8-4e3d-a7f0-a2f7541326fc",
+   "name": "Ankur Verma",
+   "fullName": null,
+   "title": "Accountant",
+   "department": "Finance",
+   "country": "India",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "a6b63406-23f5-4d44-814c-58dc814cd53b"
+   }
+  },
+  {
+   "id": "99adb161-5916-4a56-932e-973fa7bedc47",
+   "name": "Sarah Wilson",
+   "fullName": null,
+   "title": "Super Hero Financial Advisor",
+   "department": "Finance",
+   "country": "Canada",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "0c48f4aa-0318-421f-be50-1c34fe54eb04",
+   "name": "David Tremblay",
+   "fullName": null,
+   "title": "HR Specialist",
+   "department": "Human Resources",
+   "country": "Canada",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "99adb161-5916-4a56-932e-973fa7bedc47"
+   }
+  },
+  {
+   "id": "2df2b6cb-1fb9-46ab-b7e9-62d633efc8c7",
+   "name": "Jennifer Patel",
+   "fullName": null,
+   "title": "IT Manager",
+   "department": "IT",
+   "country": "Canada",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "99adb161-5916-4a56-932e-973fa7bedc47"
+   }
+  },
+  {
+   "id": "153d7853-6ad5-4928-ad11-31b93c425352",
+   "name": "Ryan Nguyen",
+   "fullName": null,
+   "title": "Marketing Director",
+   "department": "Marketing",
+   "country": "Canada",
+   "lifecycle": "offboarded",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "99adb161-5916-4a56-932e-973fa7bedc47"
+   }
+  },
+  {
+   "id": "96fdeba3-7590-468c-83cb-bc1bf8a59f13",
+   "name": "Melissa Singh",
+   "fullName": null,
+   "title": "Project Analyst",
+   "department": "Project Management",
+   "country": "Canada",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "99adb161-5916-4a56-932e-973fa7bedc47"
+   }
+  },
+  {
+   "id": "0fb91d34-0a37-4267-ad56-4033dfae0a01",
+   "name": "Jason Lee",
+   "fullName": null,
+   "title": "Big Data Analyst",
+   "department": "Data",
+   "country": "Canada",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "99adb161-5916-4a56-932e-973fa7bedc47"
+   }
+  },
+  {
+   "id": "0a8f317d-d794-44bc-93cc-bfff2a4c2db2",
+   "name": "Emma Gagnon",
+   "fullName": null,
+   "title": "Legal Guru",
+   "department": "Legal",
+   "country": "Canada",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "99adb161-5916-4a56-932e-973fa7bedc47"
+   }
+  },
+  {
+   "id": "8d1d287f-6efb-4282-a6d4-73f8f7c4cf19",
+   "name": "Olivia Martin",
+   "fullName": null,
+   "title": "Sales Consultant",
+   "department": "Sales",
+   "country": "Canada",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "99adb161-5916-4a56-932e-973fa7bedc47"
+   }
+  },
+  {
+   "id": "235250e9-515d-47a6-a591-e477e27d2f98",
+   "name": "Jan Bakker",
+   "fullName": "Jan Willem Bakker",
+   "title": "Senior Software Engineer",
+   "department": null,
+   "country": "Netherlands",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "2ffde99e-b32d-4521-a340-132cb597ef23"
+   }
+  },
+  {
+   "id": "2ffde99e-b32d-4521-a340-132cb597ef23",
+   "name": "Em de Vries",
+   "fullName": "Emma de Vries",
+   "title": "Senior Product Manager",
+   "department": "Product",
+   "country": "Netherlands",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "2bc2a3c7-3625-40d3-9c9e-886510421827"
+   }
+  },
+  {
+   "id": "0564c839-5d65-4c39-ac72-a6b440198231",
+   "name": "Tom van Dijk",
+   "fullName": "Thomas van Dijk",
+   "title": "Senior UX Designer",
+   "department": null,
+   "country": "Netherlands",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "2ffde99e-b32d-4521-a340-132cb597ef23"
+   }
+  },
+  {
+   "id": "d4d1e892-1f93-4a97-baec-899f1826a544",
+   "name": "Sophie Jansen",
+   "fullName": null,
+   "title": "Marketing Specialist Manager",
+   "department": "Marketing",
+   "country": "Netherlands",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "471fd89c-f337-4767-9389-83134d256c2d"
+   }
+  },
+  {
+   "id": "04d55db5-1fcd-40c4-b9c9-9f00b679f8b4",
+   "name": "Luke Visser",
+   "fullName": "Lucas Visser",
+   "title": "Big Data Wizard",
+   "department": "Data",
+   "country": "Netherlands",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "807f7970-8b20-45d5-b8c6-00298ef4d31f"
+   }
+  },
+  {
+   "id": "5872b1d3-6636-49c1-998e-f09706145574",
+   "name": "Jules de Boer",
+   "fullName": "Julia de Boer",
+   "title": "HR Manager",
+   "department": "Human Resources",
+   "country": "Netherlands",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "807f7970-8b20-45d5-b8c6-00298ef4d31f"
+   }
+  },
+  {
+   "id": "12a98baa-e863-4f7d-bf01-722659736a90",
+   "name": "Niels van der Berg",
+   "fullName": null,
+   "title": "Senior Backend Developer",
+   "department": null,
+   "country": "Netherlands",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "2ffde99e-b32d-4521-a340-132cb597ef23"
+   }
+  },
+  {
+   "id": "ec730ae2-f9fc-4d02-8dc7-4bceec2c9200",
+   "name": "Lot Smit",
+   "fullName": "Lotte Smit",
+   "title": "Financial Advisor",
+   "department": "Finance",
+   "country": "Netherlands",
+   "lifecycle": "offboarded",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "807f7970-8b20-45d5-b8c6-00298ef4d31f"
+   }
+  },
+  {
+   "id": "2bc2a3c7-3625-40d3-9c9e-886510421827",
+   "name": "Max de Jong",
+   "fullName": null,
+   "title": "Staff Sales Manager",
+   "department": null,
+   "country": "Netherlands",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "807f7970-8b20-45d5-b8c6-00298ef4d31f",
+   "name": "Eva Willemsen",
+   "fullName": null,
+   "title": "Customer Success Director",
+   "department": null,
+   "country": "Netherlands",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "2bc2a3c7-3625-40d3-9c9e-886510421827"
+   }
+  },
+  {
+   "id": "471fd89c-f337-4767-9389-83134d256c2d",
+   "name": "Thijs Verhoeven",
+   "fullName": null,
+   "title": "VP of Operations",
+   "department": "Operations",
+   "country": "Netherlands",
+   "lifecycle": "leaving",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "1dad61b3-4c0f-46c9-bc7e-db4c528cf912",
+   "name": "Anna van Vliet",
+   "fullName": null,
+   "title": "Content Writer",
+   "department": null,
+   "country": "Netherlands",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "471fd89c-f337-4767-9389-83134d256c2d"
+   }
+  },
+  {
+   "id": "b9f58abb-81a6-47f5-b407-3eb27c828ba4",
+   "name": "Daan Mulder",
+   "fullName": null,
+   "title": "Customer Success Manager",
+   "department": null,
+   "country": "Netherlands",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "2bc2a3c7-3625-40d3-9c9e-886510421827"
+   }
+  },
+  {
+   "id": "337be26e-f638-4d09-9a3e-d592278b9a0f",
+   "name": "Miguel Sanchez",
+   "fullName": "Miguel Sanchez Ruiz",
+   "title": "Senior Marketing Specialist",
+   "department": "Marketing",
+   "country": "Spain",
+   "lifecycle": "offboarded",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "9119845a-3326-4250-8cbb-98969950035a"
+   }
+  },
+  {
+   "id": "f23b8de0-f3cb-4e8c-aa98-4990516e1ede",
+   "name": "Elena Moreno",
+   "fullName": "Elena Moreno Diaz",
+   "title": "HR Manager",
+   "department": "Human Resources",
+   "country": "Spain",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "9119845a-3326-4250-8cbb-98969950035a"
+   }
+  },
+  {
+   "id": "a59848a4-0e21-46bc-8e05-69d7fbd55723",
+   "name": "Javi Rodriguez",
+   "fullName": "Javier Rodriguez Gomez",
+   "title": "Regional Sales Manager",
+   "department": null,
+   "country": "Spain",
+   "lifecycle": "offboarded",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "f23b8de0-f3cb-4e8c-aa98-4990516e1ede"
+   }
+  },
+  {
+   "id": "70cb2f6c-cd61-4afb-b982-fab5391bdbab",
+   "name": "Lucia Fernandez",
+   "fullName": "Lucia Fernandez Torres",
+   "title": "UX Craftsman",
+   "department": null,
+   "country": "Spain",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "f23b8de0-f3cb-4e8c-aa98-4990516e1ede"
+   }
+  },
+  {
+   "id": "9119845a-3326-4250-8cbb-98969950035a",
+   "name": "Pablo Navarro",
+   "fullName": "Pablo Navarro Jimenez",
+   "title": "Financial Wizard",
+   "department": "Finance",
+   "country": "Spain",
+   "lifecycle": "offboarded",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "c0eed0d3-3361-4339-b17c-f00f2ae5e594",
+   "name": "Carmen Ortiz",
+   "fullName": "Carmen Ortiz Molina",
+   "title": "Customer Support Specialist",
+   "department": null,
+   "country": "Spain",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "337be26e-f638-4d09-9a3e-d592278b9a0f"
+   }
+  },
+  {
+   "id": "09ae32fc-c196-4c88-affa-18b6d22725a5",
+   "name": "Alberto Castro",
+   "fullName": "Alberto Castro Serrano",
+   "title": "Senior IT Systems Administrator",
+   "department": null,
+   "country": "Spain",
+   "lifecycle": "offboarded",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "9119845a-3326-4250-8cbb-98969950035a"
+   }
+  },
+  {
+   "id": "ff3e6eb5-74b6-4588-8b9f-d074172ca762",
+   "name": "John Smith",
+   "fullName": "John A Smith",
+   "title": "Senior Software Engineer",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "offboarded",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "cac67a46-86b2-4e09-8133-be78078ab11b"
+   }
+  },
+  {
+   "id": "feb007bd-3fc6-4a16-b131-38e0936b5170",
+   "name": "Em Johnson",
+   "fullName": "Emily R Johnson",
+   "title": "Senior Product Manager",
+   "department": "Product",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "6dbcafb2-0a94-4470-9512-088f219b9622"
+   }
+  },
+  {
+   "id": "dd2e46f4-c196-4ac9-a553-4e054627b0b5",
+   "name": "Mike Williams",
+   "fullName": "Michael T Williams",
+   "title": "Big Data Scientist",
+   "department": "Data",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "6dbcafb2-0a94-4470-9512-088f219b9622"
+   }
+  },
+  {
+   "id": "4659a9d1-06dc-4011-b3f0-1b51dfa3dfe4",
+   "name": "Sarah Brown",
+   "fullName": "Sarah L Brown",
+   "title": "Marketing Manager",
+   "department": "Marketing",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "ff3e6eb5-74b6-4588-8b9f-d074172ca762"
+   }
+  },
+  {
+   "id": "0630367f-dd21-4580-919c-cf13d0741160",
+   "name": "Dave Jones",
+   "fullName": "David W Jones",
+   "title": "Senior UX Designer",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "3779f2c2-94a5-4ae2-b7c0-f88579f3aada"
+   }
+  },
+  {
+   "id": "cac67a46-86b2-4e09-8133-be78078ab11b",
+   "name": "Jen Miller",
+   "fullName": "Jennifer A Miller",
+   "title": "Senior HR Manager",
+   "department": "Human Resources",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "36d2d9d6-3244-4c29-9c5b-3c5428617991",
+   "name": "Rob Davis",
+   "fullName": "Robert J Davis",
+   "title": "Regional Sales Manager",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "cac67a46-86b2-4e09-8133-be78078ab11b"
+   }
+  },
+  {
+   "id": "fc461b48-133b-42b6-9ef9-b02835c73a92",
+   "name": "Lisa Garcia",
+   "fullName": "Lisa M Garcia",
+   "title": "Senior Customer Support Specialist",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "offboarded",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "3779f2c2-94a5-4ae2-b7c0-f88579f3aada"
+   }
+  },
+  {
+   "id": "3ed225fe-f0a0-4d4d-a94c-d7181152ae99",
+   "name": "Jim Martinez",
+   "fullName": "James L Martinez",
+   "title": "Content Writer Wizard",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "3779f2c2-94a5-4ae2-b7c0-f88579f3aada"
+   }
+  },
+  {
+   "id": "6dbcafb2-0a94-4470-9512-088f219b9622",
+   "name": "Michelle Robinson",
+   "fullName": "Michelle T Robinson",
+   "title": "Financial Evangelist",
+   "department": "Finance",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "cac67a46-86b2-4e09-8133-be78078ab11b"
+   }
+  },
+  {
+   "id": "7daf7ae0-f2fd-427e-8999-642d67f1dbc5",
+   "name": "Chris Lee",
+   "fullName": "Christopher H Lee",
+   "title": "10x Software Developer",
+   "department": "Engineering",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "4659a9d1-06dc-4011-b3f0-1b51dfa3dfe4"
+   }
+  },
+  {
+   "id": "3779f2c2-94a5-4ae2-b7c0-f88579f3aada",
+   "name": "Mandy Walker",
+   "fullName": "Amanda J Walker",
+   "title": "Project Coordinator Supervisor",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "ff3e6eb5-74b6-4588-8b9f-d074172ca762"
+   }
+  },
+  {
+   "id": "26f463ed-3139-4971-a9c0-0540f3cac791",
+   "name": "Dan Perez",
+   "fullName": "Daniel R Perez",
+   "title": "IT Support Specialist II",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "offboarded",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "36d2d9d6-3244-4c29-9c5b-3c5428617991"
+   }
+  },
+  {
+   "id": "e5838bfc-1888-4d53-98bd-eacc94bddabd",
+   "name": "Nicki Scott",
+   "fullName": "Nicole A Scott",
+   "title": "Staff Graphic Designer",
+   "department": "Design",
+   "country": "United States",
+   "lifecycle": "leaving",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "4659a9d1-06dc-4011-b3f0-1b51dfa3dfe4"
+   }
+  },
+  {
+   "id": "2d25e4be-bf4e-49b8-b038-29e8070da7d2",
+   "name": "Will Thompson",
+   "fullName": "William E Thompson",
+   "title": "Operations Manager",
+   "department": "Operations",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "36d2d9d6-3244-4c29-9c5b-3c5428617991"
+   }
+  },
+  {
+   "id": "850f6a35-a8e2-4d82-b863-c802f0160e3d",
+   "name": "Liv Bennett",
+   "fullName": "Olivia K Bennett",
+   "title": "Customer Success Manager",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "cac67a46-86b2-4e09-8133-be78078ab11b"
+   }
+  },
+  {
+   "id": "28270c35-cb4b-450a-8838-7216ca77d968",
+   "name": "Grace Whitfield",
+   "fullName": null,
+   "title": "Engineering Manager",
+   "department": "Engineering",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "b691f9d9-c8b3-4b21-a83b-0ab9f458b65c",
+   "name": "Marcus Delgado",
+   "fullName": null,
+   "title": "Senior Software Engineer",
+   "department": "Engineering",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "560fdce1-5310-46d0-8c0b-ce6154089502",
+   "name": "Priya Raman",
+   "fullName": null,
+   "title": "Product Designer",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "15703a47-2f49-4ac7-9129-7f8496320819",
+   "name": "Daniel Okafor",
+   "fullName": null,
+   "title": "Customer Support Engineer",
+   "department": "Customer Support",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "07ac8d0b-ef93-498b-8881-5428ff14e41a"
+   }
+  },
+  {
+   "id": "1d061671-af9a-4a42-9241-fb307f063bb0",
+   "name": "Sofia Martinez",
+   "fullName": null,
+   "title": "Marketing Specialist",
+   "department": "Marketing",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "07ac8d0b-ef93-498b-8881-5428ff14e41a"
+   }
+  },
+  {
+   "id": "2bbf301d-bdc1-4eed-84b3-5b9e7a2d89f9",
+   "name": "Tyler Brooks",
+   "fullName": null,
+   "title": "IT Specialist",
+   "department": "IT",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "07ac8d0b-ef93-498b-8881-5428ff14e41a"
+   }
+  },
+  {
+   "id": "97a2da69-5d65-4246-a347-3f04e5e63470",
+   "name": "Jordan Lee",
+   "fullName": null,
+   "title": "Sales Consultant",
+   "department": "Sales",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "07ac8d0b-ef93-498b-8881-5428ff14e41a"
+   }
+  },
+  {
+   "id": "c04779fc-8f9c-436f-bd8c-270aea1cad6e",
+   "name": "Aisha Rahman",
+   "fullName": null,
+   "title": "HR Specialist",
+   "department": "Human Resources",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "07ac8d0b-ef93-498b-8881-5428ff14e41a"
+   }
+  },
+  {
+   "id": "07ac8d0b-ef93-498b-8881-5428ff14e41a",
+   "name": "Elena Petrova",
+   "fullName": null,
+   "title": "Operations Manager",
+   "department": "Operations",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "058e08bd-40d4-4885-93fa-1494dc212b6b",
+   "name": "Camila Reyes",
+   "fullName": null,
+   "title": "Content Marketing Specialist",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "leaving",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "07ac8d0b-ef93-498b-8881-5428ff14e41a"
+   }
+  },
+  {
+   "id": "f2fa6340-f11a-4bd8-ab1d-78659de7f518",
+   "name": "Nathan Cole",
+   "fullName": null,
+   "title": "Financial Analyst",
+   "department": "Finance",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "07ac8d0b-ef93-498b-8881-5428ff14e41a"
+   }
+  },
+  {
+   "id": "fa0408b8-3733-4717-a1a3-64eeed2bf7a8",
+   "name": "Olivia Bennett",
+   "fullName": null,
+   "title": "Account Manager",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "07ac8d0b-ef93-498b-8881-5428ff14e41a"
+   }
+  },
+  {
+   "id": "4002d4f7-5636-4290-aef5-6cb026ac0cb2",
+   "name": "Ethan Walsh",
+   "fullName": null,
+   "title": "Data Analyst",
+   "department": "Data",
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "07ac8d0b-ef93-498b-8881-5428ff14e41a"
+   }
+  },
+  {
+   "id": "dfadaeea-b13c-4bbf-a590-cd6ae030ea73",
+   "name": "Maya Chen",
+   "fullName": null,
+   "title": "Warehouse Associate",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "07ac8d0b-ef93-498b-8881-5428ff14e41a"
+   }
+  },
+  {
+   "id": "dbeb4348-bca1-4537-9935-7ad2ebc733cc",
+   "name": "Owen Price",
+   "fullName": null,
+   "title": "Front Desk Associate",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "8fcf1d76-01aa-481e-b181-a3e31717eb1c",
+   "name": "Leo Marsh",
+   "fullName": null,
+   "title": "Event Assistant",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "2327f586-4cf5-49df-ac5b-586e4b54e5e3",
+   "name": "Ethan Park",
+   "fullName": null,
+   "title": "Software Engineer",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "fe700e28-b792-47e0-9805-1d77b6990c50",
+   "name": "Rachel Donovan",
+   "fullName": null,
+   "title": "Accounts Payable Specialist",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "dd589aa8-fbeb-412e-a53e-d6487b757b9f",
+   "name": "Andre Washington",
+   "fullName": null,
+   "title": "Logistics Coordinator",
+   "department": null,
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "013483e3-db18-4d85-8619-4d5b9c678101",
+   "name": "Caleb Whitaker",
+   "fullName": null,
+   "title": "Business Analyst",
+   "department": "Business",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "1d5c1dc2-be35-4bc6-a60b-4970be4a9dc9"
+   }
+  },
+  {
+   "id": "ee71a346-4ac6-41a4-9e11-976e1198faeb",
+   "name": "Hannah Lindqvist",
+   "fullName": null,
+   "title": "Customer Support Engineer",
+   "department": "Customer Support",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "ef92e3e3-b615-4187-9d9a-95117cce4daa"
+   }
+  },
+  {
+   "id": "160bc699-79b8-4494-bef9-ae7ee8682f06",
+   "name": "Mateo Alvarez",
+   "fullName": null,
+   "title": "Software Developer",
+   "department": "Engineering",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "ef92e3e3-b615-4187-9d9a-95117cce4daa"
+   }
+  },
+  {
+   "id": "f2f3c54e-6142-40a0-9ec6-5bf8b54c43ac",
+   "name": "Lauren Pruitt",
+   "fullName": null,
+   "title": "Marketing Specialist",
+   "department": "Marketing",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "1d5c1dc2-be35-4bc6-a60b-4970be4a9dc9"
+   }
+  },
+  {
+   "id": "9eaa8e05-c527-4163-aad9-ecb1db3cc66f",
+   "name": "Ryan Gallagher",
+   "fullName": null,
+   "title": "QA Engineer",
+   "department": "Quality Assurance",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "ef92e3e3-b615-4187-9d9a-95117cce4daa"
+   }
+  },
+  {
+   "id": "c6fb53e6-81dc-4d43-ba5c-7f28d03db6d6",
+   "name": "Natalie Russo",
+   "fullName": null,
+   "title": "Accountant",
+   "department": "Finance",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "55423863-ad14-4fc6-9867-ba50992b5339"
+   }
+  },
+  {
+   "id": "4431a69a-28a3-446c-aa86-3618ff29352f",
+   "name": "Kevin Osei",
+   "fullName": null,
+   "title": "Financial Analyst",
+   "department": "Finance",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "1d5c1dc2-be35-4bc6-a60b-4970be4a9dc9"
+   }
+  },
+  {
+   "id": "2da53f4a-191f-4a07-9e35-24841e79ad27",
+   "name": "Imani Coleman",
+   "fullName": null,
+   "title": "Legal Advisor",
+   "department": "Legal",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "1d5c1dc2-be35-4bc6-a60b-4970be4a9dc9"
+   }
+  },
+  {
+   "id": "68c678fd-6f33-4286-a546-6831461585f1",
+   "name": "Gabriel Ortiz",
+   "fullName": null,
+   "title": "Sales Consultant",
+   "department": "Sales",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "1d5c1dc2-be35-4bc6-a60b-4970be4a9dc9"
+   }
+  },
+  {
+   "id": "7d95c396-eaad-4c2a-a1c3-30d20cfbe674",
+   "name": "Jasmine Holloway",
+   "fullName": null,
+   "title": "Project Manager",
+   "department": "Project Management",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "1d5c1dc2-be35-4bc6-a60b-4970be4a9dc9"
+   }
+  },
+  {
+   "id": "143d5fe8-0584-4d38-b5ba-9ffcf1713395",
+   "name": "Kai Nakamura",
+   "fullName": null,
+   "title": "UI/UX Designer",
+   "department": "Design",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "ef92e3e3-b615-4187-9d9a-95117cce4daa"
+   }
+  },
+  {
+   "id": "2fe1e4cf-b998-4feb-8eb2-63c7a0785aa2",
+   "name": "Emily Sorensen",
+   "fullName": null,
+   "title": "Data Analyst",
+   "department": "Data",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "ef92e3e3-b615-4187-9d9a-95117cce4daa"
+   }
+  },
+  {
+   "id": "44baaa25-99ae-4831-95ec-807f6ee85865",
+   "name": "Patrick Kowalski",
+   "fullName": null,
+   "title": "Engineering Manager",
+   "department": "Engineering",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "07ac8d0b-ef93-498b-8881-5428ff14e41a"
+   }
+  },
+  {
+   "id": "4a217baf-1e45-4896-bf18-a87181fefd7f",
+   "name": "Megan Schultz",
+   "fullName": null,
+   "title": "Recruiter",
+   "department": "Human Resources",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "44baaa25-99ae-4831-95ec-807f6ee85865"
+   }
+  },
+  {
+   "id": "c00f908b-0898-4eed-b2b6-12411e506886",
+   "name": "Lucas Hartmann",
+   "fullName": null,
+   "title": "Data Scientist",
+   "department": "Data",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "44baaa25-99ae-4831-95ec-807f6ee85865"
+   }
+  },
+  {
+   "id": "e6ffcade-4df1-4941-86bb-d3be01abce5c",
+   "name": "Abigail Fischer",
+   "fullName": null,
+   "title": "HR Specialist",
+   "department": "Human Resources",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "44baaa25-99ae-4831-95ec-807f6ee85865"
+   }
+  },
+  {
+   "id": "fbb5536c-8bda-4e84-a365-70638a772e0b",
+   "name": "Wesley Caldwell",
+   "fullName": null,
+   "title": "IT Specialist",
+   "department": "IT",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "1d5c1dc2-be35-4bc6-a60b-4970be4a9dc9"
+   }
+  },
+  {
+   "id": "76606b03-6929-40f1-9681-45f7960deff2",
+   "name": "Simone Thibodeaux",
+   "fullName": null,
+   "title": "Marketing Manager",
+   "department": "Marketing",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "1d5c1dc2-be35-4bc6-a60b-4970be4a9dc9"
+   }
+  },
+  {
+   "id": "55423863-ad14-4fc6-9867-ba50992b5339",
+   "name": "Henry Sullivan",
+   "fullName": null,
+   "title": "Operations Manager",
+   "department": "Operations",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "07ac8d0b-ef93-498b-8881-5428ff14e41a"
+   }
+  },
+  {
+   "id": "44571d21-3efc-4a42-9f5c-21880c24f472",
+   "name": "Danielle Ward",
+   "fullName": null,
+   "title": "Financial Manager",
+   "department": "Finance",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "1d5c1dc2-be35-4bc6-a60b-4970be4a9dc9"
+   }
+  },
+  {
+   "id": "1d5ddb64-9df3-4a8f-bf19-899cbf109959",
+   "name": "Connor Fitzgerald",
+   "fullName": null,
+   "title": "Software Developer",
+   "department": "Engineering",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "55423863-ad14-4fc6-9867-ba50992b5339"
+   }
+  },
+  {
+   "id": "09d98511-bfbc-4371-9332-e953354c4a4f",
+   "name": "Sarah Lindgren",
+   "fullName": null,
+   "title": "Graphic Designer",
+   "department": "Design",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "44baaa25-99ae-4831-95ec-807f6ee85865"
+   }
+  },
+  {
+   "id": "b8c3c91c-b053-4bc7-a094-ec9d010e3ae8",
+   "name": "Erik Johansson",
+   "fullName": null,
+   "title": "IT Manager",
+   "department": "IT",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "44baaa25-99ae-4831-95ec-807f6ee85865"
+   }
+  },
+  {
+   "id": "08a4e271-e69d-4949-80bf-0ac08b80b7e7",
+   "name": "Tiana Carter",
+   "fullName": null,
+   "title": "Customer Support Engineer",
+   "department": "Customer Support",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "1d5c1dc2-be35-4bc6-a60b-4970be4a9dc9"
+   }
+  },
+  {
+   "id": "5d7c43f4-91c2-4bee-8af2-fabd0041c229",
+   "name": "Brandon Mueller",
+   "fullName": null,
+   "title": "Sales Coordinator",
+   "department": "Sales",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "44baaa25-99ae-4831-95ec-807f6ee85865"
+   }
+  },
+  {
+   "id": "80bb22ff-85da-4b36-a6fc-71ae3bebd758",
+   "name": "Chloe Bergstrom",
+   "fullName": null,
+   "title": "Accountant",
+   "department": "Finance",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "ef92e3e3-b615-4187-9d9a-95117cce4daa"
+   }
+  },
+  {
+   "id": "7c392edd-59cd-4243-846b-882ed6a8dea0",
+   "name": "Adam Novak",
+   "fullName": null,
+   "title": "Business Analyst",
+   "department": "Business",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "44baaa25-99ae-4831-95ec-807f6ee85865"
+   }
+  },
+  {
+   "id": "17a90588-ec6c-436e-87c7-a56ce0c85e02",
+   "name": "Vanessa Cruz",
+   "fullName": null,
+   "title": "Marketing Specialist",
+   "department": "Marketing",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "ef92e3e3-b615-4187-9d9a-95117cce4daa"
+   }
+  },
+  {
+   "id": "b836c1db-6b9c-480f-ab51-304aef1664e4",
+   "name": "Samuel Pike",
+   "fullName": null,
+   "title": "QA Engineer",
+   "department": "Quality Assurance",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "55423863-ad14-4fc6-9867-ba50992b5339"
+   }
+  },
+  {
+   "id": "8c744cf8-b231-4da3-b5fe-09bfd27203d9",
+   "name": "Gina Esposito",
+   "fullName": null,
+   "title": "HR Manager",
+   "department": "Human Resources",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "55423863-ad14-4fc6-9867-ba50992b5339"
+   }
+  },
+  {
+   "id": "ec8a5299-e697-4dff-8289-d05f76922d65",
+   "name": "Diego Montoya",
+   "fullName": null,
+   "title": "Project Manager",
+   "department": "Project Management",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "ef92e3e3-b615-4187-9d9a-95117cce4daa"
+   }
+  },
+  {
+   "id": "a2838f0f-71ec-4d97-9553-59f2beb9b311",
+   "name": "Rebecca Goldstein",
+   "fullName": null,
+   "title": "Legal Advisor",
+   "department": "Legal",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "55423863-ad14-4fc6-9867-ba50992b5339"
+   }
+  },
+  {
+   "id": "e2a4a7a0-2e1f-482d-9206-5435622e4912",
+   "name": "Jamal Foster",
+   "fullName": null,
+   "title": "Financial Analyst",
+   "department": "Finance",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "1d5c1dc2-be35-4bc6-a60b-4970be4a9dc9"
+   }
+  },
+  {
+   "id": "e5e657c8-9d4e-4672-a350-0ff2b02241ca",
+   "name": "Kristin Halvorson",
+   "fullName": null,
+   "title": "Data Analyst",
+   "department": "Data",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "44baaa25-99ae-4831-95ec-807f6ee85865"
+   }
+  },
+  {
+   "id": "f8f578c9-ed7a-4d20-b336-b41a92e2b5f2",
+   "name": "Andrew Kessler",
+   "fullName": null,
+   "title": "Software Developer",
+   "department": "Engineering",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "44baaa25-99ae-4831-95ec-807f6ee85865"
+   }
+  },
+  {
+   "id": "4954f717-8f6f-459e-964e-e384feaed498",
+   "name": "Brianna Whitehorse",
+   "fullName": null,
+   "title": "IT Specialist",
+   "department": "IT",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "1d5c1dc2-be35-4bc6-a60b-4970be4a9dc9"
+   }
+  },
+  {
+   "id": "8be23ece-51a6-4364-a621-d69580ee582f",
+   "name": "Nolan Ashby",
+   "fullName": null,
+   "title": "UI/UX Designer",
+   "department": "Design",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "ef92e3e3-b615-4187-9d9a-95117cce4daa"
+   }
+  },
+  {
+   "id": "418857db-a120-43a7-9265-0203f045b352",
+   "name": "Isabella Moretti",
+   "fullName": null,
+   "title": "Recruiter",
+   "department": "Human Resources",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "55423863-ad14-4fc6-9867-ba50992b5339"
+   }
+  },
+  {
+   "id": "7b8517da-8eb9-4027-b8d8-0fe0e3874479",
+   "name": "Darius Simmons",
+   "fullName": null,
+   "title": "Sales Consultant",
+   "department": "Sales",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "1d5c1dc2-be35-4bc6-a60b-4970be4a9dc9"
+   }
+  },
+  {
+   "id": "70b2c2bd-4203-4b3a-a7f9-b7651277419f",
+   "name": "Allison Thorson",
+   "fullName": null,
+   "title": "Customer Support Engineer",
+   "department": "Customer Support",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "44baaa25-99ae-4831-95ec-807f6ee85865"
+   }
+  },
+  {
+   "id": "1d5c1dc2-be35-4bc6-a60b-4970be4a9dc9",
+   "name": "Cody Haynes",
+   "fullName": null,
+   "title": "Operations Manager",
+   "department": "Operations",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "07ac8d0b-ef93-498b-8881-5428ff14e41a"
+   }
+  },
+  {
+   "id": "aee137e6-6e78-4f82-8a1d-037c4d15b181",
+   "name": "Madison Jensen",
+   "fullName": null,
+   "title": "Data Scientist",
+   "department": "Data",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "ef92e3e3-b615-4187-9d9a-95117cce4daa"
+   }
+  },
+  {
+   "id": "ca28d8e8-87ea-4518-80b5-34115a4c5f2d",
+   "name": "Silas Thornton",
+   "fullName": null,
+   "title": "Graphic Designer",
+   "department": "Design",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "55423863-ad14-4fc6-9867-ba50992b5339"
+   }
+  },
+  {
+   "id": "586f2a7a-e544-4999-8ab0-8e9f313de434",
+   "name": "Victoria Langley",
+   "fullName": null,
+   "title": "Business Analyst",
+   "department": "Business",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "1d5c1dc2-be35-4bc6-a60b-4970be4a9dc9"
+   }
+  },
+  {
+   "id": "ef92e3e3-b615-4187-9d9a-95117cce4daa",
+   "name": "Mason Yamamoto",
+   "fullName": null,
+   "title": "Engineering Manager",
+   "department": "Engineering",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "07ac8d0b-ef93-498b-8881-5428ff14e41a"
+   }
+  },
+  {
+   "id": "295d1642-f23c-41ed-b87d-ec5085d2fd74",
+   "name": "Kayla Mullins",
+   "fullName": null,
+   "title": "Marketing Specialist",
+   "department": "Marketing",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "1d5c1dc2-be35-4bc6-a60b-4970be4a9dc9"
+   }
+  },
+  {
+   "id": "39351efe-8c47-450a-9eaa-8006175c005f",
+   "name": "Jacob Schneider",
+   "fullName": null,
+   "title": "Accountant",
+   "department": "Finance",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "44baaa25-99ae-4831-95ec-807f6ee85865"
+   }
+  },
+  {
+   "id": "acc78850-4af6-442f-b71e-e753c1283b51",
+   "name": "Paige Dalton",
+   "fullName": null,
+   "title": "HR Specialist",
+   "department": "Human Resources",
+   "country": "United States",
+   "lifecycle": "upcoming",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "ef92e3e3-b615-4187-9d9a-95117cce4daa"
+   }
+  },
+  {
+   "id": "0a045f96-3792-4e27-a730-c863460208d8",
+   "name": "Stefan Hoffmann",
+   "fullName": null,
+   "title": "Lead Recruiter",
+   "department": "Human Resources",
+   "country": "Germany",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "11d68ca5-8287-43bf-88e7-27ccca37b627"
+   }
+  },
+  {
+   "id": "11d68ca5-8287-43bf-88e7-27ccca37b627",
+   "name": "Claudia Richter",
+   "fullName": null,
+   "title": "Director Global Support",
+   "department": "Customer Support",
+   "country": "Germany",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "8637d1a6-b397-4923-8a75-e4de6317beb9",
+   "name": "Hannah Schreiber",
+   "fullName": null,
+   "title": "Apprentice Office Management",
+   "department": "Operations",
+   "country": "Germany",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "11d68ca5-8287-43bf-88e7-27ccca37b627"
+   }
+  },
+  {
+   "id": "0bedc3a1-3b6a-46d1-b9df-f39036f8a27a",
+   "name": "Julia Hartmann",
+   "fullName": null,
+   "title": "Senior Consultant",
+   "department": "Customer Support",
+   "country": "Germany",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "11d68ca5-8287-43bf-88e7-27ccca37b627"
+   }
+  },
+  {
+   "id": "015fef8f-a3e1-4d57-b4ee-cf0a4aa447ee",
+   "name": "Alejandro Ruiz Herrera",
+   "fullName": null,
+   "title": "Staff Software Engineer",
+   "department": "Engineering",
+   "country": "Mexico",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "01181ee6-a74c-4e9e-b263-19e042a1dd1c"
+   }
+  },
+  {
+   "id": "01181ee6-a74c-4e9e-b263-19e042a1dd1c",
+   "name": "Mariana López Fuentes",
+   "fullName": null,
+   "title": "Head of Operations",
+   "department": null,
+   "country": "Mexico",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "6e65336a-4a5c-42f3-87d7-417feae08f90",
+   "name": "Ricardo Morales Peña",
+   "fullName": null,
+   "title": "Customer Success Manager",
+   "department": null,
+   "country": "Mexico",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "01181ee6-a74c-4e9e-b263-19e042a1dd1c"
+   }
+  },
+  {
+   "id": "9e7bfbfb-668a-4424-8805-cde76647d54e",
+   "name": "Lucía Navarro Ortega",
+   "fullName": null,
+   "title": "Marketing Coordinator",
+   "department": null,
+   "country": "Mexico",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "01181ee6-a74c-4e9e-b263-19e042a1dd1c"
+   }
+  },
+  {
+   "id": "70edaea0-032a-4ae0-8fe8-de2ecdecd87f",
+   "name": "Noah Taylor",
+   "fullName": null,
+   "title": "Senior Recruiter",
+   "department": "Human Resources",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "offboarded",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c880165a-b9fb-477b-8b01-56f0400b4959"
+   }
+  },
+  {
+   "id": "d9e6ce38-d0c8-405d-8af2-3844dc107b38",
+   "name": "Ava Miller",
+   "fullName": null,
+   "title": "Senior Designer",
+   "department": "Design",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c78f17ca-bd15-4729-b55c-d71bbfa0ade0"
+   }
+  },
+  {
+   "id": "5647b75c-5c89-486f-ab5b-6366305e80ab",
+   "name": "William Davis",
+   "fullName": null,
+   "title": "Director of Marketing",
+   "department": "Marketing",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "cbe8f0f7-c747-445a-8bf7-4e269ff7415a"
+   }
+  },
+  {
+   "id": "73bae866-b4fc-4459-a8ea-fc4be1a16134",
+   "name": "Isabella Wilson",
+   "fullName": null,
+   "title": "Senior Accountant",
+   "department": "Finance",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "a6b63406-23f5-4d44-814c-58dc814cd53b"
+   }
+  },
+  {
+   "id": "12205755-5e6d-45d1-b4ce-786a3bdcef3f",
+   "name": "James White",
+   "fullName": null,
+   "title": "Senior Recruiter",
+   "department": "Human Resources",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c880165a-b9fb-477b-8b01-56f0400b4959"
+   }
+  },
+  {
+   "id": "25f74431-c9c8-498d-9f71-66b1a8b9bed4",
+   "name": "Mia Clark",
+   "fullName": null,
+   "title": "Senior Accountant",
+   "department": "Finance",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "a6b63406-23f5-4d44-814c-58dc814cd53b"
+   }
+  },
+  {
+   "id": "86828ede-fea5-4d4c-84ac-02a0a7f7c4ae",
+   "name": "Benjamin Hall",
+   "fullName": null,
+   "title": "Senior Designer",
+   "department": "Design",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c78f17ca-bd15-4729-b55c-d71bbfa0ade0"
+   }
+  },
+  {
+   "id": "02569c55-2e1a-4feb-8a76-d03def8e603e",
+   "name": "Charlotte Young",
+   "fullName": null,
+   "title": "Senior Photographer",
+   "department": "Creative",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "offboarded",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "0a614280-8a46-4213-9c6f-48ed0f633520"
+   }
+  },
+  {
+   "id": "734c22f2-24f1-4595-9e81-fb17f55a8520",
+   "name": "Elijah Allen",
+   "fullName": null,
+   "title": "Senior Engineering Manager",
+   "department": "Engineering",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c537394b-fab9-4aa2-ad80-a8bc1ceb03f3"
+   }
+  },
+  {
+   "id": "1fa7dabe-0ec8-4eb5-b0c4-a49304b8a2fc",
+   "name": "Amelia Scott",
+   "fullName": null,
+   "title": "VP of Sales",
+   "department": "Sales",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "b7a3a52e-3786-4a42-922b-a9d10444df93"
+   }
+  },
+  {
+   "id": "c05f9a60-431b-423e-9b10-ac3742c29005",
+   "name": "Lucas King",
+   "fullName": null,
+   "title": "Senior Recruiter",
+   "department": "Human Resources",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "offboarded",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c880165a-b9fb-477b-8b01-56f0400b4959"
+   }
+  },
+  {
+   "id": "f0ef36d1-e492-42ad-916d-763a0c6abf7d",
+   "name": "Harper Wright",
+   "fullName": null,
+   "title": "Senior Designer",
+   "department": "Design",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c78f17ca-bd15-4729-b55c-d71bbfa0ade0"
+   }
+  },
+  {
+   "id": "6d626a15-2c93-42f0-beb3-d3a2dc6122a0",
+   "name": "Henry Hill",
+   "fullName": null,
+   "title": "Director of Marketing",
+   "department": "Marketing",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "cbe8f0f7-c747-445a-8bf7-4e269ff7415a"
+   }
+  },
+  {
+   "id": "2f1e0d37-5619-4789-982b-b50bd66b1612",
+   "name": "Evelyn Green",
+   "fullName": null,
+   "title": "Senior Accountant",
+   "department": "Finance",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "a6b63406-23f5-4d44-814c-58dc814cd53b"
+   }
+  },
+  {
+   "id": "c061e009-2bd5-4123-b3a2-561b3850ace0",
+   "name": "Jacob Adams",
+   "fullName": null,
+   "title": "Senior Recruiter",
+   "department": "Human Resources",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "offboarded",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c880165a-b9fb-477b-8b01-56f0400b4959"
+   }
+  },
+  {
+   "id": "a6b63406-23f5-4d44-814c-58dc814cd53b",
+   "name": "Abigail Baker",
+   "fullName": null,
+   "title": "Senior Accountant",
+   "department": "Finance",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "c1e0f6ac-231f-4c80-a270-912aed7b2594",
+   "name": "Michael Carter",
+   "fullName": null,
+   "title": "Senior Designer",
+   "department": "Design",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c78f17ca-bd15-4729-b55c-d71bbfa0ade0"
+   }
+  },
+  {
+   "id": "d567ebfd-735a-407d-b65c-11e90ae7d87a",
+   "name": "Emily Mitchell",
+   "fullName": null,
+   "title": "Lead Photographer",
+   "department": "Creative",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "0a614280-8a46-4213-9c6f-48ed0f633520"
+   }
+  },
+  {
+   "id": "0f895761-2ad3-46c9-9d15-3de809e380b6",
+   "name": "Ethan Turner",
+   "fullName": null,
+   "title": "Director of Engineering",
+   "department": "Engineering",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c537394b-fab9-4aa2-ad80-a8bc1ceb03f3"
+   }
+  },
+  {
+   "id": "6a88411d-c139-4b62-8b2c-ec3e98e235d2",
+   "name": "Elizabeth Phillips",
+   "fullName": null,
+   "title": "Senior Sales Person",
+   "department": "Sales",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "b7a3a52e-3786-4a42-922b-a9d10444df93"
+   }
+  },
+  {
+   "id": "c880165a-b9fb-477b-8b01-56f0400b4959",
+   "name": "Daniel Evans",
+   "fullName": null,
+   "title": "Senior Recruiter",
+   "department": "Human Resources",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "8bcda248-6bf2-48e1-8d93-5944a1d0388c",
+   "name": "Ella Collins",
+   "fullName": null,
+   "title": "Senior Designer",
+   "department": "Design",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c78f17ca-bd15-4729-b55c-d71bbfa0ade0"
+   }
+  },
+  {
+   "id": "92df1393-2984-458c-a9e4-564f27d7772c",
+   "name": "Matthew Murphy",
+   "fullName": null,
+   "title": "Marketing Director",
+   "department": "Marketing",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "cbe8f0f7-c747-445a-8bf7-4e269ff7415a"
+   }
+  },
+  {
+   "id": "e9682481-b3b4-4714-959a-c8fd437dc249",
+   "name": "Scarlett Hughes",
+   "fullName": null,
+   "title": "Lead Accountant",
+   "department": "Finance",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "a6b63406-23f5-4d44-814c-58dc814cd53b"
+   }
+  },
+  {
+   "id": "1626e747-50cd-4e68-84fd-4d0bafb5b01d",
+   "name": "Samuel Bell",
+   "fullName": null,
+   "title": "Senior Recruiter",
+   "department": "Human Resources",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c880165a-b9fb-477b-8b01-56f0400b4959"
+   }
+  },
+  {
+   "id": "a23d3910-606e-47e0-ab56-c042d81e0c9b",
+   "name": "Grace Russell",
+   "fullName": null,
+   "title": "Senior Accountant",
+   "department": "Finance",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "a6b63406-23f5-4d44-814c-58dc814cd53b"
+   }
+  },
+  {
+   "id": "2736c2bb-3326-402a-b74a-6e0c8a69b8b7",
+   "name": "Christopher Cooper",
+   "fullName": null,
+   "title": "Senior Designer",
+   "department": "Design",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c78f17ca-bd15-4729-b55c-d71bbfa0ade0"
+   }
+  },
+  {
+   "id": "a140e84e-0f83-4c36-8288-fd88abd52ffc",
+   "name": "Chloe Bennett",
+   "fullName": null,
+   "title": "Staff Photographer",
+   "department": "Creative",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "0a614280-8a46-4213-9c6f-48ed0f633520"
+   }
+  },
+  {
+   "id": "c537394b-fab9-4aa2-ad80-a8bc1ceb03f3",
+   "name": "Andrew Ward",
+   "fullName": null,
+   "title": "Senior Engineering Manager",
+   "department": "Engineering",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "none"
+   }
+  },
+  {
+   "id": "b7a3a52e-3786-4a42-922b-a9d10444df93",
+   "name": "Victoria Morris",
+   "fullName": null,
+   "title": "VP of Sales",
+   "department": "Sales",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c8cbbe25-7016-4085-9f93-f84161cbe4b6"
+   }
+  },
+  {
+   "id": "31aaccbf-7acc-4c65-bc52-aec5c3241e17",
+   "name": "Isaac Bailey",
+   "fullName": null,
+   "title": "Senior Recruiter",
+   "department": "Human Resources",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c880165a-b9fb-477b-8b01-56f0400b4959"
+   }
+  },
+  {
+   "id": "3fbffb06-4cc3-477e-85e4-566b219dd8ff",
+   "name": "Madison Reed",
+   "fullName": null,
+   "title": "Senior Designer",
+   "department": "Design",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c78f17ca-bd15-4729-b55c-d71bbfa0ade0"
+   }
+  },
+  {
+   "id": "9419ede6-79fd-499b-b742-d9587129f111",
+   "name": "David Fisher",
+   "fullName": null,
+   "title": "Director of Marketing",
+   "department": "Marketing",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "cbe8f0f7-c747-445a-8bf7-4e269ff7415a"
+   }
+  },
+  {
+   "id": "cf57819e-c55d-43b9-a999-cca62f8bd599",
+   "name": "Lily Marshall",
+   "fullName": null,
+   "title": "Senior Accountant",
+   "department": "Finance",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "a6b63406-23f5-4d44-814c-58dc814cd53b"
+   }
+  },
+  {
+   "id": "4a946638-08b3-44c3-afed-c88921f0c745",
+   "name": "Joseph Mason",
+   "fullName": null,
+   "title": "Recruiter",
+   "department": "Human Resources",
+   "country": "United Kingdom (UK)",
+   "lifecycle": "active",
+   "startOverdue": false,
+   "manager": {
+    "kind": "internal",
+    "id": "c880165a-b9fb-477b-8b01-56f0400b4959"
+   }
+  }
+ ],
+ "skipped": 0,
+ "fetchedAt": "2026-12-24T12:28:29.287Z"
+}

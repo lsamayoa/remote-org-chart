@@ -1,0 +1,41 @@
+# How AI was used
+
+I built this with Claude Code. It did the research, wrote the code, tests and docs, and ran the checks. I set the goal and deadline, chose from the options it proposed, controlled all credentials, and own the result.
+
+## Process
+
+1. **Challenge the brief.** Claude read the challenge and Remote's current docs, then listed the open decisions with a recommendation for each. I settled them before any code was written.
+2. **Test the riskiest assumption.** The design depended on the bulk endpoint, so read-only sandbox calls came first.
+3. **Write a short spec.** Scope and edge-case rules are in [docs/SPEC.md](docs/SPEC.md).
+4. **Build from the data outwards.** API client and org rules with tests, then the interface.
+5. **Check the real thing.** Live data, desktop and mobile browsers, and a build with a rejected token.
+
+## What testing changed
+
+| Expected | Found | Result |
+|---|---|---|
+| Bulk response nests records under `employments` | `data` is a plain list | Fixed the parser before building on it |
+| `active` means currently employed | 14 active people had already left | New badge and the top data health check |
+| `active` means already working | 53 active people start in January | New badge and separate counts |
+| 13 people report to someone who left | 2 of those 13 had left too | Corrected the rule and the figure to 11 |
+| An end date in the past means someone left | A rehire can still have an old one | An end date before the start date is ignored |
+| Passing tests meant failures were covered | Removing the saved-copy fallback broke no test | Added failure tests, then broke the code on purpose to check them |
+| A standard tree layout would work | Large teams became very wide rows | Small custom layout, one dependency fewer |
+
+## What I changed after using it
+
+- **Department filter.** Claude's version also kept every manager above the matching people, so Legal showed 7 outsiders for 6 people. I found that confusing, and it now shows only the department.
+- **Comparison with Remote.** I had the result checked against the org chart in Remote's dashboard. Reporting lines matched, and preferred names were added.
+- **Independent review.** I had a separate AI agent review the work as a staff engineer. It found that search missed accented names and that outage handling had no tests. Both are fixed.
+
+## Considered and left out
+
+- **An AI assistant in the app.** It adds cost, delay and failure modes to a question the chart already answers.
+- **One API call per employee.** Remote's own guide warns against it.
+- **Remote's MCP server at runtime.** Its docs recommend the REST API for backend integrations. It was not used during development either.
+
+## Safeguards
+
+- The token was never pasted into the AI chat. It stayed in a file that Git ignores.
+- Sandbox calls were read-only.
+- The build output was searched for the token, email addresses and sensitive fields.

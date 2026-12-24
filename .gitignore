@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+.vercel
+next-env.d.ts
+*.tsbuildinfo
+test-results
+playwright-report
+.DS_Store
+
+# Secrets
+.env*
+!.env.example
+
+# Private challenge material
+*.pdf
+.claude
