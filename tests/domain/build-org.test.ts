@@ -61,8 +61,9 @@ describe("buildOrg", () => {
   });
 
   it("counts people who are joining or have left separately", () => {
-    const org = build(person("a"), person("b", undefined, { lifecycle: "upcoming" }), person("c", undefined, { lifecycle: "onboarding", startOverdue: true }), person("d", undefined, { lifecycle: "offboarded" }));
-    expect(org).toMatchObject({ headcount: 4, joining: 2, left: 1 });
+    const org = build(person("a"), person("b", undefined, { lifecycle: "upcoming" }), person("c", undefined, { lifecycle: "onboarding", startOverdue: true }), person("d", undefined, { lifecycle: "offboarded" }), person("e", undefined, { lifecycle: "unknown" }));
+    expect(org).toMatchObject({ headcount: 5, joining: 2, left: 1, unknown: 1 });
+    expect(flagged(org, "unknown-status")).toEqual(["e"]);
     expect(flagged(org, "start-overdue")).toEqual(["c"]);
   });
 
@@ -100,7 +101,7 @@ describe("broken reporting lines", () => {
     const org = build(person("a", undefined, { title: null, department: null }), person("b", undefined, { lifecycle: "offboarded" }));
     expect(flagged(org, "no-title")).toEqual(["a"]);
     expect(flagged(org, "no-department")).toEqual(["a"]);
-    expect(flagged(org, "still-active")).toEqual(["b"]);
+    expect(flagged(org, "status-not-updated")).toEqual(["b"]);
   });
 
   it("shows an empty chart when everyone is archived", () => {
@@ -118,7 +119,7 @@ describe("broken reporting lines", () => {
     // A small seeded generator, so a failure can be repeated.
     let seed = 1;
     const random = (n: number) => (seed = (seed * 48271) % 2147483647) % n;
-    const states: Lifecycle[] = ["active", "upcoming", "onboarding", "leaving", "offboarded", "archived"];
+    const states: Lifecycle[] = ["active", "upcoming", "onboarding", "leaving", "offboarded", "archived", "unknown"];
 
     for (let company = 0; company < 300; company++) {
       const size = 1 + random(12);
@@ -174,7 +175,7 @@ describe("order and totals", () => {
 
   it("puts the most urgent problems first", () => {
     const org = build(person("gone", undefined, { lifecycle: "offboarded", title: null }), person("a", under("gone")), person("b", under("ghost")), person("c", under("c")));
-    expect(org.issues.map((issue) => issue.kind)).toEqual(["departed-manager", "loop", "unknown-manager", "still-active", "no-manager", "no-title"]);
+    expect(org.issues.map((issue) => issue.kind)).toEqual(["departed-manager", "loop", "unknown-manager", "status-not-updated", "no-manager", "no-title"]);
   });
 
   it("keeps separate managers outside Remote apart, even with the same name", () => {

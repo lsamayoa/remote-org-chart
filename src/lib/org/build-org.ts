@@ -59,6 +59,7 @@ export function buildOrg(data: Pick<OrgData, "company" | "people">, text: ChartT
     headcount: links.length,
     joining: count("upcoming", "onboarding"),
     left: count("offboarded"),
+    unknown: count("unknown"),
   };
 }
 

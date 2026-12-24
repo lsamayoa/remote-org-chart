@@ -6,7 +6,7 @@
     "retry": "Try again"
   },
   "header": {
-    "summary": "{current, plural, one {# current person} other {# current people}}{joining, plural, =0 {} other {, # joining}}{left, plural, =0 {} other {, # left}}",
+    "summary": "{current, plural, one {# current person} other {# current people}}{joining, plural, =0 {} other {, # joining}}{left, plural, =0 {} other {, # left}}{unknown, plural, =0 {} other {, # with unknown status}}",
     "live": "{summary}. Updated from Remote {time} UTC",
     "snapshot": "{summary}. Saved copy from {time} UTC",
     "departmentFilter": "Filter by department",
@@ -30,7 +30,7 @@
     "zoomIn": "Zoom in",
     "zoomOut": "Zoom out",
     "fit": "Fit to screen",
-    "company": "{count, plural, one {# person} other {# people}}",
+    "company": "{count, plural, one {# person} other {# people}} on this chart",
     "attention": "Reporting line needs fixing",
     "external": "Manager outside Remote",
     "needsAttention": "Needs attention",
@@ -53,7 +53,8 @@
     "onboarding": "Onboarding",
     "leaving": "Leaving",
     "offboarded": "Employment ended",
-    "archived": "Archived"
+    "archived": "Archived",
+    "unknown": "Status unknown"
   },
   "panel": {
     "close": "Close",
@@ -81,9 +82,13 @@
     "loop": { "title": "Circular reporting line", "help": "These people manage each other, so no one is at the top." },
     "unknown-manager": { "title": "Manager not found", "help": "The listed manager is not in the data Remote returned." },
     "archived-manager": { "title": "Manager is archived", "help": "Assign a new manager in Remote." },
-    "still-active": {
-      "title": "Left, but still marked active",
-      "help": "Their status is active although their employment has ended."
+    "unknown-status": {
+      "title": "Employment status unknown",
+      "help": "Their status in Remote is missing or not one this chart knows, so they are not counted as current."
+    },
+    "status-not-updated": {
+      "title": "Left, but status not updated",
+      "help": "Their employment has ended, but Remote has not marked it as ended."
     },
     "start-overdue": {
       "title": "Start date passed, still onboarding",

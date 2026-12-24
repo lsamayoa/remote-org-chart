@@ -1,5 +1,5 @@
 /** Where a person is in their employment, reduced from several Remote fields. */
-export type Lifecycle = "active" | "upcoming" | "onboarding" | "leaving" | "offboarded" | "archived";
+export type Lifecycle = "active" | "upcoming" | "onboarding" | "leaving" | "offboarded" | "archived" | "unknown";
 
 export type ManagerRef =
   | { kind: "none" }
@@ -48,7 +48,8 @@ export type IssueKind =
   | "loop"
   | "unknown-manager"
   | "archived-manager"
-  | "still-active"
+  | "unknown-status"
+  | "status-not-updated"
   | "start-overdue"
   | "no-manager"
   | "no-department"
@@ -61,8 +62,9 @@ export type OrgModel = {
   nodes: Record<string, OrgNode>;
   issues: Issue[];
   departments: string[];
-  /** Everyone on the chart. `joining` and `left` are the part of it not working yet, or any more. */
+  /** Everyone on the chart. The counts below are the part of it that is not known to be working now. */
   headcount: number;
   joining: number;
   left: number;
+  unknown: number;
 };

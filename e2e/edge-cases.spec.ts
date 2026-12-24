@@ -64,15 +64,15 @@ for (const [name, problem, everyone] of [
 }
 
 test("people who left can be hidden, without losing the people who report to them", async ({ page }) => {
-  const total = chart(page).getByText(/^\d+ people$/);
+  const total = chart(page).getByText(/^\d+ people on this chart$/);
   const everyone = parseInt(await total.innerText());
 
   const box = page.getByRole("checkbox", { name: "Show people who left" });
   await expect(box).toBeChecked();
   await box.uncheck();
-  await expect(total).toHaveText(`${everyone - 1} people`);
+  await expect(total).toHaveText(`${everyone - 1} people on this chart`);
   await box.check();
-  await expect(total).toHaveText(`${everyone} people`);
+  await expect(total).toHaveText(`${everyone} people on this chart`);
 
   // The chosen person stays in view, and their card and details still name the manager who left.
   const report = await open(page, "Omar Haddad");
@@ -95,11 +95,11 @@ test("people who left can be hidden, without losing the people who report to the
 test("employment ended but marked active: keeps their place and team, and both are flagged", async ({ page }) => {
   const manager = await open(page, "Mia Rossi");
   await expect(manager.card).toContainText("Employment ended");
-  await expect(manager.details).toContainText("Left, but still marked active");
+  await expect(manager.details).toContainText("Left, but status not updated");
   const report = await open(page, "Omar Haddad");
   await expect(report.details).toContainText("Reporting to someone who has left");
   expect(await report.above()).toEqual(["Messy Test Company", "Mia Rossi"]);
-  expect(await listed(page, "Left, but still marked active")).toEqual(["Mia Rossi"]);
+  expect(await listed(page, "Left, but status not updated")).toEqual(["Mia Rossi"]);
   expect(await listed(page, "Reporting to someone who has left")).toEqual(["Omar Haddad"]);
 });
 
@@ -107,14 +107,14 @@ test("rehired with an old end date: shown as active, with no warning", async ({ 
   const { card, details } = await open(page, "Nadia Petrov");
   await expect(details.locator("dd").last()).toHaveText("Active");
   await expect(card).not.toContainText(/Employment ended|Leaving/);
-  expect(await listed(page, "Left, but still marked active")).not.toContain("Nadia Petrov");
+  expect(await listed(page, "Left, but status not updated")).not.toContain("Nadia Petrov");
 });
 
 test("active but not started: has a badge and counts as joining", async ({ page }) => {
   const { card } = await open(page, "Sam Future");
   await expect(card).toContainText("Not started");
   // Two are joining: Sam, and Olu, who is still onboarding.
-  await expect(page.getByText("16 current people, 2 joining, 1 left.")).toBeVisible();
+  await expect(page.getByText("16 current people, 2 joining, 1 left, 1 with unknown status.")).toBeVisible();
 });
 
 test("manager with an end date: their reports are flagged in advance", async ({ page }) => {
@@ -123,6 +123,12 @@ test("manager with an end date: their reports are flagged in advance", async ({ 
   const report = await open(page, "Ivo Horvat");
   await expect(report.details).toContainText("Manager is leaving");
   expect(await listed(page, "Manager is leaving")).toEqual(["Ivo Horvat"]);
+});
+
+test("status missing or unfamiliar: badged, flagged and not counted as current", async ({ page }) => {
+  const { card } = await open(page, "Nils Berg");
+  await expect(card).toContainText("Status unknown");
+  expect(await listed(page, "Employment status unknown")).toEqual(["Nils Berg"]);
 });
 
 test("still onboarding after the start date: flagged", async ({ page }) => {
@@ -149,5 +155,5 @@ test("archived: appears nowhere, not even in the page source", async ({ page }) 
 test("unreadable record: counted, and everyone else is still shown", async ({ page }) => {
   await page.getByRole("button", { name: /^Data health/ }).click();
   await expect(page.getByText("1 record was unreadable and left out of the chart.")).toBeVisible();
-  await expect(chart(page).getByText("19 people", { exact: true })).toBeVisible();
+  await expect(chart(page).getByText("20 people on this chart", { exact: true })).toBeVisible();
 });

@@ -9,6 +9,21 @@ const org = build(
 );
 const found = (query: string) => searchPeople(org, query).map((node) => node.id);
 
+describe("the order of results", () => {
+  const people = build(
+    person("sophia", undefined, { name: "Sophia Williams" }),
+    person("marketer", undefined, { name: "Alex Morgan", title: "Marketing Manager" }),
+    person("mason", undefined, { name: "Mason Liam" }),
+    person("liam", undefined, { name: "Liam Brown" }),
+    person("nick", undefined, { name: "Bo Ek", fullName: "Marcus Ek" }),
+  );
+  it.each([
+    ["puts a first name before a last name, and both before part of a word", "liam", ["liam", "mason", "sophia"]],
+    ["puts a name, also a full one, before a job title", "mar", ["nick", "marketer"]],
+    ["finds a name typed last name first", "brown li", ["liam"]],
+  ])("%s", (_, query, expected) => expect(searchPeople(people, query).map((node) => node.id)).toEqual(expected));
+});
+
 describe("searchPeople", () => {
   it.each([
     ["ignores accents and case", "LUCIA gomez", ["lucia"]],

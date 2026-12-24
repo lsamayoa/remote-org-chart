@@ -34,9 +34,14 @@ I built this with Claude Code. It did the research, wrote the code, tests and do
 - **Tests for every promise.** I asked for unit tests of all domain logic in their own folder, and a browser test for every edge case in the README. Claude then broke the rules on purpose to check that the tests noticed.
 - **Simpler code.** I asked for the components and then the org rules to be simplified. Each file now has one main job, and each data problem is one rule on one line. Claude compared the old and new org rules on the sandbox company and 4,000 random ones with messy data. The tree, employment states and problems were identical. With a department filter, the same people have the same managers, but some cards appear in a different order.
 - **Ready for other languages.** I asked for localization best practices. Claude first wrote its own small helper. I chose next-intl instead, with one message file and a simple `t("…")` function.
-- **A spec of the finished app.** I had the short build spec replaced with a full one, written from the code instead of from memory.
+- **A spec of the finished app.** I had the build spec rewritten from the code. The first version had 64 user stories, far too long for this challenge, so it is now one page.
 - **Comparison with Remote.** I had the result checked against the org chart in Remote's dashboard. Reporting lines matched, and preferred names were added.
 - **Independent review.** I had a separate AI agent review the work as a staff engineer. It found that search missed accented names and that outage handling had no tests. Both are fixed. A second review found that the cache could mix up two companies after a token change, and that the README quoted Remote's sync guide selectively. Both are corrected. While testing those fixes with expired data, Claude found that two stacked caches kept old data up for an extra 5 minutes, although every automated test passed. Removing one fixed that and the company mix-up.
+- **A last review with fresh eyes.** A new agent saw only the brief, the repo and the live app. Claude reproduced its main findings before I approved the fixes:
+  - Typing "liam" and pressing Enter opened Sophia Williams. Names that start with the search now come first.
+  - A missing or unfamiliar status was quietly shown as Onboarding. It is now flagged as unknown, using the list of statuses in Remote's docs.
+  - The company card and the header seemed to show two different headcounts, and one warning said "active" about people who were offboarding. Both are reworded.
+- **Automatic checks.** I asked for checks on GitHub. Every push now runs the types, tests, build and security scans. The first code scan found an unsafe lookup in the mock API used by the tests, which is fixed.
 
 ## Considered and left out
 

@@ -17,6 +17,13 @@ describe("lifecycleOf", () => {
   });
 });
 
+it.each([
+  "created", "created_awaiting_reserve", "created_reserve_paid", "pre_hire", "initiated", "invited", "eligibility_check",
+  "job_title_review", "pending", "pending_post_self_enrollment_actions", "review",
+])("knows that %s comes before active", (status) => {
+  expect(lifecycleOf({ status, employment_lifecycle_stage: null, termination_date: null, provisional_start_date: null }, TODAY)).toBe("onboarding");
+});
+
 describe("awkward employment dates and statuses", () => {
   const status = (fields: Partial<Parameters<typeof lifecycleOf>[0]>) =>
     lifecycleOf({ status: "active", employment_lifecycle_stage: "onboarded", provisional_start_date: null, termination_date: null, ...fields }, TODAY);
@@ -28,8 +35,8 @@ describe("awkward employment dates and statuses", () => {
     ["treats a rehire with a future start as not started", { provisional_start_date: "2026-07-01", termination_date: "2024-01-01" }, "upcoming"],
     ["trusts the offboarded stage over an old end date", { employment_lifecycle_stage: "offboarded", provisional_start_date: "2026-01-01", termination_date: "2024-01-01" }, "offboarded"],
     ["hides deleted records", { status: "deleted" }, "archived"],
-    ["keeps a status it does not know on the chart", { status: "something_new" }, "onboarding"],
-    ["keeps a missing status on the chart", { status: null }, "onboarding"],
+    ["does not guess what a new status means", { status: "something_new" }, "unknown"],
+    ["does not guess what a missing status means", { status: null }, "unknown"],
     ["counts the first day as started", { provisional_start_date: TODAY }, "active"],
     ["waits for the first day", { provisional_start_date: "2026-06-16" }, "upcoming"],
     ["keeps the end date when it equals the start date", { provisional_start_date: "2026-01-01", termination_date: "2026-01-01" }, "offboarded"],

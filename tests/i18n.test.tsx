@@ -48,11 +48,11 @@ describe("messages with numbers", () => {
   const t = createTranslator({ locale: "en-GB", messages: en });
 
   it("uses the right plural, and writes large numbers with a separator", () => {
-    expect([0, 1, 1234].map((count) => t("chart.company", { count }))).toEqual(["0 people", "1 person", "1,234 people"]);
+    expect([0, 1, 1234].map((count) => t("chart.company", { count }))).toEqual(["0 people on this chart", "1 person on this chart", "1,234 people on this chart"]);
   });
 
   it("leaves out counts that are zero", () => {
-    expect(t("header.summary", { current: 1, joining: 0, left: 0 })).toBe("1 current person");
-    expect(t("header.summary", { current: 143, joining: 60, left: 14 })).toBe("143 current people, 60 joining, 14 left");
+    expect(t("header.summary", { current: 1, joining: 0, left: 0, unknown: 0 })).toBe("1 current person");
+    expect(t("header.summary", { current: 143, joining: 60, left: 14, unknown: 2 })).toBe("143 current people, 60 joining, 14 left, 2 with unknown status");
   });
 });

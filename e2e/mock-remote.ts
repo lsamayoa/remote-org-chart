@@ -31,6 +31,7 @@ const pages = [
     { id: "outside", full_name: "Zoe Clark", ...active, manager: "Pat Outside", manager_email: "pat@example.com" },
     { id: "leaving", full_name: "Lena Fischer", ...active, ...under("ceo"), termination_date: "2099-12-31" },
     { id: "report", full_name: "Ivo Horvat", ...active, ...under("leaving") },
+    { id: "paused", full_name: "Nils Berg", ...active, ...under("ceo"), status: "paused" },
     { id: "overdue", full_name: "Olu Adeyemi", ...active, ...under("ceo"), status: "created", employment_lifecycle_stage: null, provisional_start_date: "2020-01-01" },
   ],
 ];
@@ -81,8 +82,10 @@ createServer((request, response) => {
     void response.writeHead(status, { "content-type": "application/json", ...headers }).end(JSON.stringify(body));
 
   if (url.pathname === "/mock") {
-    const next = url.searchParams.get("fault");
-    if (next) [fault, calls] = [next as Fault, []];
+    const name = url.searchParams.get("fault");
+    const next = (Object.keys(faults) as Fault[]).find((known) => known === name);
+    if (name && !next) return reply(400, { error: "unknown fault" });
+    if (next) [fault, calls] = [next, []];
     return reply(200, calls);
   }
   const identity = url.pathname === "/v1/identity/current";

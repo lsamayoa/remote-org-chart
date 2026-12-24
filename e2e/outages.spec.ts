@@ -86,7 +86,7 @@ for (const [fault, reason, expected] of failures) {
 
     expect(await fetchedAt(request)).toBe(before);
     await page.goto("/");
-    await expect(page.getByText("16 current people, 2 joining, 1 left. Updated from Remote")).toBeVisible();
+    await expect(page.getByText("16 current people, 2 joining, 1 left, 1 with unknown status. Updated from Remote")).toBeVisible();
   });
 }
 

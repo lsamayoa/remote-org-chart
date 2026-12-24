@@ -41,6 +41,8 @@ Remote API ──> client ──> project ──> build-org ──> layout ─�
 └──────────────── server ───────────────────────┘ └──── browser ────┘
 ```
 
+For an illustrated version, open [docs/data-flow.html](docs/data-flow.html) in a browser.
+
 | File | Responsibility |
 |---|---|
 | `src/lib/remote/client.ts` | Calls Remote, follows pages, retries temporary failures |
@@ -90,6 +92,7 @@ Remote API ──> client ──> project ──> build-org ──> layout ─�
 | Rehired, with an old end date still on record | The old end date is ignored |
 | Marked active, but not started yet | Badged "Not started" and counted as joining |
 | Manager has an end date | Their reports are flagged before the manager leaves |
+| Status missing or not one Remote documents | Badged "Status unknown", flagged, and not counted as current |
 | Still onboarding after the start date | Flagged in Data health |
 | Missing title or department | Labelled as missing and listed in Data health |
 | Archived | Hidden |
@@ -166,4 +169,4 @@ Observed in the sandbox on 24 December 2026:
 - The bulk endpoint has no way to choose fields. That, or managers on the ordinary list endpoint, would avoid receiving bank and address data.
 - 53 more people had the status `active` although their start date was still in the future.
 
-It took me less than 4 hours of active time over two days. See [the spec](docs/SPEC.md) for every feature and rule and [how AI was used](AI_WORKFLOW.md).
+It took me less than 4 hours of active time over two days. See [the one-page spec](docs/SPEC.md) for the rules and [how AI was used](AI_WORKFLOW.md).

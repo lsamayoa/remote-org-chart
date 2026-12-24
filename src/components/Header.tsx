@@ -20,8 +20,8 @@ type Props = {
 export function Header({ model, fetchedAt, source, department, onDepartment, showLeft, onShowLeft, search, health }: Props) {
   const t = useTranslations();
   const format = useFormatter();
-  const { headcount, joining, left } = model;
-  const summary = t("header.summary", { current: headcount - joining - left, joining, left });
+  const { headcount, joining, left, unknown } = model;
+  const summary = t("header.summary", { current: headcount - joining - left - unknown, joining, left, unknown });
   const time = format.dateTime(new Date(fetchedAt), { dateStyle: "medium", timeStyle: "short" });
 
   return (

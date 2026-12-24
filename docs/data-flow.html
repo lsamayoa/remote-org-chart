@@ -94,7 +94,7 @@ ul.plain{margin:0;padding-left:1.1em}ul.plain li{margin-bottom:8px}
 <div class="two"><div><p>Remote marked 210 people as active, but only 143 were working on the day of the test. The app checks dates and the lifecycle stage as well, and the first matching rule wins.</p>
 <div class="bars" id="status"></div><p class="cap">All 242 sandbox records on 24 December 2026. Current staff are “working” plus “leaving”.</p></div>
 <div><h3>The rules, in order</h3><ol class="plain" style="margin:0;padding-left:1.3em">
-<li><b>Archived:</b> the status is archived or deleted.</li><li><b>Has left:</b> marked active or offboarding, but the stage is offboarded or the end date has passed. An end date from before the start date is ignored, as with a rehire.</li><li><b>Not started:</b> marked active or offboarding, but the start date is in the future.</li><li><b>Leaving:</b> marked offboarding, or active with an end date.</li><li><b>Working:</b> active, with none of the above.</li><li><b>Onboarding:</b> any other status.</li></ol></div></div></section>
+<li><b>Archived:</b> the status is archived or deleted.</li><li><b>Has left:</b> marked active or offboarding, but the stage is offboarded or the end date has passed. An end date from before the start date is ignored, as with a rehire.</li><li><b>Not started:</b> marked active or offboarding, but the start date is in the future.</li><li><b>Leaving:</b> marked offboarding, or active with an end date.</li><li><b>Working:</b> active, with none of the above.</li><li><b>Onboarding:</b> one of the 11 statuses Remote documents for the time before active.</li><li><b>Unknown:</b> a missing or unfamiliar status. It is flagged instead of guessed.</li></ol></div></div></section>
 
 <section class="band"><h2>Everyone gets exactly one place in the tree</h2>
 <p>Archived people are removed first, leaving 217. People are linked by manager ID, never by name, so a nickname can't put someone in the wrong team.</p>
@@ -115,16 +115,18 @@ ul.plain{margin:0;padding-left:1.1em}ul.plain li{margin-bottom:8px}
 <script>{
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),TODAY='2026-12-24';
 // Same rules as src/lib/org/lifecycle.ts, build-org.ts and issues.ts, applied to made-up records.
+const BEFORE=new Set(['created','created_awaiting_reserve','created_reserve_paid','pre_hire','initiated','invited','eligibility_check','job_title_review','pending','pending_post_self_enrollment_actions','review']);
 const life=e=>{if(['archived','deleted'].includes(e.status))return'archived';
  if(['active','offboarding'].includes(e.status)){const end=e.termination_date&&e.provisional_start_date&&e.termination_date<e.provisional_start_date?null:e.termination_date;if(e.employment_lifecycle_stage==='offboarded'||(end&&end<TODAY))return'offboarded';
- if(e.provisional_start_date&&e.provisional_start_date>TODAY)return'upcoming';return e.status==='offboarding'||end?'leaving':'active'}return'onboarding'};
+ if(e.provisional_start_date&&e.provisional_start_date>TODAY)return'upcoming';return e.status==='offboarding'||end?'leaving':'active'}
+ return BEFORE.has(e.status)?'onboarding':'unknown'};
 const base={id:'emp_42',full_name:'Maria Lind Soares','personal_details.full_preferred_name':'Mara Lind',job_title:'Product Designer',department:'Design',country:{name:'Portugal'},status:'active',employment_lifecycle_stage:'onboarded',provisional_start_date:'2024-03-04',termination_date:null,manager:'Ines Duarte',manager_email:'ines@example.com',manager_employment_id:'emp_07',bank_account_details:'…',address_details:'…',contract_details:'…',personal_email:'…'};
 const others={emp_07:{name:'Ines Duarte',life:'active'},emp_09:{name:'Tom Reyes',life:'offboarded'}};
 const cases=[['Current employee',{}],['Not started yet',{provisional_start_date:'2027-01-16'}],['Has left',{employment_lifecycle_stage:'offboarded',termination_date:'2025-01-06'}],
 ['Manager has left',{manager:'Tom Reyes',manager_email:'tom@example.com',manager_employment_id:'emp_09'}],['Manager outside Remote',{manager:'Pat Osei',manager_email:'pat@example.com',manager_employment_id:null}],
-['No manager',{manager:null,manager_email:null,manager_employment_id:null}],['Unknown manager',{manager:'Lee Park',manager_email:'lee@example.com',manager_employment_id:'emp_99'}],['No ID',{id:null}]];
+['No manager',{manager:null,manager_email:null,manager_employment_id:null}],['Unknown manager',{manager:'Lee Park',manager_email:'lee@example.com',manager_employment_id:'emp_99'}],['Unfamiliar status',{status:'paused'}],['No ID',{id:null}]];
 const reads=['id','full_name','personal_details.full_preferred_name','job_title','department','country','status','employment_lifecycle_stage','provisional_start_date','termination_date','manager','manager_email','manager_employment_id'];
-const badge={upcoming:'Not started',offboarded:'Employment ended',leaving:'Leaving',onboarding:'Onboarding'};
+const badge={upcoming:'Not started',offboarded:'Employment ended',leaving:'Leaving',onboarding:'Onboarding',unknown:'Status unknown'};
 const show=n=>{const e={...base,...cases[n][1]};
  document.querySelectorAll('#pick button').forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
  $('raw').innerHTML=Object.entries(e).map(([k,v])=>`<span class="${reads.includes(k)?'':'drop'}">${esc(k)}: ${esc(v===null?'null':v.name??v)}</span>`).join('\n');
@@ -133,7 +135,7 @@ const show=n=>{const e={...base,...cases[n][1]};
  $('kept').textContent=[['id',e.id],['name',e['personal_details.full_preferred_name']],['fullName',e.full_name],['title',e.job_title],['department',e.department],['country',e.country.name],['lifecycle',l],['startOverdue',l==='onboarding'&&e.provisional_start_date<TODAY],['manager',Object.values(m).join(', ')]].map(x=>x.join(': ')).join('\n');
  const boss=others[m.id],up=m.kind==='none'?[]:m.kind==='external'?[m.name+' (outside Remote)']:boss?[boss.name+(boss.life==='offboarded'?' (Employment ended)':'')]:['Needs attention'];
  $('tree').innerHTML=['The company',...up].map((t,i)=>`<li style="--d:${i}">${esc(t)}</li>`).join('')+`<li style="--d:${up.length+1}"><b>${esc(e['personal_details.full_preferred_name'])}</b>${badge[l]?` (${badge[l]})`:''}</li>`;
- const flag=l==='offboarded'?'Flagged: left, but still marked active.':boss?.life==='offboarded'?'Flagged: reporting to someone who has left.':m.kind==='none'?'Flagged: no manager assigned.':m.kind==='internal'&&!boss?'Flagged: manager not found.':'';
+ const flag=l==='offboarded'?'Flagged: left, but status not updated.':l==='unknown'?'Flagged: employment status unknown.':boss?.life==='offboarded'?'Flagged: reporting to someone who has left.':m.kind==='none'?'Flagged: no manager assigned.':m.kind==='internal'&&!boss?'Flagged: manager not found.':'';
  $('note').className='note'+(flag?' flag':'');$('note').textContent=flag||'Nothing to flag.'};
 $('pick').innerHTML=cases.map(([t],i)=>`<button type="button" id="case-${i}">${t}</button>`).join('');
 $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.id.slice(5))});show(1);
@@ -186,12 +188,12 @@ const arch=()=>{const s=$('arch'),wide=s.parentNode.clientWidth>=940,b=(k,x,y,w)
 // Data model
 const M={emp:['Employment (Remote)',['id','full_name, preferred ?','job_title ?','department ?','country ?','status ?','employment_lifecycle_stage ?','provisional_start_date ?','termination_date ?','manager ?','manager_email ?','manager_employment_id ?']],
 data:['OrgData',['company|text','people|Person[]','skipped|number','fetchedAt|time']],
-person:['Person',['id|text','name, fullName ?|text','title ?|text','department ?|text','country ?|text','lifecycle|6 states','startOverdue|yes/no','manager|ManagerRef']],
+person:['Person',['id|text','name, fullName ?|text','title ?|text','department ?|text','country ?|text','lifecycle|7 states','startOverdue|yes/no','manager|ManagerRef']],
 ref:['ManagerRef (one of)',['none','internal|id','external|key, name']],
-org:['OrgModel',['rootId|id','nodes|OrgNode[]','issues|Issue[]','departments|text[]','headcount|number','joining|number','left|number']],
+org:['OrgModel',['rootId|id','nodes|OrgNode[]','issues|Issue[]','departments|text[]','headcount|number','joining|number','left|number','unknown|number']],
 node:['OrgNode',['id|text','kind|4 kinds','label|text','person ?|Person','parentId ?|id','childIds|id[]','total|number']],
 issue:['Issue',['kind|IssueKind','personIds|id[]']],
-kind:['IssueKind',['departed-manager','leaving-manager','loop','unknown-manager','archived-manager','still-active','start-overdue','no-manager','no-department','no-title']]};
+kind:['IssueKind',['departed-manager','leaving-manager','loop','unknown-manager','archived-manager','unknown-status','status-not-updated','start-overdue','no-manager','no-department','no-title']]};
 const tall=k=>44+M[k][1].length*20;
 const ent=(k,x,y,w)=>{const h=tall(k);return`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="var(--land)"/><rect x="${x}" y="${y}" width="${w}" height="32" fill="var(--sea)"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`+say(x+12,y+21,M[k][0],'t','start')+M[k][1].map((f,i)=>{const[n,t]=f.split('|'),v=y+52+i*20;return say(x+12,v,n,'m','start')+(t?say(x+w-12,v,t,'m ty','end'):'')}).join('')};
 const model=()=>{const s=$('model'),wide=s.parentNode.clientWidth>=940,A=(d,o)=>arrow('m',d,o);
@@ -199,7 +201,7 @@ const model=()=>{const s=$('model'),wide=s.parentNode.clientWidth>=940,A=(d,o)=>
  s.innerHTML=defs('m')+ent('emp',2,10,256)+ent('ref',2,420,256)+ent('data',372,10,220)+ent('person',372,230,220)+ent('org',704,10,220)+ent('node',704,300,220)+ent('issue',1024,10,214)+ent('kind',1024,200,214)
  +A('M258 260H370',{dash:1})+say(314,250,'reduced to')+A('M482 134V228')+say(492,186,'one to many','','start')
  +A('M372 418H314V440H260')+say(318,408,'manager')+A('M258 505H430V436')+say(268,526,'internal: another person','','start')
- +A('M592 70H702',{dash:1})+say(647,60,'built into')+A('M814 194V298')+say(824,252,'one to many','','start')+A('M704 408H594')+say(649,398,'none or one')
+ +A('M592 70H702',{dash:1})+say(647,60,'built into')+A('M814 214V298')+say(824,252,'one to many','','start')+A('M704 408H594')+say(649,398,'none or one')
  +A('M760 484V516H860V486')+say(810,536,'parent')+A('M924 50H1022')+say(973,40,'many')+A('M1024 80H974V400H926')+say(966,424,'affects')+A('M1131 94V198')+say(1141,152,'one kind','','start');}
  else{const x=46,w=268,gap=44,y={};let t=4;for(const k of['emp','person','ref','data','org','node','issue','kind']){y[k]=t;t+=tall(k)+gap}fit(s,360,t-gap+6);
  const end=k=>y[k]+tall(k),down=(a,b,l,o)=>A(`M180 ${end(a)}V${y[b]-2}`,o)+say(190,end(a)+27,l,'','start');
