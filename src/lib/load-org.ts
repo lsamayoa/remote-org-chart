@@ -1,20 +1,21 @@
 import "server-only";
-import { unstable_cache } from "next/cache";
 import snapshot from "@/data/snapshot.json";
 import type { OrgData } from "./org/types";
-import { fetchOrgData } from "./remote/client";
+import { fetchOrgData, SANDBOX } from "./remote/client";
 
 /**
- * Caches the reduced data only. If a refresh fails, Next.js keeps serving the last good value.
- * The cache outlives a deployment, so change the key whenever the shape of OrgData changes.
- * The API address is part of the key, so test data never mixes with real data.
+ * Nothing is cached here, because the page is (see `revalidate` in page.tsx). A second cache would
+ * hand the page old data to rebuild with.
  */
-const cachedOrgData = unstable_cache(() => fetchOrgData(), ["org-data-v3", process.env.REMOTE_API_URL ?? ""], { revalidate: 300 });
-
 export async function loadOrg(): Promise<{ data: OrgData; source: "live" | "snapshot" }> {
   try {
-    return { data: await cachedOrgData(), source: "live" };
+    return { data: await fetchOrgData(), source: "live" };
   } catch (error) {
+    // On a running site, failing makes Next.js keep the last good page, which beats the saved copy.
+    const running = process.env.NODE_ENV === "production" && process.env.NEXT_PHASE !== "phase-production-build";
+    // The saved copy is the demo company, so it must never stand in for a customer's real data.
+    const demo = (process.env.REMOTE_API_URL ?? SANDBOX) === SANDBOX;
+    if (running || !demo) throw error;
     console.error("Using the saved org snapshot:", error instanceof Error ? error.message : "unknown error");
     return { data: snapshot as OrgData, source: "snapshot" };
   }

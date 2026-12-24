@@ -81,3 +81,26 @@ test("choosing someone hidden by the department filter clears the filter", async
   await expect(filter).toHaveValue("");
   await expect(chart(page).locator('button[aria-pressed="true"]')).toContainText("Priya Nair");
 });
+
+test("old data gets a warning, and fresh data does not", async ({ page }) => {
+  const warning = page.getByText("This data is more than 15 minutes old.");
+  await expect(warning).toHaveCount(0);
+  await page.clock.setFixedTime(Date.now() + 60 * 60_000);
+  await page.reload();
+  // The page first asks for newer data twice, about 14 seconds in all.
+  await expect(warning).toBeVisible({ timeout: 25_000 });
+});
+
+test("panels can be used and closed with the keyboard alone", async ({ page }) => {
+  const details = await open(page, "Priya Nair");
+  await expect(details.getByRole("heading", { name: "Priya Nair" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(details).toHaveCount(0);
+  await expect(chart(page).getByRole("button", { name: /^Priya Nair/ })).toBeFocused();
+
+  const button = page.getByRole("button", { name: /^Data health/ });
+  await button.press("Enter");
+  await expect(page.getByRole("heading", { name: "Data health" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(button).toBeFocused();
+});

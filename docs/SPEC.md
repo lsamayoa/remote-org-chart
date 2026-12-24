@@ -9,8 +9,8 @@
 | Source | `GET /v1/employments/bulk` | The list endpoint has no manager. Calling the detail endpoint per person is the pattern Remote's sync guide warns against. |
 | Company name | `GET /v1/identity/current` | Available to the customer token. |
 | Privacy | Raw records are reduced to chart fields on the server | Bulk records include bank, address and contract data. |
-| Caching | Reduced data is cached for 5 minutes | Visitors cannot drive API traffic. Raw records are never cached. |
-| Outage | Last good data, then a labelled saved copy | Sandbox access may expire before review. |
+| Caching | The finished page is cached for 5 minutes | Visitors cannot drive API traffic. Raw records are never cached. |
+| Outage | Last good page. A build during an outage uses a labelled saved copy. | Sandbox access may expire before review. |
 | Chart | One top-down, expandable tree with a small custom layout | Reporting lines are the main question the chart answers. |
 | Storage | None | One company fits comfortably in memory. |
 

@@ -4,8 +4,6 @@ import { loadOrg } from "@/lib/load-org";
 import { fetchOrgData } from "@/lib/remote/client";
 
 // Next.js owns the real cache. Here every call goes straight through to the API client.
-vi.mock("next/cache", () => ({ unstable_cache: (load: () => unknown) => load }));
-
 const TOKEN = "test-token";
 const identity = () => Response.json({ data: { company: { name: "Acme" } } });
 const page = (ids: string[], next_cursor: string | null = null) => Response.json({ data: ids.map((id) => ({ id })), next_cursor });
@@ -167,6 +165,22 @@ describe("loadOrg", () => {
     expect(source).toBe("snapshot");
     expect(data).toEqual(snapshot);
     expect(log).toHaveBeenCalledOnce();
+  });
+
+  it("never shows the demo company when another address fails", async () => {
+    vi.stubEnv("REMOTE_API_TOKEN", TOKEN);
+    vi.stubEnv("REMOTE_API_URL", "https://customer.example.com");
+    stub(() => failure(503));
+    expect((await run(loadOrg)).error).toMatchObject({ status: 503 });
+  });
+
+  it("fails on a running site, so the last good page stays up instead of the saved copy", async () => {
+    vi.stubEnv("REMOTE_API_TOKEN", TOKEN);
+    vi.stubEnv("NODE_ENV", "production");
+    stub(() => failure(503));
+    expect((await run(loadOrg)).error).toMatchObject({ status: 503 });
+    vi.stubEnv("NEXT_PHASE", "phase-production-build");
+    expect((await run(loadOrg)).value?.source).toBe("snapshot");
   });
 
   it("logs neither the token nor anything Remote sent", async () => {

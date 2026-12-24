@@ -1,10 +1,12 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import ErrorPage from "@/app/error";
 import { OrgExplorer } from "@/components/OrgExplorer";
 import { HealthPanel, PersonPanel } from "@/components/SidePanel";
 import { buildOrg } from "@/lib/org/build-org";
 import type { Person } from "@/lib/org/types";
+
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh: () => {} }) }));
 
 const ana: Person = { id: "1", name: "Ana", fullName: null, title: null, department: null, country: null, lifecycle: "active", startOverdue: false, manager: { kind: "internal", id: "ghost" } };
 const model = (...people: Person[]) => buildOrg({ company: "Acme", people });

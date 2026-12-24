@@ -60,8 +60,8 @@ ul.plain{margin:0;padding-left:1.1em}ul.plain li{margin-bottom:8px}
 
 <section class="band sea" id="architecture"><h2>Architecture: the server does the sensitive work</h2>
 <p>One Next.js app contains everything. There is no database, and the browser never talks to Remote.</p>
-<figure class="dia"><svg id="arch" role="img" aria-label="Architecture. Remote's identity and bulk endpoints feed the API client on the Next.js server, which holds the access token. Records pass through the reducer to a five-minute cache, then the loader, then the page, which builds the tree. A saved copy feeds the loader only when nothing is cached. The browser receives the tree, positions the cards and draws them."></svg>
-<figcaption>Arrows follow the data. Pink marks data crossing between systems, and the dashed arrow is used only when nothing is cached. The app runs locally today and is set up to deploy to Vercel.</figcaption></figure></section>
+<figure class="dia"><svg id="arch" role="img" aria-label="Architecture. Remote's identity and bulk endpoints feed the API client on the Next.js server, which holds the access token. Records pass through the reducer to the loader, then the page, which builds the tree and is cached for five minutes. A saved copy feeds the loader only when a build cannot reach Remote. The browser receives the tree, positions the cards and draws them."></svg>
+<figcaption>Arrows follow the data. Pink marks data crossing between systems, and the dashed arrow is used only when a build cannot reach Remote. The app runs locally today and is set up to deploy to Vercel.</figcaption></figure></section>
 
 <section class="band"><h2>Fetching takes six read-only calls</h2>
 <div class="two"><div>
@@ -86,7 +86,7 @@ ul.plain{margin:0;padding-left:1.1em}ul.plain li{margin-bottom:8px}
 <li>Manager emails are used only to group people who share a manager outside Remote. They aren't kept.</li></ul></div></div></section>
 
 <section class="band" id="data-model"><h2>Data model: from a record to a place in the tree</h2>
-<p>Nothing is stored in a database. These are the shapes the data takes in memory, and only the reduced data is cached.</p>
+<p>Nothing is stored in a database. These are the shapes the data takes in memory, and only the finished page is cached.</p>
 <figure class="dia"><svg id="model" role="img" aria-label="Data model. An Employment from Remote is reduced to a Person. OrgData holds many people. Each Person has a ManagerRef, which can point to another Person. OrgData is built into an OrgModel, which holds many OrgNodes and Issues. An OrgNode has one parent at most and may hold a Person. An Issue lists the people it affects."></svg>
 <figcaption>Dashed arrows turn one shape into another. Solid arrows mean “contains” or “points to”. Employment shows only the 13 fields the app reads, and a question mark means the value can be missing.</figcaption></figure></section>
 
@@ -102,9 +102,9 @@ ul.plain{margin:0;padding-left:1.1em}ul.plain li{margin-bottom:8px}
 <p style="margin-top:18px">While placing people, the app also lists problems for the Data health panel. In the sandbox, 11 current people report to someone who has left, and 2 have a manager who is leaving.</p></section>
 
 <section class="band sea" id="outages"><h2>If Remote is unavailable, the chart stays up</h2>
-<ol class="fall"><li><h3>Normally: recent data</h3>The reduced data is reused for 5 minutes. The first visit after that triggers a refresh, so visitors never call Remote directly.</li>
-<li><h3>A refresh fails: last good data</h3>The previous result stays up, with the time it was fetched.</li>
-<li><h3>Nothing cached: saved copy</h3>The app shows a copy stored with the code, and a notice that it may be out of date.</li></ol></section>
+<ol class="fall"><li><h3>Normally: recent data</h3>The finished page is reused for 5 minutes. The first visit after that triggers a rebuild, so visitors never call Remote directly.</li>
+<li><h3>A rebuild fails: last good page</h3>The previous page stays up, with the time its data was fetched. After 15 minutes it adds a warning.</li>
+<li><h3>A deployment can’t reach Remote: saved copy</h3>The app starts with a copy of the demo company stored with the code, and a notice that it may be out of date. This only happens with the sandbox address.</li></ol></section>
 
 <section class="band" id="code"><div class="two"><div><h2>Where to find it in the code</h2><dl id="files"></dl></div>
 <div><h2>Known limits</h2><ul class="plain"><li>Changes in Remote can take 5 minutes or more to appear. Webhooks would be the next step.</li>
@@ -143,9 +143,9 @@ bars('size',[['Full records',1073,'1,073 KB'],['Kept by the app',64,'64 KB',1]],
 bars('status',[['Working',137],['Leaving',6],['Not started',53,,1],['Onboarding',7],['Has left',14,,1],['Archived',25]],137);
 const dl=(id,rows)=>$(id).innerHTML=rows.map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd>${r[2]===undefined?'':`<dd class="c">${r[2]}</dd>`}</div>`).join('');
 dl('place',[['Manager found','Under that manager, even if the manager has left',196],['No manager','Directly under the company',21],['Manager outside Remote','Under a card with that manager’s name',0],['People who manage each other','Under “Needs attention”, which stops an endless loop',0],['Manager unknown or archived','Under “Needs attention”',0]]);
-dl('files',[['Fetch','<code>src/lib/remote/client.ts</code>'],['Reduce and set status','<code>src/lib/remote/project.ts</code>'],['Cache and fall back','<code>src/lib/load-org.ts</code>'],['Build tree, find problems','<code>src/lib/org/build-org.ts</code>'],['Position the cards','<code>src/lib/org/layout.ts</code>']]);
+dl('files',[['Fetch','<code>src/lib/remote/client.ts</code>'],['Reduce and set status','<code>src/lib/remote/project.ts</code>'],['Fall back to the saved copy','<code>src/lib/load-org.ts</code>'],['Cache the page','<code>src/app/page.tsx</code>'],['Build tree, find problems','<code>src/lib/org/build-org.ts</code>'],['Position the cards','<code>src/lib/org/layout.ts</code>']]);
 // The map: three land masses and one route. Runs left to right when wide, top to bottom when narrow.
-const stops=[['Remote’s API','242 records'],['Fetch','6 read-only calls'],['Reduce','48 fields become 9'],['Cache','for 5 minutes'],['Build the tree','217 people, 1 place each'],['Browser','draws the chart']];
+const stops=[['Remote’s API','242 records'],['Fetch','6 read-only calls'],['Reduce','48 fields become 9'],['Build the tree','217 people, 1 place each'],['Cache','for 5 minutes'],['Browser','draws the chart']];
 const draw=()=>{const s=$('map'),W=s.clientWidth;if(!W)return;const wide=W>=940,H=wide?400:660;s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';
  const L=wide?W:H,T=wide?H:W,P=(a,b)=>wide?`${a} ${b}`:`${b} ${a}`;
  // A coast that wobbles across the short side, at position a along the route.
@@ -168,19 +168,19 @@ const say=(x,y,t,c='',a='middle')=>`<text class="${c}" x="${x}" y="${y}" text-an
 const fit=(s,w,h)=>{s.setAttribute('viewBox',`0 0 ${w} ${h}`);s.style.maxWidth=w<600?'460px':'none'};
 const zone=(x,y,w,h,t)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="var(--land)" stroke="var(--brown)" stroke-width="2"/>`+say(x+14,y+26,t,'z','start');
 const part=([x,y,w,t,rows])=>`<rect x="${x}" y="${y}" width="${w}" height="80" rx="6" fill="var(--sea)" stroke="var(--ink)" stroke-width="1.5"/>`+say(x+12,y+25,t,'t','start')+rows.map((l,i)=>say(x+12,y+46+i*19,l,'','start')).join('');
-const P={id:['Identity endpoint',['Company name']],bulk:['Bulk endpoint',['Employees, 50 a page']],client:['API client',['Follows pages,','retries failures']],token:['Access token',['Sent to Remote,','not the browser']],red:['Reducer',['Keeps chart fields,','sets each status']],cache:['Cache',['Reduced data only,','for 5 minutes']],copy:['Saved copy',['Stored with','the code']],load:['Loader',['Picks the best','data available']],page:['Page',['Builds the tree,','finds problems']],ui:['Explorer',['Search, filter','and panels']],lay:['Layout',['Positions cards']],flow:['Canvas',['React Flow draws','and animates']]};
+const P={id:['Identity endpoint',['Company name']],bulk:['Bulk endpoint',['Employees, 50 a page']],client:['API client',['Follows pages,','retries failures']],token:['Access token',['Sent to Remote,','not the browser']],red:['Reducer',['Keeps chart fields,','sets each status']],cache:['Cache',['Finished page,','for 5 minutes']],copy:['Saved copy',['Stored with','the code']],load:['Loader',['Live data, or','the saved copy']],page:['Page',['Builds the tree,','finds problems']],ui:['Explorer',['Search, filter','and panels']],lay:['Layout',['Positions cards']],flow:['Canvas',['React Flow draws','and animates']]};
 const arch=()=>{const s=$('arch'),wide=s.parentNode.clientWidth>=940,b=(k,x,y,w)=>part([x,y,w,...P[k]]),A=(d,o)=>arrow('r',d,o);
  if(wide){fit(s,1240,440);const r=[60,195,330];
  s.innerHTML=defs('r')+zone(1,10,196,428,'Remote')+zone(290,10,690,428,'Next.js server')+zone(1070,10,169,428,'Browser')
- +b('id',12,r[0],174)+b('bulk',12,r[1],174)+b('client',306,r[0],160)+b('token',306,r[1],160)+b('red',556,r[0],160)+b('cache',806,r[0],160)+b('copy',556,r[1],160)+b('load',806,r[1],160)+b('page',806,r[2],160)+b('ui',1080,r[2],150)+b('lay',1080,r[1],150)+b('flow',1080,r[0],150)
+ +b('id',12,r[0],174)+b('bulk',12,r[1],174)+b('client',306,r[0],160)+b('token',306,r[1],160)+b('red',556,r[0],160)+b('load',806,r[0],160)+b('copy',556,r[1],160)+b('page',806,r[1],160)+b('cache',806,r[2],160)+b('ui',1080,r[2],150)+b('lay',1080,r[1],150)+b('flow',1080,r[0],150)
  +A('M186 88H304',{hot:1})+A('M186 235H244V118H304',{hot:1})+say(244,266,'full records','hot')
- +A('M386 195V142')+A('M466 100H554')+say(510,90,'raw records')+A('M716 100H804')+say(760,90,'people')+A('M886 140V193')+A('M716 235H804',{dash:1})+say(760,225,'fallback')+A('M886 275V328')+A('M966 370H1078',{hot:1})+say(1025,394,'tree and','hot')+say(1025,412,'issues','hot')+A('M1155 330V277')+A('M1155 195V142');}
+ +A('M386 195V142')+A('M466 100H554')+say(510,90,'raw records')+A('M716 100H804')+say(760,90,'people')+A('M886 140V193')+A('M716 235H744V126H804',{dash:1})+say(760,256,'fallback')+A('M886 275V328')+A('M966 370H1078',{hot:1})+say(1025,394,'tree and','hot')+say(1025,412,'issues','hot')+A('M1155 330V277')+A('M1155 195V142');}
  else{const w=208,x=136,y=i=>50+i*116;fit(s,360,1056);
  s.innerHTML=defs('r')+zone(1,2,358,140,'Remote')+zone(1,196,358,566,'')+zone(1,810,358,244,'')+say(14,222,'Server','z','start')+say(14,836,'Browser','z','start')
  +b('id',10,50,152)+b('bulk',172,50,176)
  +A('M86 130V168H190V206',{hot:1})+A('M260 130V206',{hot:1})+say(270,174,'full records','hot','start')
- +b('client',x,208,w)+b('red',x,320,w)+b('cache',x,432,w)+b('load',x,544,w)+b('page',x,656,w)
- +b('token',8,320,116)+b('copy',8,544,108)+A('M66 320V248H134')+A('M116 584H134',{dash:1})
+ +b('client',x,208,w)+b('red',x,320,w)+b('load',x,432,w)+b('page',x,544,w)+b('cache',x,656,w)
+ +b('token',8,320,116)+b('copy',8,432,108)+A('M66 320V248H134')+A('M116 472H134',{dash:1})
  +[288,400,512,624].map(v=>A(`M240 ${v}V${v+30}`)).join('')+A('M240 736V830',{hot:1})+say(250,791,'tree, issues','hot','start')
  +b('ui',x,832,w)+A('M136 872H66V950')+`<g>${b('lay',8,952,144)}${b('flow',196,952,152)}</g>`+A('M152 992H194');}};
 // Data model

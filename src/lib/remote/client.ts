@@ -3,7 +3,7 @@ import { z } from "zod";
 import type { OrgData } from "../org/types";
 import { projectEmployments } from "./project";
 
-const SANDBOX = "https://gateway.remote-sandbox.com";
+export const SANDBOX = "https://gateway.remote-sandbox.com";
 const MAX_PAGES = 200;
 const MAX_ATTEMPTS = 3;
 const MAX_WAIT_MS = 10_000;

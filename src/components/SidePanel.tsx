@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import { ancestorsOf } from "@/lib/org/build-org";
 import type { OrgModel, OrgNode } from "@/lib/org/types";
 import { ISSUE_COPY, LIFECYCLE_LABEL } from "./copy";
@@ -8,13 +8,26 @@ import { ISSUE_COPY, LIFECYCLE_LABEL } from "./copy";
 type Select = (id: string) => void;
 
 function Panel({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+  const heading = useRef<HTMLHeadingElement>(null);
+  // Moves keyboard and screen reader users into the panel when it opens or shows someone else.
+  useEffect(() => heading.current?.focus({ preventScroll: true }), [title]);
+
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      // Escape already has a meaning in the search box and the department list.
+      if (event.key === "Escape" && !(event.target as Element).closest?.("input, select")) onClose();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
   return (
     <aside
       aria-label={title}
       className="panel-in absolute inset-x-0 bottom-0 z-10 max-h-[60%] overflow-y-auto rounded-t-xl border-t border-line bg-white p-5 shadow-lg md:static md:max-h-none md:w-90 md:shrink-0 md:rounded-none md:border-t-0 md:border-l md:shadow-none"
     >
       <div className="mb-4 flex items-start justify-between gap-3">
-        <h2 className="text-lg leading-snug font-semibold">{title}</h2>
+        <h2 ref={heading} tabIndex={-1} className="text-lg leading-snug font-semibold outline-none">{title}</h2>
         <button onClick={onClose} className="-mr-2 rounded px-2 py-1 text-sm text-muted hover:text-ink">
           Close
         </button>

@@ -79,6 +79,7 @@ const Card = memo(function Card({ data }: NodeProps<CardNode>) {
       {person ? (
         <button
           onClick={() => onSelect(node.id)}
+          data-person={node.id}
           aria-pressed={selectedId === node.id}
           className={`${box} hover:border-accent ${selectedId === node.id ? "border-accent ring-2 ring-accent" : ""}`}
         >

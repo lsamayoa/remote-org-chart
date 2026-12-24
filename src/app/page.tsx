@@ -4,6 +4,8 @@ import { buildOrg } from "@/lib/org/build-org";
 
 /** The page is rebuilt at most every five minutes, so visitors never call Remote directly. */
 export const revalidate = 300;
+/** The API client never stores raw records, which would otherwise stop Next.js from caching the page. */
+export const dynamic = "force-static";
 
 export default async function Page() {
   const { data, source } = await loadOrg();

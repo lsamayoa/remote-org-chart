@@ -16,8 +16,8 @@ export default defineConfig({
       command: "npm run build && npm run start -- -p 3100",
       url: baseURL,
       timeout: 120_000,
-      // Local tests never use the real token. A new address per run avoids data cached by the last one.
-      env: { REMOTE_API_URL: `http://localhost:3101/${Date.now()}`, REMOTE_API_TOKEN: "test-token" },
+      // Local tests never use the real token.
+      env: { REMOTE_API_URL: "http://localhost:3101", REMOTE_API_TOKEN: "test-token" },
     },
   ],
 });

@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ancestorsOf, ROOT_ID } from "@/lib/org/build-org";
 import { layoutTree, NO_DEPARTMENT, visibleTree } from "@/lib/org/layout";
 import type { OrgModel } from "@/lib/org/types";
@@ -9,6 +10,54 @@ import { Search } from "./Search";
 import { HealthPanel, PersonPanel } from "./SidePanel";
 
 type Props = { model: OrgModel; skipped: number; fetchedAt: string; source: "live" | "snapshot" };
+
+/** Data is refreshed every 5 minutes, so anything older than this means refreshes are not getting through. */
+const OLD_AFTER_MS = 15 * 60_000;
+
+/**
+ * After a quiet spell the first visitor gets the old page while a new one is made in the background.
+ * So this asks for the new page twice before reporting old data, and keeps asking every minute after that.
+ */
+function useIsOld(fetchedAt: string) {
+  const router = useRouter();
+  const [old, setOld] = useState(false);
+  const tries = useRef(0);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout>;
+    const check = () => {
+      if (Date.now() - Date.parse(fetchedAt) <= OLD_AFTER_MS) {
+        tries.current = 0;
+        setOld(false);
+        timer = setTimeout(check, 60_000);
+        return;
+      }
+      const givenUp = tries.current >= 2;
+      if (givenUp) setOld(true);
+      tries.current += 1;
+      timer = setTimeout(() => {
+        router.refresh();
+        timer = setTimeout(check, 2_000);
+      }, givenUp ? 60_000 : 5_000);
+    };
+    check();
+    return () => clearTimeout(timer);
+  }, [fetchedAt, router]);
+  return old;
+}
+
+/** The card may not be drawn yet while the chart is moving, so this keeps looking for up to a second. */
+function focusCard(id: string) {
+  const until = performance.now() + 1000;
+  const look = () => {
+    // Someone who has already moved on to another control keeps their place.
+    if (document.activeElement !== document.body) return;
+    const card = document.querySelector<HTMLElement>(`[data-person="${CSS.escape(id)}"]`);
+    if (card) card.focus({ preventScroll: true });
+    else if (performance.now() < until) requestAnimationFrame(look);
+  };
+  // Starts after the panel, which holds the focus until now, has been removed.
+  requestAnimationFrame(look);
+}
 
 /** Fixed locale and time zone, so the server and browser render the same text. */
 const when = new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "UTC" });
@@ -21,6 +70,9 @@ export function OrgExplorer({ model, skipped, fetchedAt, source }: Props) {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [showHealth, setShowHealth] = useState(false);
   const [intent, setIntent] = useState<ViewIntent | null>(null);
+
+  const healthButton = useRef<HTMLButtonElement>(null);
+  const isOld = useIsOld(fetchedAt);
 
   const placed = useMemo(() => layoutTree(visibleTree(model, expanded, department || null)), [model, expanded, department]);
   // A background refresh can remove the selected person.
@@ -38,6 +90,16 @@ export function OrgExplorer({ model, skipped, fetchedAt, source }: Props) {
     setSelectedId(id);
     setShowHealth(false);
     setIntent({ type: "center", id });
+  };
+
+  /** Closing a panel returns keyboard focus to what it was about. */
+  const closePerson = () => {
+    if (selected) focusCard(selected);
+    setSelectedId(null);
+  };
+  const closeHealth = () => {
+    setShowHealth(false);
+    healthButton.current?.focus();
   };
 
   const toggle = (id: string) => {
@@ -75,6 +137,7 @@ export function OrgExplorer({ model, skipped, fetchedAt, source }: Props) {
           <option value={NO_DEPARTMENT}>No department</option>
         </select>
         <button
+          ref={healthButton}
           onClick={() => {
             setShowHealth(!showHealth);
             setSelectedId(null);
@@ -90,6 +153,12 @@ export function OrgExplorer({ model, skipped, fetchedAt, source }: Props) {
       {source === "snapshot" && (
         <p role="status" className="bg-warn-soft px-4 py-2 text-sm text-warn md:px-6">
           Live data from Remote isn&apos;t available right now, so this is a saved copy. It may be out of date.
+        </p>
+      )}
+
+      {source === "live" && isOld && (
+        <p role="status" className="bg-warn-soft px-4 py-2 text-sm text-warn md:px-6">
+          This data is more than 15 minutes old. Updates from Remote may be failing. This page keeps checking.
         </p>
       )}
 
@@ -110,8 +179,8 @@ export function OrgExplorer({ model, skipped, fetchedAt, source }: Props) {
             />
           )}
         </main>
-        {selected && <PersonPanel model={model} id={selected} onSelect={select} onClose={() => setSelectedId(null)} />}
-        {showHealth && <HealthPanel model={model} skipped={skipped} onSelect={select} onClose={() => setShowHealth(false)} />}
+        {selected && <PersonPanel model={model} id={selected} onSelect={select} onClose={closePerson} />}
+        {showHealth && <HealthPanel model={model} skipped={skipped} onSelect={select} onClose={closeHealth} />}
       </div>
     </div>
   );
