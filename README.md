@@ -30,6 +30,8 @@ Open http://localhost:3000. Without a valid token, the app shows a saved copy of
 | `npm run typecheck` | Checks types |
 | `npm run snapshot` | Refreshes the saved copy from the sandbox |
 
+GitHub runs the type check, all tests, the production build and security scans on every push and pull request, and once a week. The scans look for vulnerable packages, leaked secrets and risky code. They need no Remote token. See `.github/workflows/checks.yml`.
+
 ## How it works
 
 ```
